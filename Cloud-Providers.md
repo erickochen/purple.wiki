@@ -1,5 +1,3 @@
-# Cloud Providers
-
 purple syncs servers from twelve cloud providers into your SSH config. Each provider is configured with an API token (or credentials file). Synced hosts get an alias prefix (a short provider identifier followed by the server name, e.g. `do-web-1` for a DigitalOcean droplet named "web-1") and are tracked via comments in your config.
 
 ## Supported providers

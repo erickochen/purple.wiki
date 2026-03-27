@@ -1,5 +1,3 @@
-# Command Snippets
-
 Save frequently used commands and run them on one host, a selection or all visible hosts at once. Snippets are stored in `~/.purple/snippets` in INI format (a simple key=value configuration format with `[section]` headers).
 
 ## Running snippets

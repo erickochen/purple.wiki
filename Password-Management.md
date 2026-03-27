@@ -1,5 +1,3 @@
-# Password Management
-
 purple can retrieve SSH passwords automatically when you connect. Configure a password source per host and purple takes care of the rest. No manual password entry, no plaintext passwords in your config.
 
 ## How it works

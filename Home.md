@@ -1,5 +1,3 @@
-# purple
-
 Terminal SSH client with container management, file transfer and cloud sync.
 
 **Stop scrolling through your SSH config. Start searching it.**

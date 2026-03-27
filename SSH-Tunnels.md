@@ -1,5 +1,3 @@
-# SSH Tunnels
-
 Manage SSH tunnels (encrypted connections that forward network traffic between ports on different machines) from the TUI or CLI. Active tunnels run as background `ssh -N` processes and are cleaned up on exit.
 
 ## TUI usage

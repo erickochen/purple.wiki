@@ -1,5 +1,3 @@
-# Comparison
-
 ## How purple compares
 
 Most SSH tools read your config but don't write it, sync one cloud but not twelve, or require a GUI and a subscription. purple does all of it from the terminal.

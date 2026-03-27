@@ -1,5 +1,3 @@
-# Keybindings
-
 Press `?` on any screen in the TUI to see context-sensitive help.
 
 ## Host List

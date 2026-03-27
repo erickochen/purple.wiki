@@ -1,5 +1,3 @@
-# FAQ
-
 ### Does purple modify my existing SSH config?
 
 Only when you add, edit, delete or sync. Auto-sync runs on startup for providers that have it enabled (toggle per provider, on by default except Proxmox). All writes are atomic with automatic backups.

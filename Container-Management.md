@@ -1,5 +1,3 @@
-# Container Management
-
 Press `C` on any host to see all Docker or Podman containers (lightweight, isolated application environments running on the remote server) over SSH. Start, stop and restart without leaving purple. No agent to install, no web UI, no extra ports.
 
 ## How it works

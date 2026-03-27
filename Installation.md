@@ -1,5 +1,3 @@
-# Installation
-
 ## Quick install (recommended)
 
 ```bash

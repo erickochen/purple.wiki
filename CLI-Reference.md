@@ -1,5 +1,3 @@
-# CLI Reference
-
 The primary interface is the TUI. The CLI subcommands below are alternatives for scripting and automation.
 
 ## General

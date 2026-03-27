@@ -1,5 +1,3 @@
-# Tags and Search
-
 ## Tags
 
 Organize hosts with tags. Tags are stored as SSH config comments (`# purple:tags prod,us-east`).
