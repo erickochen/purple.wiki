@@ -1,0 +1,71 @@
+# SSH Tunnels
+
+Manage SSH tunnels (encrypted connections that forward network traffic between ports on different machines) from the TUI or CLI. Active tunnels run as background `ssh -N` processes and are cleaned up on exit.
+
+## TUI usage
+
+Press `T` on any host to open the tunnel overlay. From here you can add, edit, delete and start/stop tunnels.
+
+| Key | Action |
+|-----|--------|
+| `j` / `k` | Navigate |
+| `Enter` | Start / stop tunnel |
+| `a` | Add tunnel |
+| `e` | Edit tunnel |
+| `d` | Delete tunnel |
+| `PgDn` / `PgUp` | Page down / up |
+| `q` / `Esc` | Back |
+
+Hosts with active tunnels appear green in the host list. The detail panel also shows configured tunnels for the selected host.
+
+## Tunnel types
+
+The tunnel form lets you choose between three types using `Space` to cycle:
+
+- **LocalForward** (`L`): Forwards a local port to a remote destination. For example, `L:8080:localhost:80` lets you visit `localhost:8080` in your browser and the traffic arrives at port 80 on the remote server. Common use: accessing a remote database or web app that only listens on localhost
+- **RemoteForward** (`R`): The reverse. Forwards a remote port to a local destination. Traffic hitting the remote port is tunneled back to your machine. Common use: exposing a local development server to a remote host
+- **DynamicForward** (`D`): SOCKS proxy (a general-purpose proxy that routes any TCP traffic through the remote host). Creates a local SOCKS5 proxy. Common use: browsing the web through a remote server's network
+
+## How tunnels work
+
+When you start a tunnel, purple launches `ssh -F <config_path> -N -- <alias>` as a background process. The `-N` flag tells SSH not to execute a remote command (just forward ports). The tunnel process runs with `stdin` set to null and `stderr` piped for error detection.
+
+Tunnel processes run in their own process group (a Unix mechanism that isolates them from purple's signal handling) so they don't receive purple's signals. This means `Ctrl+C` in the TUI doesn't kill your tunnels.
+
+When you connect to a host that already has an active tunnel, purple adds `-o ClearAllForwardings=yes` to the SSH command to prevent "Address already in use" errors from duplicate port bindings.
+
+## Tunnel rules in your config
+
+Tunnel rules are stored as standard SSH config directives (`LocalForward`, `RemoteForward`, `DynamicForward`). These are native OpenSSH options, not purple-specific. This means they are visible in any text editor, work with the `ssh` command directly and survive manual config edits.
+
+The parser supports multiple formats:
+- `port host:port` (standard)
+- `bind_addr:port host:port` (with bind address)
+- `[ipv6_addr]:port host:port` (bracketed IPv6)
+- Dynamic forwards: just `port` or `bind_addr:port`
+
+## Cleanup
+
+Active tunnels are cleaned up automatically when purple exits or panics (via Rust's `Drop` trait, a mechanism that runs cleanup code when a value goes out of scope). Tunnels are also cleaned up when purging stale hosts (after a successful config write). The tunnel process is polled periodically to detect if it has terminated unexpectedly.
+
+## Password integration
+
+Tunnels support the same askpass mechanism as regular connections. If a host has a password source configured, purple sets the SSH_ASKPASS environment variables for the tunnel process so it can authenticate automatically.
+
+## CLI alternative
+
+The CLI provides the same functionality for scripting:
+
+```bash
+purple tunnel list                              # list all tunnels
+purple tunnel list myserver                     # list tunnels for a host
+purple tunnel add myserver L:8080:localhost:80  # add local forward
+purple tunnel remove myserver L:8080:localhost:80
+purple tunnel start myserver                    # start tunnel (Ctrl+C to stop)
+```
+
+The CLI format uses `TYPE:LOCAL_PORT:REMOTE_HOST:REMOTE_PORT`:
+
+- `L:8080:localhost:80` - local forward: local port 8080 to remote localhost:80
+- `R:9090:localhost:3000` - remote forward: remote port 9090 to local localhost:3000
+- `D:1080` - dynamic forward (SOCKS proxy) on local port 1080
