@@ -116,6 +116,29 @@ What the AI client sends and receives:
 ← {"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text","text":"{\"exit_code\":0,\"stdout\":\" 14:32 up 42 days\",\"stderr\":\"\"}"}]}}
 ```
 
+## Troubleshooting
+
+### "No such file or directory" on startup
+
+MCP clients spawn `purple` as a child process with a minimal PATH (typically `/usr/local/bin`, `/opt/homebrew/bin`, `/usr/bin`, `/bin`). If you installed purple via `curl` the binary lives in `~/.local/bin` which is not in that PATH.
+
+Fix: use the full path in your MCP config:
+
+```json
+{
+  "mcpServers": {
+    "purple": {
+      "command": "/Users/you/.local/bin/purple",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+Find your path with `which purple`.
+
+Homebrew installs (`/opt/homebrew/bin/purple`) are usually found automatically.
+
 ## Limitations
 
 - Stdio transport only. No HTTP or SSE
