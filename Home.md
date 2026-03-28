@@ -10,8 +10,9 @@ From one TUI (terminal user interface) you can:
 - **Browse remote files** in a split-screen explorer and copy with a keystroke
 - **Run command snippets** across one host, a selection or all hosts at once
 - **Retrieve SSH passwords** automatically (OS Keychain, 1Password, Bitwarden, pass, HashiCorp Vault or a custom command)
+- **Integrate with AI agents** via MCP (Model Context Protocol). Claude Code, Cursor and other AI assistants can query hosts, run commands and manage containers
 
-Written in Rust as a single binary with 4700+ tests. MIT license.
+Written in Rust as a single binary with 4800+ tests. MIT license.
 
 ## Install
 
@@ -44,6 +45,7 @@ See [[Getting Started]] for a walkthrough.
 | **[[Password Management]]** | OS Keychain, 1Password, Bitwarden, pass, HashiCorp Vault, custom commands |
 | **[[SSH Tunnels]]** | LocalForward, RemoteForward, DynamicForward. TUI and CLI |
 | **[[Tags and Search]]** | User tags, provider tags, fuzzy and exact filtering |
+| **[[MCP Server]]** | AI agent integration via Model Context Protocol. Claude Code, Cursor and other MCP clients |
 | **Round-trip fidelity** | Comments, indentation, unknown directives, CRLF and Include files all preserved |
 
 ## Additional features
@@ -71,6 +73,7 @@ See [[Getting Started]] for a walkthrough.
 - [[Container Management]]
 - [[SSH Tunnels]]
 - [[Tags and Search]]
+- [[MCP Server]]
 - [[CLI Reference]]
 - [[Keybindings]]
 - [[FAQ]]

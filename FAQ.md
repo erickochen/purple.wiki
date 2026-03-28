@@ -70,6 +70,10 @@ The name `purple` was taken on crates.io. The binary is still called `purple`.
 
 No. No account, no signup, no telemetry. purple is a local binary. The only network request it makes on its own is a GitHub release check for updates (cached 24 hours).
 
+### Can AI assistants use purple?
+
+Yes. Run `purple mcp` to start a Model Context Protocol server. Claude Code, Cursor and other MCP-compatible AI assistants can list hosts, run commands and manage containers through your SSH config. See [[MCP Server]] for setup instructions.
+
 ### Which terminal emulators work?
 
 Any terminal that supports ANSI escape codes. Tested with iTerm2, Terminal.app, Alacritty, kitty, WezTerm, Warp and Windows Terminal (via WSL). Respects NO_COLOR and adapts to three color tiers: modifiers only, ANSI 16 and truecolor.

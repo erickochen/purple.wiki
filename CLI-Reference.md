@@ -78,3 +78,12 @@ purple snippet run NAME --all --parallel           # run concurrently
 purple password set myserver        # store password in OS keychain
 purple password remove myserver     # remove from keychain
 ```
+
+## MCP server
+
+```bash
+purple mcp                              # start MCP server for AI agents (stdio JSON-RPC)
+purple --config ~/other/ssh_config mcp  # with custom config
+```
+
+See [[MCP Server]] for client setup and available tools.
