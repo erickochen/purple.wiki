@@ -12,7 +12,7 @@ From one TUI (terminal user interface) you can:
 - **Retrieve SSH passwords** automatically (OS Keychain, 1Password, Bitwarden, pass, HashiCorp Vault or a custom command)
 - **Integrate with AI agents** via MCP (Model Context Protocol). Claude Code, Cursor and other AI assistants can query hosts, run commands and manage containers
 
-Written in Rust as a single binary with 4800+ tests. MIT license.
+Written in Rust as a single binary with 5000+ tests. MIT license.
 
 ## Install
 
