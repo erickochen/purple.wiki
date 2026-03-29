@@ -34,6 +34,7 @@ purple provider add azure --token /path/to/sp.json --regions SUBSCRIPTION_ID
 purple provider add tailscale                               # local CLI, no token
 purple provider add tailscale --token tskey-api-YOUR_KEY    # API
 purple provider add oracle --token ~/.oci/config --compartment OCID --regions eu-amsterdam-1
+purple provider add ovh --token APP_KEY:APP_SECRET:CONSUMER_KEY --project PROJECT_ID
 purple provider add digitalocean --token TOKEN --no-auto-sync
 purple provider list
 purple provider remove digitalocean

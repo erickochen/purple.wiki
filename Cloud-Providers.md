@@ -1,4 +1,4 @@
-purple syncs servers from twelve cloud providers into your SSH config. Each provider is configured with an API token (or credentials file). Synced hosts get an alias prefix (a short provider identifier followed by the server name, e.g. `do-web-1` for a DigitalOcean droplet named "web-1") and are tracked via comments in your config.
+purple syncs servers from thirteen cloud providers into your SSH config. Each provider is configured with an API token (or credentials file). Synced hosts get an alias prefix (a short provider identifier followed by the server name, e.g. `do-web-1` for a DigitalOcean droplet named "web-1") and are tracked via comments in your config.
 
 ## Supported providers
 
@@ -11,6 +11,7 @@ purple syncs servers from twelve cloud providers into your SSH config. Each prov
 | **Hetzner** | API token | `purple provider add hetzner --token YOUR_TOKEN` |
 | **Linode (Akamai)** | API token | `purple provider add linode --token YOUR_TOKEN` |
 | **Oracle Cloud (OCI)** | `~/.oci/config` file | `purple provider add oracle --token ~/.oci/config --compartment OCID` |
+| **OVHcloud** | App key + app secret + consumer key | `purple provider add ovh --token APP_KEY:APP_SECRET:CONSUMER_KEY --project PROJECT_ID` |
 | **Proxmox VE** | API token + cluster URL | `purple provider add proxmox --url https://pve:8006 --token TOKEN` |
 | **Scaleway** | Secret key | `purple provider add scaleway --token YOUR_TOKEN --regions fr-par-1` |
 | **Tailscale** | Local CLI (no token) or API key | `purple provider add tailscale` |
@@ -82,6 +83,7 @@ Provider metadata (server details like region, instance type and OS) is stored a
 | Hetzner | location, type, image, status |
 | Linode | region, plan, image, status |
 | OCI | region, shape, os, status |
+| OVHcloud | region, type, image, status |
 | Proxmox VE | node, type, specs, os, status |
 | Scaleway | zone, type, image, status |
 | Tailscale | os, status |
@@ -196,6 +198,26 @@ Freeform tags synced (defined_tags ignored).
 ```bash
 purple provider add oracle --token ~/.oci/config --compartment ocid1.compartment.oc1..aaa --regions eu-amsterdam-1
 ```
+
+### OVHcloud
+
+OVH Public Cloud instances. Multi-region sync via the OVH API.
+
+**Authentication:**
+
+1. Create API credentials at https://eu.api.ovh.com/createApp (or ca/us equivalent)
+2. Generate a consumer key with read access to `/cloud/project/*`
+3. Find your Public Cloud project ID in the OVH control panel
+
+Token format: `app_key:app_secret:consumer_key` (colon-separated).
+
+```bash
+purple provider add ovh --token APP_KEY:APP_SECRET:CONSUMER_KEY --project PROJECT_ID
+```
+
+In the TUI, press Enter on the Endpoint field to pick EU, CA or US (defaults to EU).
+
+Metadata synced: region, type (flavor), image, status.
 
 ### Proxmox VE
 
