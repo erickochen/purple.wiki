@@ -1,4 +1,4 @@
-purple syncs servers from fourteen cloud providers into your SSH config. Each provider is configured with an API token (or credentials file). Synced hosts get an alias prefix (a short provider identifier followed by the server name, e.g. `do-web-1` for a DigitalOcean droplet named "web-1") and are tracked via comments in your config.
+purple syncs servers from fifteen cloud providers into your SSH config. Each provider is configured with an API token (or credentials file). Synced hosts get an alias prefix (a short provider identifier followed by the server name, e.g. `do-web-1` for a DigitalOcean droplet named "web-1") and are tracked via comments in your config.
 
 ## Supported providers
 
@@ -9,6 +9,7 @@ purple syncs servers from fourteen cloud providers into your SSH config. Each pr
 | **DigitalOcean** | Personal access token | `purple provider add digitalocean --token YOUR_TOKEN` |
 | **GCP** | Service account JSON or access token | `purple provider add gcp --token /path/to/sa-key.json --project my-project` |
 | **Hetzner** | API token | `purple provider add hetzner --token YOUR_TOKEN` |
+| **i3D.net** | API key | `purple provider add i3d --token YOUR_API_KEY` |
 | **Leaseweb** | API key | `purple provider add leaseweb --token YOUR_API_KEY` |
 | **Linode (Akamai)** | API token | `purple provider add linode --token YOUR_TOKEN` |
 | **Oracle Cloud (OCI)** | `~/.oci/config` file | `purple provider add oracle --token ~/.oci/config --compartment OCID` |
@@ -82,6 +83,8 @@ Provider metadata (server details like region, instance type and OS) is stored a
 | DigitalOcean | region, size, image, status |
 | GCP | zone, machine, os, status |
 | Hetzner | location, type, image, status |
+| i3D.net (dedicated) | type, specs |
+| i3D.net (FlexMetal) | location, type, os, status |
 | Leaseweb (dedicated) | location, specs, status |
 | Leaseweb (cloud) | region, type, image, status |
 | Linode | region, plan, image, status |
@@ -221,6 +224,20 @@ purple provider add ovh --token APP_KEY:APP_SECRET:CONSUMER_KEY --project PROJEC
 In the TUI, press Enter on the Endpoint field to pick EU, CA or US (defaults to EU).
 
 Metadata synced: region, type (flavor), image, status.
+
+### i3D.net
+
+Dedicated/game servers and FlexMetal on-demand bare metal. Both product lines are synced in a single operation.
+
+**Authentication:**
+1. Generate an API key at https://customer.i3d.net (Profile > API Keys)
+2. Optionally restrict the key to specific IP ranges
+
+```bash
+purple provider add i3d --token YOUR_API_KEY
+```
+
+Dedicated servers use `host-` prefix for IDs, FlexMetal uses `flex-` prefix. Dedicated server metadata includes category and CPU specs. FlexMetal metadata includes location, instance type, OS and status. FlexMetal tags are synced as provider tags.
 
 ### Leaseweb
 

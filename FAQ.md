@@ -36,7 +36,7 @@ Yes. Press `f` on any host to open the remote file explorer. Local files on the 
 
 ### What cloud providers are supported?
 
-AWS EC2, Azure, DigitalOcean, GCP (Compute Engine), Hetzner, Linode (Akamai), Oracle Cloud Infrastructure (OCI), OVHcloud, Proxmox VE, Scaleway, Tailscale, UpCloud and Vultr. See [[Cloud Providers]].
+AWS EC2, Azure, DigitalOcean, GCP (Compute Engine), Hetzner, i3D.net, Leaseweb, Linode (Akamai), Oracle Cloud Infrastructure (OCI), OVHcloud, Proxmox VE, Scaleway, Tailscale, UpCloud and Vultr. See [[Cloud Providers]].
 
 ### How does provider sync handle name conflicts?
 
