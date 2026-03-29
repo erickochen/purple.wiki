@@ -43,6 +43,7 @@ Press `?` on any screen in the TUI to see context-sensitive help.
 |-----|--------|
 | Type | Filter hosts |
 | `Enter` | Connect to selected |
+| `Ctrl+E` | Edit selected host |
 | `Esc` | Cancel search |
 | `Tab` / `Shift+Tab` | Next / previous result |
 
