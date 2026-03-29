@@ -1,4 +1,4 @@
-purple syncs servers from thirteen cloud providers into your SSH config. Each provider is configured with an API token (or credentials file). Synced hosts get an alias prefix (a short provider identifier followed by the server name, e.g. `do-web-1` for a DigitalOcean droplet named "web-1") and are tracked via comments in your config.
+purple syncs servers from fourteen cloud providers into your SSH config. Each provider is configured with an API token (or credentials file). Synced hosts get an alias prefix (a short provider identifier followed by the server name, e.g. `do-web-1` for a DigitalOcean droplet named "web-1") and are tracked via comments in your config.
 
 ## Supported providers
 
@@ -9,6 +9,7 @@ purple syncs servers from thirteen cloud providers into your SSH config. Each pr
 | **DigitalOcean** | Personal access token | `purple provider add digitalocean --token YOUR_TOKEN` |
 | **GCP** | Service account JSON or access token | `purple provider add gcp --token /path/to/sa-key.json --project my-project` |
 | **Hetzner** | API token | `purple provider add hetzner --token YOUR_TOKEN` |
+| **Leaseweb** | API key | `purple provider add leaseweb --token YOUR_API_KEY` |
 | **Linode (Akamai)** | API token | `purple provider add linode --token YOUR_TOKEN` |
 | **Oracle Cloud (OCI)** | `~/.oci/config` file | `purple provider add oracle --token ~/.oci/config --compartment OCID` |
 | **OVHcloud** | App key + app secret + consumer key | `purple provider add ovh --token APP_KEY:APP_SECRET:CONSUMER_KEY --project PROJECT_ID` |
@@ -81,6 +82,8 @@ Provider metadata (server details like region, instance type and OS) is stored a
 | DigitalOcean | region, size, image, status |
 | GCP | zone, machine, os, status |
 | Hetzner | location, type, image, status |
+| Leaseweb (dedicated) | location, specs, status |
+| Leaseweb (cloud) | region, type, image, status |
 | Linode | region, plan, image, status |
 | OCI | region, shape, os, status |
 | OVHcloud | region, type, image, status |
@@ -218,6 +221,19 @@ purple provider add ovh --token APP_KEY:APP_SECRET:CONSUMER_KEY --project PROJEC
 In the TUI, press Enter on the Endpoint field to pick EU, CA or US (defaults to EU).
 
 Metadata synced: region, type (flavor), image, status.
+
+### Leaseweb
+
+Dedicated servers and public cloud instances. Both product lines are synced in a single operation.
+
+**Authentication:**
+1. Generate an API key at https://secure.leaseweb.com/api-client-management/
+
+```bash
+purple provider add leaseweb --token YOUR_API_KEY
+```
+
+Dedicated servers use `bm-` prefix for IDs, cloud instances use `cloud-` prefix. Dedicated server metadata includes location (datacenter site), specs (CPU and RAM) and delivery status. Cloud instance metadata includes region, instance type, OS image and state.
 
 ### Proxmox VE
 
