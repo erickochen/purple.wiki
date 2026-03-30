@@ -48,6 +48,7 @@ Search matches across:
 - User
 - Tags (user and provider)
 - Provider name
+- Pattern names (e.g. `*.example.com`)
 
 ### Search syntax
 

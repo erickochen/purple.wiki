@@ -82,6 +82,10 @@ purple --config ~/other/ssh_config
 
 Press `?` on any screen to see the keybindings for that screen. See [[Keybindings]] for the full reference.
 
+## Host patterns
+
+SSH configs often contain wildcard blocks like `Host *.example.com` or `Host 10.30.0.*` that apply settings to groups of hosts. purple shows these in a dedicated **Patterns** group at the bottom of the host list. Press `A` to add a new pattern, or use `e`/`d`/`c` to edit, delete and clone existing patterns. See [[Host Patterns]] for details.
+
 ## Next steps
 
 - [[Cloud Providers]] - Sync servers from AWS, Azure, GCP and 13 more
@@ -90,3 +94,4 @@ Press `?` on any screen to see the keybindings for that screen. See [[Keybinding
 - [[Password Management]] - Automatic SSH password retrieval
 - [[Container Management]] - Docker and Podman over SSH
 - [[Tags and Search]] - Organize and filter hosts
+- [[Host Patterns]] - Manage SSH wildcard patterns

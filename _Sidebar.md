@@ -11,6 +11,7 @@
 - [[Container Management]]
 - [[SSH Tunnels]]
 - [[Tags and Search]]
+- [[Host Patterns]]
 - [[MCP Server]]
 
 **Reference**

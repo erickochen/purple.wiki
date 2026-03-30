@@ -45,6 +45,7 @@ See [[Getting Started]] for a walkthrough.
 | **[[Password Management]]** | OS Keychain, 1Password, Bitwarden, pass, HashiCorp Vault, custom commands |
 | **[[SSH Tunnels]]** | LocalForward, RemoteForward, DynamicForward. TUI and CLI |
 | **[[Tags and Search]]** | User tags, provider tags, fuzzy and exact filtering |
+| **[[Host Patterns]]** | Manage SSH wildcard patterns (`Host *.example.com`) from the TUI |
 | **[[MCP Server]]** | AI agent integration via Model Context Protocol. Claude Code, Cursor and other MCP clients |
 | **Round-trip fidelity** | Comments, indentation, unknown directives, CRLF and Include files all preserved |
 
@@ -52,7 +53,7 @@ See [[Getting Started]] for a walkthrough.
 
 - **Bulk import** from hosts files or `~/.ssh/known_hosts` (press `I`)
 - **SSH key management** Browse keys with metadata and host linking (press `K`)
-- **Detail panel** Split-pane view with connection info, activity sparkline, tags, metadata (press `v`)
+- **Detail panel** Split-pane view with connection info, activity sparkline, tags, metadata, inherited pattern directives (press `v`)
 - **TCP ping** Connectivity check per host or all at once (press `p` / `P`)
 - **Clipboard** Copy SSH command (`y`) or config block (`x`)
 - **Atomic writes** Temp file, chmod 600, rename. Automatic backups (last 5)
@@ -73,6 +74,7 @@ See [[Getting Started]] for a walkthrough.
 - [[Container Management]]
 - [[SSH Tunnels]]
 - [[Tags and Search]]
+- [[Host Patterns]]
 - [[MCP Server]]
 - [[CLI Reference]]
 - [[Keybindings]]

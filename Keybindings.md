@@ -8,9 +8,10 @@ Press `?` on any screen in the TUI to see context-sensitive help.
 | `PgDn` / `PgUp` | Page down / up |
 | `Enter` | Connect to selected host |
 | `a` | Add new host |
-| `e` | Edit selected host |
-| `d` | Delete selected host |
-| `c` | Clone host |
+| `A` | Add pattern |
+| `e` | Edit selected host or pattern |
+| `d` | Delete selected host or pattern |
+| `c` | Clone host or pattern |
 | `y` | Copy SSH command |
 | `x` | Export config block to clipboard |
 | `/` | Search and filter |
