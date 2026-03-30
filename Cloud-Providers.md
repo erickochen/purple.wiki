@@ -1,4 +1,4 @@
-purple syncs servers from fifteen cloud providers into your SSH config. Each provider is configured with an API token (or credentials file). Synced hosts get an alias prefix (a short provider identifier followed by the server name, e.g. `do-web-1` for a DigitalOcean droplet named "web-1") and are tracked via comments in your config.
+purple syncs servers from sixteen cloud providers into your SSH config. Each provider is configured with an API token (or credentials file). Synced hosts get an alias prefix (a short provider identifier followed by the server name, e.g. `do-web-1` for a DigitalOcean droplet named "web-1") and are tracked via comments in your config.
 
 ## Supported providers
 
@@ -17,6 +17,7 @@ purple syncs servers from fifteen cloud providers into your SSH config. Each pro
 | **Proxmox VE** | API token + cluster URL | `purple provider add proxmox --url https://pve:8006 --token TOKEN` |
 | **Scaleway** | Secret key | `purple provider add scaleway --token YOUR_TOKEN --regions fr-par-1` |
 | **Tailscale** | Local CLI (no token) or API key | `purple provider add tailscale` |
+| **TransIP** | RSA private key or Bearer token | `purple provider add transip --token LOGIN:~/.transip/key.pem` |
 | **UpCloud** | API token | `purple provider add upcloud --token YOUR_TOKEN` |
 | **Vultr** | API token | `purple provider add vultr --token YOUR_TOKEN` |
 
@@ -93,6 +94,7 @@ Provider metadata (server details like region, instance type and OS) is stored a
 | Proxmox VE | node, type, specs, os, status |
 | Scaleway | zone, type, image, status |
 | Tailscale | os, status |
+| TransIP | zone, plan, os, status |
 | UpCloud | zone, plan, image, status |
 | Vultr | region, plan, os, status |
 
@@ -238,6 +240,28 @@ purple provider add i3d --token YOUR_API_KEY
 ```
 
 Dedicated servers use `host-` prefix for IDs, FlexMetal uses `flex-` prefix. Dedicated server metadata includes category and CPU specs. FlexMetal metadata includes location, instance type, OS and status. FlexMetal tags are synced as provider tags.
+
+### TransIP
+
+TransIP VPS instances. Supports two authentication methods.
+
+**Option 1: RSA Private Key (recommended)**
+1. Generate API credentials in the TransIP control panel (Account > API)
+2. Download the RSA private key file
+3. Use format `LOGIN:/path/to/private.key`
+
+**Option 2: Pre-generated Bearer Token**
+1. Generate a token in the TransIP control panel
+2. Use the token directly
+
+**CLI:**
+```bash
+purple provider add transip --token LOGIN:~/.transip/key.pem
+# or with pre-generated token:
+purple provider add transip --token YOUR_BEARER_TOKEN
+```
+
+Native VPS tags are synced as provider tags.
 
 ### Leaseweb
 

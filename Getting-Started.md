@@ -84,7 +84,7 @@ Press `?` on any screen to see the keybindings for that screen. See [[Keybinding
 
 ## Next steps
 
-- [[Cloud Providers]] - Sync servers from AWS, Azure, GCP and 12 more
+- [[Cloud Providers]] - Sync servers from AWS, Azure, GCP and 13 more
 - [[Command Snippets]] - Save and run commands across hosts
 - [[File Explorer]] - Visual file transfer
 - [[Password Management]] - Automatic SSH password retrieval

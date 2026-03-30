@@ -5,7 +5,7 @@ purple is a free, open-source terminal SSH client and SSH config manager for mac
 From one TUI (terminal user interface) you can:
 
 - **Search and connect** to any host instantly with fuzzy search and frecency sorting
-- **Sync servers** from 15 cloud providers (AWS, Azure, DigitalOcean, GCP, Hetzner, i3D.net, Leaseweb, Linode, OCI, OVHcloud, Proxmox, Scaleway, Tailscale, UpCloud and Vultr)
+- **Sync servers** from 16 cloud providers (AWS, Azure, DigitalOcean, GCP, Hetzner, i3D.net, Leaseweb, Linode, OCI, OVHcloud, Proxmox, Scaleway, Tailscale, TransIP, UpCloud and Vultr)
 - **Manage containers** over SSH (Docker and Podman, no agent required)
 - **Browse remote files** in a split-screen explorer and copy with a keystroke
 - **Run command snippets** across one host, a selection or all hosts at once
@@ -38,7 +38,7 @@ See [[Getting Started]] for a walkthrough.
 | Feature | Description |
 |---------|-------------|
 | **Search and connect** | Instant fuzzy search across aliases, hostnames, users, tags and providers. Frecency sorting surfaces most-used hosts |
-| **[[Cloud Providers]]** | Sync from AWS EC2, Azure, DigitalOcean, GCP, Hetzner, i3D.net, Leaseweb, Linode, OCI, OVHcloud, Proxmox VE, Scaleway, Tailscale, UpCloud and Vultr |
+| **[[Cloud Providers]]** | Sync from AWS EC2, Azure, DigitalOcean, GCP, Hetzner, i3D.net, Leaseweb, Linode, OCI, OVHcloud, Proxmox VE, Scaleway, Tailscale, TransIP, UpCloud and Vultr |
 | **[[Container Management]]** | Docker and Podman over SSH. No agent, no extra ports |
 | **[[File Explorer]]** | Dual-pane local/remote file browsing with scp transfer |
 | **[[Command Snippets]]** | Save commands, run on single host, selection or all hosts |
