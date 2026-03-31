@@ -18,7 +18,7 @@ Press `?` on any screen in the TUI to see context-sensitive help.
 | `#` | Filter by tag |
 | `t` | Tag host |
 | `s` | Cycle sort mode |
-| `g` | Group by provider |
+| `g` | Cycle group mode (none / provider / tag) |
 | `i` | All directives |
 | `v` | Toggle detail panel |
 | `[` / `]` | Scroll detail panel |
@@ -143,3 +143,12 @@ Press `?` on any screen in the TUI to see context-sensitive help.
 | `Enter` | Filter by tag |
 | `PgDn` / `PgUp` | Page down / up |
 | `q` / `Esc` / `#` | Back |
+
+## Group by Tag
+
+| Key | Action |
+|-----|--------|
+| `j` / `k` | Navigate |
+| `Enter` | Group by selected tag |
+| `PgDn` / `PgUp` | Page down / up |
+| `q` / `Esc` | Cancel |

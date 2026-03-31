@@ -36,6 +36,12 @@ In the TUI, press `t` to tag the selected host. An inline tag editor appears sho
 
 Press `#` to open the tag picker. Shows all tags with host counts. Select a tag to filter the host list. Close with `q`, `Esc` or `#`.
 
+### Grouping by tag
+
+Press `g` to cycle group modes. The third mode opens a tag picker where you select a user tag to group by. Hosts with that tag appear under a group header. Hosts without the tag appear at the top. This lets you organize hosts by product, environment, team or any other criteria you tag them with.
+
+The group preference is persisted. On next launch your hosts appear in the same grouping.
+
 ## Search
 
 Press `/` to open the search bar. Type to filter hosts instantly.
@@ -72,7 +78,7 @@ The search footer shows tag syntax hints and a match count (`N of M`).
 
 ## Sorting
 
-Press `s` in the host list to cycle sort modes. Press `g` to group by provider. A sort indicator appears next to the active column header. Sort mode and group preference are persisted in `~/.purple/preferences`.
+Press `s` in the host list to cycle sort modes. Press `g` to cycle group modes: ungrouped, group by provider or group by tag. When switching to tag grouping a picker shows all user tags. Select one and hosts with that tag are grouped under a header. Sort mode and group preference are persisted in `~/.purple/preferences`.
 
 ## Frecency
 
