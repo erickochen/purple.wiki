@@ -6,7 +6,7 @@ Press `?` on any screen in the TUI to see context-sensitive help.
 |-----|--------|
 | `j` / `k` | Navigate down and up |
 | `PgDn` / `PgUp` | Page down / up |
-| `Enter` | Connect to selected host |
+| `Enter` | Connect to selected host (on group header: collapse / expand) |
 | `a` | Add new host |
 | `A` | Add pattern |
 | `e` | Edit selected host or pattern |
@@ -27,6 +27,7 @@ Press `?` on any screen in the TUI to see context-sensitive help.
 | `P` | Ping all hosts (toggle) |
 | `S` | Cloud provider sync |
 | `Ctrl+Space` | Select / deselect host |
+| `Ctrl+A` | Select all visible / deselect all |
 | `r` | Run snippet on host(s) |
 | `R` | Run snippet on all visible |
 | `f` | Remote file explorer (scp) |
@@ -47,6 +48,8 @@ Press `?` on any screen in the TUI to see context-sensitive help.
 | `Ctrl+E` | Edit selected host |
 | `Esc` | Cancel search |
 | `Tab` / `Shift+Tab` | Next / previous result |
+| `Ctrl+Space` | Multi-select toggle |
+| `Ctrl+A` | Select all matching / deselect all |
 
 ## Forms
 

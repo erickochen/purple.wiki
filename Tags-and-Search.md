@@ -40,6 +40,8 @@ Press `#` to open the tag picker. Shows all tags with host counts. Select a tag 
 
 Press `g` to cycle group modes. The third mode opens a tag picker where you select a user tag to group by. Hosts with that tag appear under a group header. Hosts without the tag appear at the top. This lets you organize hosts by product, environment, team or any other criteria you tag them with.
 
+When grouped, navigate to a group header and press Enter to collapse/expand it. Collapsed groups show ▶, expanded groups show ▼. The collapse state is saved between sessions.
+
 The group preference is persisted. On next launch your hosts appear in the same grouping.
 
 ## Search

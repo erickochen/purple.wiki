@@ -278,7 +278,7 @@ Dedicated servers use `bm-` prefix for IDs, cloud instances use `cloud-` prefix.
 
 ### Proxmox VE
 
-Syncs QEMU VMs and LXC containers. Guest agent and LXC interface detection.
+Syncs QEMU VMs and LXC containers. VMs with QEMU guest agent installed show actual OS info (e.g. "Debian GNU/Linux 13 (trixie)") instead of generic kernel version. Guest agent and LXC interface detection for IP resolution.
 
 **Requirements:**
 - URL must start with `https://` (validated)
