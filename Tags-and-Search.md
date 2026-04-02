@@ -38,11 +38,11 @@ Press `#` to open the tag picker. Shows all tags with host counts. Select a tag 
 
 ### Grouping by tag
 
-Press `g` to cycle group modes. The third mode opens a tag picker where you select a user tag to group by. Hosts with that tag appear under a group header. Hosts without the tag appear at the top. This lets you organize hosts by product, environment, team or any other criteria you tag them with.
-
-When grouped, navigate to a group header and press Enter to collapse/expand it. Collapsed groups show ▶, expanded groups show ▼. The collapse state is saved between sessions.
+Press `g` to cycle group modes: ungrouped, provider or tag. In tag mode, the navigation bar at the top shows your most-used tags as tabs. Press Tab/Shift+Tab to filter by tag. Esc returns to "All".
 
 The group preference is persisted. On next launch your hosts appear in the same grouping.
+
+Search is scoped to the active tab. When a group is selected, `/` filters only within that group. Switch to the All tab first to search all hosts.
 
 ## Search
 
@@ -80,7 +80,7 @@ The search footer shows tag syntax hints and a match count (`N of M`).
 
 ## Sorting
 
-Press `s` in the host list to cycle sort modes. Press `g` to cycle group modes: ungrouped, group by provider or group by tag. When switching to tag grouping a picker shows all user tags. Select one and hosts with that tag are grouped under a header. Sort mode and group preference are persisted in `~/.purple/preferences`.
+Press `s` in the host list to cycle sort modes. Press `g` to cycle group modes: ungrouped, group by provider or group by tag. In tag mode, hosts are grouped by their most common tags, shown as tabs in the navigation bar. Sort mode and group preference are persisted in `~/.purple/preferences`.
 
 ## Frecency
 

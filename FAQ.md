@@ -32,7 +32,7 @@ No. The SSH user just needs permission to run Docker or Podman commands (e.g. me
 
 ### Can I transfer files?
 
-Yes. Press `f` on any host to open the remote file explorer. Local files on the left, remote on the right. See [[File Explorer]].
+Yes. Press `F` on any host to open the remote file explorer. Local files on the left, remote on the right. See [[File Explorer]].
 
 ### What cloud providers are supported?
 

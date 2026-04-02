@@ -6,7 +6,10 @@ Press `?` on any screen in the TUI to see context-sensitive help.
 |-----|--------|
 | `j` / `k` | Navigate down and up |
 | `PgDn` / `PgUp` | Page down / up |
-| `Enter` | Connect to selected host (on group header: collapse / expand) |
+| `Enter` | Connect to selected host |
+| `Tab` | Next group tab (filter by group) |
+| `Shift+Tab` | Previous group tab |
+| `Esc` | Clear group filter / quit |
 | `a` | Add new host |
 | `A` | Add pattern |
 | `e` | Edit selected host or pattern |
@@ -30,7 +33,7 @@ Press `?` on any screen in the TUI to see context-sensitive help.
 | `Ctrl+A` | Select all visible / deselect all |
 | `r` | Run snippet on host(s) |
 | `R` | Run snippet on all visible |
-| `f` | Remote file explorer (scp) |
+| `F` | Remote file explorer (scp) |
 | `C` | Containers (Docker / Podman) |
 | `T` | Manage host tunnels |
 | `I` | Import from known_hosts |
@@ -146,12 +149,3 @@ Press `?` on any screen in the TUI to see context-sensitive help.
 | `Enter` | Filter by tag |
 | `PgDn` / `PgUp` | Page down / up |
 | `q` / `Esc` / `#` | Back |
-
-## Group by Tag
-
-| Key | Action |
-|-----|--------|
-| `j` / `k` | Navigate |
-| `Enter` | Group by selected tag |
-| `PgDn` / `PgUp` | Page down / up |
-| `q` / `Esc` | Cancel |

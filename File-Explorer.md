@@ -1,4 +1,4 @@
-Press `f` on any host to open a split-screen file explorer. Your local filesystem on the left, the remote server on the right. Navigate directories, select files and copy them between machines with `Enter`. No more constructing scp paths (like `scp user@host:/var/log/app.log ./`) from memory.
+Press `F` on any host to open a split-screen file explorer. Your local filesystem on the left, the remote server on the right. Navigate directories, select files and copy them between machines with `Enter`. No more constructing scp paths (like `scp user@host:/var/log/app.log ./`) from memory.
 
 ## How it works
 

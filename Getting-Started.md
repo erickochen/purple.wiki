@@ -77,6 +77,7 @@ purple --config ~/other/ssh_config
 | `PgDn` / `PgUp` | Page down / up |
 | `/` | Search |
 | `Enter` | Connect |
+| `Tab` / `Shift+Tab` | Cycle group tabs (filter by provider or tag) |
 | `?` | Help (context-sensitive) |
 | `q` / `Esc` | Quit |
 

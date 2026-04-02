@@ -52,7 +52,7 @@ Press `v` to open the detail panel. When a pattern is selected, the detail panel
 - **Tags** assigned to the pattern
 - **Matches** listing all concrete hosts whose alias or hostname matches the pattern
 
-When a concrete host is selected, the detail panel shows an **inherited directives** section at the bottom. This lists all pattern blocks that match the host, with their directives. This helps you understand which settings are inherited from wildcard blocks.
+When a concrete host is selected, the detail panel shows a **PATTERN MATCH** section at the bottom. This lists all pattern blocks that match the host, with their directives. This helps you understand which settings are inherited from wildcard blocks.
 
 ## Search and filtering
 
