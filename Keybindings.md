@@ -20,7 +20,7 @@ Press `?` on any screen in the TUI to see context-sensitive help.
 | `/` | Search and filter |
 | `#` | Filter by tag |
 | `t` | Tag host |
-| `s` | Cycle sort mode |
+| `s` | Cycle sort mode (config order / A-Z alias / A-Z hostname / most used / most recent / down first) |
 | `g` | Cycle group mode (none / provider / tag) |
 | `i` | All directives |
 | `v` | Toggle detail panel |
@@ -28,6 +28,7 @@ Press `?` on any screen in the TUI to see context-sensitive help.
 | `u` | Undo last delete |
 | `p` | Ping selected host (toggle) |
 | `P` | Ping all hosts (toggle) |
+| `!` | Down-only filter (show unreachable hosts) |
 | `S` | Cloud provider sync |
 | `Ctrl+Space` | Select / deselect host |
 | `Ctrl+A` | Select all visible / deselect all |

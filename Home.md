@@ -54,7 +54,7 @@ See [[Getting Started]] for a walkthrough.
 - **Bulk import** from hosts files or `~/.ssh/known_hosts` (press `I`)
 - **SSH key management** Browse keys with metadata and host linking (press `K`)
 - **Detail panel** Split-pane view with connection info, activity sparkline, tags, metadata, inherited pattern directives (press `v`)
-- **TCP ping** Connectivity check per host or all at once (press `p` / `P`)
+- **Health status** TCP ping with RTT measurement. Status dot (green/amber/red) and response time per host. Auto-ping on startup. Sort by status (`s`), filter unreachable only (`!`). Press `p` / `P` to refresh
 - **Clipboard** Copy SSH command (`y`) or config block (`x`)
 - **Atomic writes** Temp file, chmod 600, rename. Automatic backups (last 5)
 - **Host key reset** Detects changed host keys, offers to remove and reconnect
