@@ -26,8 +26,8 @@ Press `?` on any screen in the TUI to see context-sensitive help.
 | `v` | Toggle detail panel |
 | `[` / `]` | Scroll detail panel |
 | `u` | Undo last delete |
-| `p` | Ping selected host (toggle) |
-| `P` | Ping all hosts (toggle) |
+| `p` | Ping selected host. ProxyJump hosts inherit bastion status |
+| `P` | Ping all hosts. ProxyJump hosts inherit bastion status |
 | `!` | Down-only filter (show unreachable hosts) |
 | `S` | Cloud provider sync |
 | `Ctrl+Space` | Select / deselect host |
