@@ -1,8 +1,8 @@
 ## What is purple?
 
-purple is a free, open-source terminal SSH client and SSH config manager for macOS and Linux. It reads and writes `~/.ssh/config` directly with full round-trip fidelity, preserving your comments, indentation and unknown directives through every edit.
+purple is a terminal cockpit for your servers. Search, connect, transfer files, manage containers and run commands across hosts from one TUI. Free, open-source Rust binary for macOS and Linux. Reads and writes `~/.ssh/config` directly with full round-trip fidelity, preserving your comments, indentation and unknown directives through every edit.
 
-From one TUI (terminal user interface) you can:
+From the TUI you can:
 
 - **Search and connect** to any host instantly with fuzzy search and frecency sorting
 - **Sync servers** from 16 cloud providers (AWS, Azure, DigitalOcean, GCP, Hetzner, i3D.net, Leaseweb, Linode, OCI, OVHcloud, Proxmox, Scaleway, Tailscale, TransIP, UpCloud and Vultr)
