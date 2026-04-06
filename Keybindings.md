@@ -57,9 +57,12 @@ Press `?` on any screen in the TUI to see context-sensitive help.
 
 ## Forms
 
+Forms use progressive disclosure. Required fields are shown first. Press `Tab` or `Down` from the last required field to expand and reveal optional fields.
+
 | Key | Action |
 |-----|--------|
-| `Tab` / `Shift+Tab` | Next / previous field |
+| `Tab` / `Down` | Next field (expands form if on last required field) |
+| `Shift+Tab` / `Up` | Previous field |
 | `Enter` | Save (or pick key/password on those fields) |
 | `Ctrl+D` | Set global default (in password picker) |
 | `Esc` | Cancel (asks to discard if changed) |

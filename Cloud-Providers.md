@@ -23,7 +23,7 @@ purple syncs servers from sixteen cloud providers into your SSH config. Each pro
 
 ## Setting up a provider
 
-Press `S` in the TUI to open the provider list. Navigate to a provider and press `Enter` to open the configuration form. Fill in your credentials (token, key file or profile name), select regions if applicable and confirm to start syncing. The provider list shows sync status, last sync time and stale host counts.
+Press `S` in the TUI to open the provider list. Navigate to a provider and press `Enter` to open the configuration form. The form starts with required fields only (e.g. just Token for DigitalOcean, or Token + Profile + Regions for AWS). Press `Tab` or `Down` from the last required field to expand and see optional fields like alias prefix, default user and SSH key. Fill in your credentials and confirm to start syncing. The provider list shows sync status, last sync time and stale host counts.
 
 Provider list keybindings:
 

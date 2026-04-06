@@ -20,7 +20,7 @@ The welcome dialog only appears once.
 
 ### From the TUI
 
-Press `a` to open the add host form. Fill in the alias (a short name you use to connect, e.g. `webserver`), hostname (IP address or domain name), user, port and optionally an SSH key and password source. Press `Enter` to save.
+Press `a` to open the add host form. The form starts with just two fields: name (a short alias you use to connect, e.g. `webserver`) and hostname (IP address or domain name). Press `Enter` to save, or press `Tab` / `Down` from the hostname field to expand the form and set optional fields like user, port, SSH key and password source.
 
 ### Quick-add from CLI
 
