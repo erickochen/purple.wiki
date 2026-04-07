@@ -78,4 +78,5 @@ See [[Getting Started]] for a walkthrough.
 - [[MCP Server]]
 - [[CLI Reference]]
 - [[Keybindings]]
+- [[Themes]]
 - [[FAQ]]

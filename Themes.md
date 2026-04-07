@@ -1,5 +1,3 @@
-# Themes
-
 purple ships with 11 built-in color themes and supports custom themes via TOML files. The theme system has three color tiers that adapt to your terminal's capabilities.
 
 ## Switching themes
