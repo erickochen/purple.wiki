@@ -16,7 +16,7 @@ Purple checks the prompt text (passed as the first argument by SSH) to avoid res
 
 ## Retry detection
 
-If the password is wrong, SSH calls ASKPASS again. Purple detects retries using a timestamp marker file in `~/.purple/askpass_markers/`. If the marker was created within 60 seconds, purple knows the previous password was rejected. It removes the marker and exits with an error so SSH falls back to the normal interactive password prompt. This prevents infinite loops with wrong passwords.
+If the password is wrong, SSH calls ASKPASS again. Purple detects retries using a timestamp marker file at `~/.purple/.askpass_<alias>`. If the marker was created within 60 seconds, purple knows the previous password was rejected. It removes the marker and exits with an error so SSH falls back to the normal interactive password prompt. This prevents infinite loops with wrong passwords.
 
 ## Global defaults
 

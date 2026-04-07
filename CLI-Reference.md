@@ -11,6 +11,7 @@ purple --list                       # list all configured hosts
 purple update                       # self-update to latest version
 purple --completions zsh            # generate shell completions (bash, zsh, fish)
 purple --demo                       # launch with built-in demo data
+purple --theme "Catppuccin Mocha"   # launch with a specific theme (session only)
 ```
 
 ## Host management
@@ -36,6 +37,10 @@ purple provider add tailscale                               # local CLI, no toke
 purple provider add tailscale --token tskey-api-YOUR_KEY    # API
 purple provider add oracle --token ~/.oci/config --compartment OCID --regions eu-amsterdam-1
 purple provider add ovh --token APP_KEY:APP_SECRET:CONSUMER_KEY --project PROJECT_ID
+purple provider add leaseweb --token YOUR_API_KEY
+purple provider add i3d --token YOUR_API_KEY
+purple provider add transip --token /path/to/private-key.pem
+purple provider add transip --token BEARER_TOKEN
 purple provider add digitalocean --token TOKEN --no-auto-sync
 purple provider list
 purple provider remove digitalocean
@@ -73,6 +78,21 @@ purple snippet run NAME --tag prod                 # run on hosts with tag
 purple snippet run NAME --all                      # run on all hosts
 purple snippet run NAME --all --parallel           # run concurrently
 ```
+
+## Themes
+
+```bash
+purple theme list                  # list available themes (built-in + custom)
+purple theme set <name>            # set the active theme
+```
+
+The `--theme` flag overrides the theme for a single session without saving:
+
+```bash
+purple --theme "Catppuccin Mocha"  # session-only override
+```
+
+11 built-in themes are included. Custom themes can be added as TOML files in `~/.purple/themes/`.
 
 ## Password management
 

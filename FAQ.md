@@ -74,6 +74,19 @@ No. No account, no signup, no telemetry. purple is a local binary. The only netw
 
 Yes. Run `purple mcp` to start a Model Context Protocol server. Claude Code, Cursor and other MCP-compatible AI assistants can list hosts, run commands and manage containers through your SSH config. See [[MCP Server]] for setup instructions.
 
+### Can I change the color theme?
+
+Press `m` in the host list to open the theme picker with live preview. 11 built-in themes are included. You can also set the theme via CLI:
+
+```bash
+purple theme list
+purple theme set "Dracula"
+```
+
+### Can I create custom themes?
+
+Yes. Place TOML files in `~/.purple/themes/`. Only `name` is required. Missing color slots fall back to the default Purple theme. See [[Themes]] for the full guide with all configurable color slots, ANSI overrides and examples.
+
 ### Which terminal emulators work?
 
 Any terminal that supports ANSI escape codes. Tested with iTerm2, Terminal.app, Alacritty, kitty, WezTerm, Warp and Windows Terminal (via WSL). Respects NO_COLOR and adapts to three color tiers: modifiers only, ANSI 16 and truecolor.

@@ -1,1 +1,42 @@
+# Build
+/target
+
+# macOS
 .DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+
+# Demo
+demo-record.py
+demo-screenshots.py
+demo.mov
+
+# IDE
+.idea/
+.vscode/
+.zed/
+*.swp
+*.swo
+*~
+
+# Fuzz
+fuzz/artifacts/
+fuzz/corpus/
+fuzz/target/
+
+# Proptest
+proptest-regressions/
+*.proptest-regressions
+
+# Environment
+.env
+.env.*
+
+# Claude Code
+CLAUDE.md
+.claude/
+docs/

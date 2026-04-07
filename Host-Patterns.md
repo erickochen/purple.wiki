@@ -29,6 +29,8 @@ These pattern blocks use SSH glob syntax to match against the alias typed on the
 | `!pattern` | Negation (exclude matches) | `*.example.com !internal.example.com` |
 | Space-separated | Multiple patterns | `prod staging` matches either |
 
+Patterns are separated by spaces, not commas. `Host *.dev *.staging` matches two patterns. `Host *.dev,*.staging` is treated as a single literal string and won't match anything useful.
+
 Negation patterns only exclude. A `Host` line with only negation patterns (like `!prod !staging`) never matches anything on its own.
 
 ## Managing patterns in the TUI
@@ -50,7 +52,7 @@ Press `v` to open the detail panel. When a pattern is selected, the detail panel
 
 - **Directives** in the pattern block
 - **Tags** assigned to the pattern
-- **Matches** listing all concrete hosts whose alias or hostname matches the pattern
+- **Matches** listing all concrete hosts whose alias matches the pattern
 
 When a concrete host is selected, the detail panel shows a **PATTERN MATCH** section at the bottom. This lists all pattern blocks that match the host, with their directives. This helps you understand which settings are inherited from wildcard blocks.
 
@@ -75,8 +77,28 @@ Host 10.30.0.*
 
 Pattern tags appear in the tag picker and contribute to tag counts.
 
+## Inherited directives
+
+When a pattern block defines ProxyJump, User or IdentityFile, matching hosts inherit those values. The host list shows the ↗ indicator for hosts with an inherited (or own) ProxyJump.
+
+When editing a host, inherited values appear as dimmed placeholders with their source pattern. For example, if `Host *` sets `ProxyJump gateway`, an empty ProxyJump field shows `gateway  ← *` in muted text. The value is not stored on the host. Typing a value overrides the inheritance. Clearing the field restores the placeholder.
+
+Clone (`c`) copies inherited values into the new host as own values so the clone is self-contained.
+
+### Self-referencing loop detection
+
+When a pattern like `Host *` defines `ProxyJump gateway`, the host `gateway` itself also matches that pattern. SSH would try to route gateway through itself, creating an infinite loop.
+
+purple detects this and warns you:
+
+- The ↗ indicator turns red in the host list
+- The detail panel ROUTE section shows a loop warning with a fix hint
+- The edit form shows the inherited ProxyJump in red with a suggested fix
+
+The fix is to exclude the jump host from the pattern using negation: `Host * !gateway`.
+
 ## How patterns work in SSH
 
 SSH processes `Host` blocks in config order (first match wins for each directive). A wildcard block like `Host *` applies to every connection, but only for directives not already set by an earlier, more specific block.
 
-purple matches patterns against the **alias** (the name typed on the command line), not the resolved hostname. This follows OpenSSH behavior. The detail panel additionally shows hostname matches for convenience.
+purple matches patterns against the **alias** (the name typed on the command line), not the resolved hostname. This follows OpenSSH behavior. A pattern like `Host 10.30.0.*` only applies to hosts whose alias matches (e.g. `Host 10.30.0.5`), not to hosts with a matching hostname (e.g. `Host myserver` with `Hostname 10.30.0.5`).

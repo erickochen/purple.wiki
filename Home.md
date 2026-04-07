@@ -61,7 +61,7 @@ See [[Getting Started]] for a walkthrough.
 - **Auto-reload** Detects external config changes every 4 seconds
 - **Self-update** `purple update` or TUI notification badge
 - **Shell completions** Bash, zsh and fish via `purple --completions`
-- **Minimal UI** Monochrome with purple accent. Works in any terminal. Respects [NO_COLOR](https://no-color.org/)
+- **Color themes** 11 built-in themes (default: Purple). Custom themes via `~/.purple/themes/`. Respects [NO_COLOR](https://no-color.org/)
 
 ## Navigation
 

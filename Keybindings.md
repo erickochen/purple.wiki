@@ -40,6 +40,7 @@ Press `?` on any screen in the TUI to see context-sensitive help.
 | `I` | Import from known_hosts |
 | `X` | Purge stale hosts |
 | `K` | SSH key list |
+| `m` | Theme picker |
 | `?` | Help |
 | `q` / `Esc` | Quit |
 
@@ -144,6 +145,15 @@ Forms use progressive disclosure. Required fields are shown first. Press `Tab` o
 | `R` | Refresh container list |
 | `PgDn` / `PgUp` | Page down / up |
 | `q` / `Esc` | Back |
+
+## Theme Picker
+
+| Key | Action |
+|-----|--------|
+| `j` / `k` | Navigate up / down |
+| `Enter` | Apply selected theme |
+| `Esc` | Cancel and restore previous theme |
+| `?` | Help |
 
 ## Tag Picker
 

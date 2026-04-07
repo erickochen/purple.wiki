@@ -12,6 +12,7 @@
 - [[SSH Tunnels]]
 - [[Tags and Search]]
 - [[Host Patterns]]
+- [[Themes]]
 - [[MCP Server]]
 
 **Reference**

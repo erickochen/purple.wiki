@@ -89,6 +89,7 @@ SSH configs often contain wildcard blocks like `Host *.example.com` or `Host 10.
 
 ## Next steps
 
+- [[FAQ#can-i-change-the-color-theme|Themes]] - 11 built-in color themes, custom themes via TOML
 - [[Cloud Providers]] - Sync servers from AWS, Azure, GCP and 13 more
 - [[Command Snippets]] - Save and run commands across hosts
 - [[File Explorer]] - Visual file transfer
