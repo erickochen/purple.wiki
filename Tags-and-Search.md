@@ -8,6 +8,8 @@ Organize hosts with tags. Tags are stored as SSH config comments (`# purple:tags
 - **Provider tags** (`# purple:provider_tags`) are synced from cloud providers. Always replaced on sync to match the remote exactly. You can see them but not edit them in the tag bar (they appear as read-only)
 - **Provider names** appear as virtual tags (e.g. `digitalocean`, `aws`). These are derived at runtime, not stored in the config
 - **`stale`** is a virtual tag for hosts that disappeared from a provider
+- **`vault-ssh`** is a virtual tag matching hosts using the HashiCorp Vault SSH secrets engine for certificate signing. See [[Vault SSH Certificates]]
+- **`vault-kv`** is a virtual tag matching hosts using the HashiCorp Vault KV secrets engine as a password source. See [[Password Management]]
 
 ### How tags are stored
 
@@ -66,6 +68,8 @@ Search matches across:
 | `tag:web` | Fuzzy tag filter (matches `web`, `webserver`, etc.) |
 | `tag=prod` | Exact tag filter (matches `prod` only) |
 | `tag:stale` | Filter stale hosts |
+| `tag:vault-ssh` | Filter hosts using Vault SSH certificate signing |
+| `tag:vault-kv` | Filter hosts using Vault KV as password source |
 
 ### Search keybindings
 

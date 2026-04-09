@@ -31,7 +31,7 @@ Press `Ctrl+D` in the password source picker to set a global default.
 
 ### In the TUI
 
-Open the host form (`e` to edit, `a` to add), navigate to the Password Source field and press `Enter` to open the picker. Select a source and fill in the required details.
+Open the host form (`e` to edit, `a` to add), navigate to the **Password Source** field and press `Enter` to open the picker. Select a source and fill in the required details. The picker lists each source with its HashiCorp/vendor name so there is no ambiguity. For example, the Vault KV secrets engine appears as **HashiCorp Vault KV**, clearly distinct from the **Vault SSH role** field directly above it in the same form (which configures the Vault SSH secrets engine for certificate signing). Both fields are independent and can be set on the same host.
 
 ### From the CLI
 
@@ -68,11 +68,13 @@ Runs `bw get password item-name` to retrieve the password. Requires the `bw` CLI
 
 Runs `pass show path/to/entry` and returns the first line. Uses [pass](https://www.passwordstore.org/).
 
-### HashiCorp Vault
+### Vault KV (HashiCorp Vault)
 
 **Value:** `vault:secret/path#field`
 
-Runs `vault kv get -field=field secret/path`. KV v2 secrets (HashiCorp Vault's key-value secret store, version 2, which supports versioning). Defaults to `password` field if no `#field` is specified. Requires the `VAULT_ADDR` environment variable (the URL of your Vault server) to be set.
+Reads a static password from the **HashiCorp Vault KV v2 secrets engine** (the key-value secret store, version 2, which supports versioning). Runs `vault kv get -field=field secret/path`. Defaults to the `password` field if no `#field` is specified. Requires the `VAULT_ADDR` environment variable (the URL of your Vault server) to be set and an active Vault session (`vault login` or `VAULT_TOKEN`).
+
+This is the **Vault KV** integration. It is distinct from **Vault SSH certificate signing**, which uses a different Vault secrets engine to mint short-lived SSH certificates instead of passwords. See [[Vault SSH Certificates]] for that feature. A host can use Vault KV for its password and Vault SSH for its certificate at the same time.
 
 ### Custom command
 

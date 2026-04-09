@@ -54,6 +54,18 @@ Yes. purple uses the system ssh binary with your config, so ProxyJump chains wor
 
 Add ControlMaster to your SSH config. See [[File Explorer]] for the recommended configuration.
 
+### What is the difference between Vault KV and Vault SSH in purple?
+
+Both use HashiCorp Vault but different secrets engines. **Vault KV** reads a static password from a KV v2 path and feeds it to SSH via askpass. Configured as a password source with `vault:secret/path#field`. **Vault SSH** signs your SSH public key on demand via the Vault SSH secrets engine. purple caches the resulting certificate at `~/.purple/certs/<alias>-cert.pub` and OpenSSH presents it alongside your key. A single host can use both at the same time. See [[Password Management]] and [[Vault SSH Certificates]].
+
+### How do I set up Vault SSH certificate signing?
+
+Enable the SSH secrets engine on your Vault server and configure a role (e.g. `ssh-client-signer/sign/engineer`). Run `vault login` so the `vault` CLI is authenticated. In purple, set `vault_role` on the cloud provider for fleet-wide inheritance, or set `vault_ssh` on an individual host as an override. You no longer need to export `VAULT_ADDR` in your shell: set `vault_addr=<URL>` on the provider for fleet-wide inheritance, add a `# purple:vault-addr <url>` comment on an individual host as an override, or pass `--vault-addr <URL>` on `purple vault sign`. Press `V` in the host list to bulk-sign, or just connect and purple signs on demand. See [[Vault SSH Certificates]] for the full walkthrough including policy snippets and troubleshooting.
+
+### Why did my signed certificate expire mid-session?
+
+Short answer: it did not affect your session. OpenSSH only reads the certificate at connect time, so an established session keeps running until you disconnect. purple renews certificates automatically when the remaining lifetime drops below 5 minutes (or half the total TTL for sub-5-minute roles) or on the next connect, whichever happens first. The TTL itself is set on the Vault role, not by purple.
+
 ### Does purple work with Vaultwarden?
 
 Yes. Configure the Bitwarden CLI to point to your server with `bw config server https://your-vaultwarden-url`, then use `bw:item-name` as the password source. See [[Password Management]].

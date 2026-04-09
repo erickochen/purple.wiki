@@ -39,6 +39,7 @@ Press `?` on any screen in the TUI to see context-sensitive help.
 | `T` | Manage host tunnels |
 | `I` | Import from known_hosts |
 | `X` | Purge stale hosts |
+| `V` | Sign Vault SSH certificates for all signable hosts. Always available. Press `V` again during a run to cancel. When no role is configured shows a hint to set one in the host form |
 | `K` | SSH key list |
 | `m` | Theme picker |
 | `?` | Help |

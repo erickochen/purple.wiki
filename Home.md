@@ -9,10 +9,11 @@ From the TUI you can:
 - **Manage containers** over SSH (Docker and Podman, no agent required)
 - **Browse remote files** in a split-screen explorer and copy with a keystroke
 - **Run command snippets** across one host, a selection or all hosts at once
-- **Retrieve SSH passwords** automatically (OS Keychain, 1Password, Bitwarden, pass, HashiCorp Vault or a custom command)
+- **Retrieve SSH passwords** automatically (OS Keychain, 1Password, Bitwarden, pass, Vault KV or a custom command)
+- **Sign SSH certificates** on demand via the HashiCorp Vault SSH secrets engine with automatic renewal and bulk signing
 - **Integrate with AI agents** via MCP (Model Context Protocol). Claude Code, Cursor and other AI assistants can query hosts, run commands and manage containers
 
-Written in Rust as a single binary with 5000+ tests. MIT license.
+Written in Rust as a single binary with 6000+ tests. MIT license.
 
 ## Install
 
@@ -42,7 +43,8 @@ See [[Getting Started]] for a walkthrough.
 | **[[Container Management]]** | Docker and Podman over SSH. No agent, no extra ports |
 | **[[File Explorer]]** | Dual-pane local/remote file browsing with scp transfer |
 | **[[Command Snippets]]** | Save commands, run on single host, selection or all hosts |
-| **[[Password Management]]** | OS Keychain, 1Password, Bitwarden, pass, HashiCorp Vault, custom commands |
+| **[[Password Management]]** | OS Keychain, 1Password, Bitwarden, pass, Vault KV, custom commands |
+| **[[Vault SSH Certificates]]** | HashiCorp Vault SSH secrets engine. Signed-cert auth with auto-renewal |
 | **[[SSH Tunnels]]** | LocalForward, RemoteForward, DynamicForward. TUI and CLI |
 | **[[Tags and Search]]** | User tags, provider tags, fuzzy and exact filtering |
 | **[[Host Patterns]]** | Manage SSH wildcard patterns (`Host *.example.com`) from the TUI |
@@ -71,6 +73,7 @@ See [[Getting Started]] for a walkthrough.
 - [[File Explorer]]
 - [[Command Snippets]]
 - [[Password Management]]
+- [[Vault SSH Certificates]]
 - [[Container Management]]
 - [[SSH Tunnels]]
 - [[Tags and Search]]

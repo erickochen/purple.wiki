@@ -101,6 +101,21 @@ purple password set myserver        # store password in OS keychain
 purple password remove myserver     # remove from keychain
 ```
 
+## Vault SSH
+
+```bash
+purple vault sign my-host                                         # sign a single host via the HashiCorp Vault SSH secrets engine
+purple vault sign --all                                           # sign every host with a Vault SSH role configured
+purple vault sign my-host --vault-addr https://vault.example.com  # override the Vault server address for this run
+purple vault sign --all --vault-addr http://127.0.0.1:8200        # same flag works with --all
+```
+
+Flags:
+
+- `--vault-addr <URL>`: override the Vault server address for this signing run. Precedence: flag > per-host `# purple:vault-addr` comment > per-provider `vault_addr=` in `~/.purple/providers` > inherited shell `VAULT_ADDR` env var. Lets you sign without exporting `VAULT_ADDR` in your shell
+
+See [[Vault SSH Certificates]] for setup and policy.
+
 ## MCP server
 
 ```bash

@@ -51,6 +51,10 @@ Provider tags from the API response are stored in `# purple:provider_tags` and a
 
 Provider credentials are stored in `~/.purple/providers` (INI format, same atomic write pattern as the SSH config).
 
+## Vault SSH certificate signing per provider
+
+Every provider config accepts two optional fields for the HashiCorp Vault SSH secrets engine: `vault_role` (e.g. `ssh-client-signer/sign/engineer`) and `vault_addr` (e.g. `https://vault.example.com:8200`). When set, all hosts synced from that provider inherit both values and purple will sign short-lived SSH certificates on connect. Individual hosts can override the inherited role via `# purple:vault-ssh` and the inherited address via `# purple:vault-addr` independently, so a host can keep the provider's role while pointing at a different Vault server or vice versa. With `vault_addr` configured you no longer need to export `VAULT_ADDR` in your shell. See [[Vault SSH Certificates]] for setup, prerequisites, the `V` bulk-sign key and troubleshooting.
+
 ## Syncing
 
 In the TUI, press `s` on a provider in the provider list to sync it. Syncs run in background threads with cancel support (press `q`/`Esc` to cancel running syncs). Auto-sync runs on startup for providers that have it enabled.

@@ -8,6 +8,7 @@
 - [[File Explorer]]
 - [[Command Snippets]]
 - [[Password Management]]
+- [[Vault SSH Certificates]]
 - [[Container Management]]
 - [[SSH Tunnels]]
 - [[Tags and Search]]
