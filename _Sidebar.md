@@ -19,4 +19,5 @@
 **Reference**
 - [[CLI Reference]]
 - [[Keybindings]]
+- [[Troubleshooting]]
 - [[FAQ]]

@@ -82,6 +82,10 @@ The name `purple` was taken on crates.io. The binary is still called `purple`.
 
 No. No account, no signup, no telemetry. purple is a local binary. The only network request it makes on its own is a GitHub release check for updates (cached 24 hours).
 
+### How do I troubleshoot connection problems?
+
+Run with `--verbose` to enable debug logging, then `purple logs --tail` in another terminal. Logs are written to `~/.purple/purple.log` with fault domain prefixes: `[external]` for remote host or third-party tool errors, `[config]` for local configuration issues and `[purple]` for internal errors. Set `PURPLE_LOG=trace` for maximum detail. See [[Troubleshooting]] for the full guide.
+
 ### Can AI assistants use purple?
 
 Yes. Run `purple mcp` to start a Model Context Protocol server. Claude Code, Cursor and other MCP-compatible AI assistants can list hosts, run commands and manage containers through your SSH config. See [[MCP Server]] for setup instructions.

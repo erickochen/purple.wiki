@@ -9,6 +9,7 @@ purple -c myserver                  # direct connect (skip the TUI)
 purple --config ~/other/ssh_config  # use alternate config file
 purple --list                       # list all configured hosts
 purple update                       # self-update to latest version
+purple --verbose                    # enable debug-level logging
 purple --completions zsh            # generate shell completions (bash, zsh, fish)
 purple --demo                       # launch with built-in demo data
 purple --theme "Catppuccin Mocha"   # launch with a specific theme (session only)
@@ -124,3 +125,13 @@ purple --config ~/other/ssh_config mcp  # with custom config
 ```
 
 See [[MCP Server]] for client setup and available tools.
+
+## Logging
+
+```bash
+purple logs                         # print log file path (~/.purple/purple.log)
+purple logs --tail                  # follow log output in real time
+purple logs --clear                 # delete the log file
+```
+
+Pass `--verbose` to any command to enable debug-level logging. Or set `PURPLE_LOG` (trace, debug, info, warn, error, off) for finer control. See [[Troubleshooting]] for details on log format and fault domains.
