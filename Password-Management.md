@@ -5,7 +5,7 @@ purple can retrieve SSH passwords automatically when you connect. Configure a pa
 When you connect to a host that has a password source configured, purple sets itself as the SSH_ASKPASS program (a mechanism in OpenSSH that allows an external program to provide passwords non-interactively) by passing three environment variables to the SSH process:
 
 - `SSH_ASKPASS` points to the purple binary itself
-- `SSH_ASKPASS_REQUIRE=prefer` tells SSH to use askpass even when a TTY (terminal) is available
+- `SSH_ASKPASS_REQUIRE=force` tells SSH to always invoke the askpass program, unconditionally. OpenSSH's alternative `prefer` mode only enables askpass when `DISPLAY` or `WAYLAND_DISPLAY` is set in the environment, so inside a headless ssh session on Linux (where both are empty) `prefer` would fall back to the TTY prompt and purple's password handoff would break. `force` bypasses that gate
 - `PURPLE_HOST_ALIAS` and `PURPLE_CONFIG_PATH` tell the askpass subprocess which host to look up
 
 When SSH needs a password, it invokes the purple binary as a subprocess. Purple parses the SSH config, finds the `# purple:askpass` comment for that host, retrieves the password from the configured source and prints it to stdout. SSH reads it and authenticates.
