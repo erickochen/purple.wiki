@@ -49,6 +49,7 @@ See [[Getting Started]] for a walkthrough.
 | **[[Tags and Search]]** | User tags, provider tags, fuzzy and exact filtering |
 | **[[Host Patterns]]** | Manage SSH wildcard patterns (`Host *.example.com`) from the TUI |
 | **[[MCP Server]]** | AI agent integration via Model Context Protocol. Claude Code, Cursor and other MCP clients |
+| **Command palette** | Press `:` for 24 searchable actions. Type to filter, Enter to execute |
 | **Round-trip fidelity** | Comments, indentation, unknown directives, CRLF and Include files all preserved |
 
 ## Additional features
@@ -63,6 +64,7 @@ See [[Getting Started]] for a walkthrough.
 - **Auto-reload** Detects external config changes every 4 seconds
 - **Self-update** `purple update` or TUI notification badge
 - **Shell completions** Bash, zsh and fish via `purple --completions`
+- **Command palette** Press `:` for a searchable overlay with all actions. Type to filter by name, press Enter to execute. Case-insensitive matching
 - **Color themes** 11 built-in themes (default: Purple). Custom themes via `~/.purple/themes/`. Respects [NO_COLOR](https://no-color.org/)
 
 ## Navigation

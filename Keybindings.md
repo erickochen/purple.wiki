@@ -42,6 +42,7 @@ Press `?` on any screen in the TUI to see context-sensitive help.
 | `V` | Sign Vault SSH certificates for all signable hosts. Always available. Press `V` again during a run to cancel. When no role is configured shows a hint to set one in the host form |
 | `K` | SSH key list |
 | `m` | Theme picker |
+| `:` | Command palette. Type to filter by name, Enter to execute |
 | `?` | Help |
 | `q` / `Esc` | Quit |
 
