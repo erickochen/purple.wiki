@@ -89,7 +89,7 @@ This is the most common reason a "perfectly signed" cert fails: the server has n
 
 purple shells out to the `vault` CLI under your own identity. The CLI needs:
 
-- A Vault server address. purple resolves this from four sources in order of precedence (highest wins): (1) the CLI flag `purple vault sign --vault-addr <URL>`, (2) a per-host `# purple:vault-addr <url>` comment in `~/.ssh/config`, (3) a per-provider `vault_addr=<URL>` line in `~/.purple/providers`, (4) the inherited shell `VAULT_ADDR` env var (the vault CLI's own default, used only as a fallback). For the HashiCorp Vault SSH secrets engine this means you no longer need to export `VAULT_ADDR` in your shell. Configure it once in the TUI host or provider form and every signing path picks it up
+- A Vault server address. purple resolves this from four sources in order of precedence (highest wins): (1) the CLI flag `purple vault sign --vault-addr <URL>`, (2) a per-host `# purple:vault-addr <url>` comment in `~/.ssh/config`, (3) a per-provider `vault_addr=<URL>` line in `~/.purple/providers`, (4) the inherited shell `VAULT_ADDR` env var (the vault CLI's own default, used only as a fallback). For the HashiCorp Vault SSH secrets engine this means you no longer need to export `VAULT_ADDR` in your shell. Configure it once in the TUI host or provider form and every signing path picks it up. When no port is specified, purple uses the scheme's standard port: `:443` for `https://`, `:80` for `http://`, `:8200` for bare hostnames without a scheme
 - A valid token. Either run `vault login` (interactive, writes `~/.vault-token`) or export `VAULT_TOKEN` directly
 - For Vault Enterprise namespaces: export `VAULT_NAMESPACE`. purple inherits the env so this just works
 - A Vault policy granting `update` (which covers `sign`) on the role path:
@@ -129,7 +129,7 @@ The host form and the provider form both expose Vault SSH as a dedicated field, 
 
 1. Press `↓` to expand optional fields if not already expanded
 2. Scroll to the **Vault SSH Role** field
-3. Type the role path, e.g. `ssh-client-signer/sign/engineer`
+3. Press `Enter` to pick from roles already configured on other hosts or providers. You can also type a role path manually, e.g. `ssh-client-signer/sign/engineer`. The picker only appears when at least one role exists elsewhere in your config
 4. Leave empty to inherit from the provider (when the host belongs to one)
 5. After entering a role, a new **Vault SSH Address** field appears right below. Leave it empty to inherit from the provider default or the shell `VAULT_ADDR` env var. Fill it in with e.g. `http://127.0.0.1:8200` to write a `# purple:vault-addr <url>` comment on the host block. The field is progressively disclosed: it only renders and is tab-navigable while a role is set. Clearing the role hides the field but keeps the address in form state so it reappears if you re-enter a role
 6. Save with `Enter`. purple writes `# purple:vault-ssh <role>` into the SSH config block and adds a `CertificateFile` directive on the next successful sign
