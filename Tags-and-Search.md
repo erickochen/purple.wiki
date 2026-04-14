@@ -34,6 +34,20 @@ Tag values are sanitized on input: control characters, commas and bidi overrides
 
 In the TUI, press `t` to tag the selected host. An inline tag editor appears showing existing tags. Type comma-separated tags and press Enter to save.
 
+### Bulk tagging
+
+Select multiple hosts with `Space` (or `Ctrl+Space`), then press `t` to open the bulk tag editor. The overlay shows all existing user tags with a tri-state checkbox per tag:
+
+- `[x]` add to all selected hosts
+- `[ ]` remove from all selected hosts
+- `[~]` leave as-is (no change)
+
+Press `Space` on a row to cycle through the three states. The count column (e.g. `2/5`) shows how many selected hosts currently have the tag. An arrow preview (`→ +3`) shows the pending change.
+
+Press `+` to type a new tag name. Enter applies all changes in one write. Esc cancels. After applying, press `u` on the host list to undo the entire operation.
+
+Hosts from Include files are automatically detected and skipped (a warning is shown in the overlay header).
+
 ### Tag picker
 
 Press `#` to open the tag picker. Shows all tags with host counts. Select a tag to filter the host list. Close with `q`, `Esc` or `#`.

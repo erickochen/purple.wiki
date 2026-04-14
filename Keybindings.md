@@ -19,18 +19,19 @@ Press `?` on any screen in the TUI to see context-sensitive help.
 | `x` | Export config block to clipboard |
 | `/` | Search and filter |
 | `#` | Filter by tag |
-| `t` | Tag host |
+| `t` | Tag host (bulk tag editor when hosts are selected) |
 | `s` | Cycle sort mode (config order / A-Z alias / A-Z hostname / most used / most recent / down first) |
 | `g` | Cycle group mode (none / provider / tag) |
 | `i` | All directives |
 | `v` | Toggle detail panel |
 | `[` / `]` | Scroll detail panel |
-| `u` | Undo last delete |
+| `u` | Undo last delete or bulk tag operation |
 | `p` | Ping selected host. ProxyJump hosts inherit bastion status |
 | `P` | Ping all hosts. ProxyJump hosts inherit bastion status |
 | `!` | Down-only filter (show unreachable hosts) |
 | `S` | Cloud provider sync |
-| `Ctrl+Space` | Select / deselect host |
+| `Space` | Select / deselect host |
+| `Ctrl+Space` | Select / deselect host (alternative) |
 | `Ctrl+A` | Select all visible / deselect all |
 | `r` | Run snippet on host(s) |
 | `R` | Run snippet on all visible |
@@ -165,3 +166,17 @@ Forms use progressive disclosure. Required fields are shown first. Press `Tab` o
 | `Enter` | Filter by tag |
 | `PgDn` / `PgUp` | Page down / up |
 | `q` / `Esc` / `#` | Back |
+
+## Bulk Tag Editor
+
+Select hosts with `Space` or `Ctrl+Space`, then press `t` to open the bulk tag editor.
+
+| Key | Action |
+|-----|--------|
+| `j` / `k` | Navigate tags |
+| `Space` | Cycle action: [~] leave as-is, [x] add to all, [ ] remove from all |
+| `+` | Add a new tag |
+| `Enter` | Apply changes |
+| `u` | Undo (from host list, after apply) |
+| `?` | Help |
+| `q` / `Esc` | Cancel |
