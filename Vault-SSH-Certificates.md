@@ -129,12 +129,12 @@ The host form and the provider form both expose Vault SSH as a dedicated field, 
 
 1. Press `↓` to expand optional fields if not already expanded
 2. Scroll to the **Vault SSH Role** field
-3. Press `Enter` to pick from roles already configured on other hosts or providers. You can also type a role path manually, e.g. `ssh-client-signer/sign/engineer`. The picker only appears when at least one role exists elsewhere in your config
+3. Press `Space` to pick from roles already configured on other hosts or providers. You can also type a role path manually, e.g. `ssh-client-signer/sign/engineer`. The picker only appears when at least one role exists elsewhere in your config
 4. Leave empty to inherit from the provider (when the host belongs to one)
 5. After entering a role, a new **Vault SSH Address** field appears right below. Leave it empty to inherit from the provider default or the shell `VAULT_ADDR` env var. Fill it in with e.g. `http://127.0.0.1:8200` to write a `# purple:vault-addr <url>` comment on the host block. The field is progressively disclosed: it only renders and is tab-navigable while a role is set. Clearing the role hides the field but keeps the address in form state so it reappears if you re-enter a role
 6. Save with `Enter`. purple writes `# purple:vault-ssh <role>` into the SSH config block and adds a `CertificateFile` directive on the next successful sign
 
-The host form also has a separate **Password Source** field. Press `Enter` on it to open the picker and select `HashiCorp Vault KV` (or any other source) if you want the host to use a static password from Vault KV in addition to, or instead of, certificate signing. The two fields never share state.
+The host form also has a separate **Password Source** field. Press `Space` on it to open the picker and select `HashiCorp Vault KV` (or any other source) if you want the host to use a static password from Vault KV in addition to, or instead of, certificate signing. The two fields never share state.
 
 **Provider form** (`S` to open providers, `a`/`e` on a provider, expand with `↓`):
 

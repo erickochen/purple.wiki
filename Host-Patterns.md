@@ -87,7 +87,7 @@ Clone (`c`) copies inherited values into the new host as own values so the clone
 
 ### ProxyJump picker suggestions
 
-When you press `Enter` on the ProxyJump field, the picker lists every other host in your config. Hosts likely to be jump hosts are promoted into a **Suggestions** section at the top, separated by a thin divider from the rest which stays alphabetical. Ranking is based on three signals: how often the host is already used as a ProxyJump elsewhere, whether the alias or hostname contains a jump-host keyword (`jump`, `bastion`, `gateway`, `proxy`, `gw`), and whether the host shares the last two domain labels with the host you are editing. Top three suggestions at most. With no signals the list is purely alphabetical.
+When you press `Space` on the ProxyJump field, the picker lists every other host in your config. Hosts likely to be jump hosts are promoted into a **Suggestions** section at the top, separated by a thin divider from the rest which stays alphabetical. Ranking is based on three signals: how often the host is already used as a ProxyJump elsewhere, whether the alias or hostname contains a jump-host keyword (`jump`, `bastion`, `gateway`, `proxy`, `gw`), and whether the host shares the last two domain labels with the host you are editing. Top three suggestions at most. With no signals the list is purely alphabetical.
 
 ### Self-referencing loop detection
 

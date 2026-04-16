@@ -31,7 +31,7 @@ Press `Ctrl+D` in the password source picker to set a global default.
 
 ### In the TUI
 
-Open the host form (`e` to edit, `a` to add), navigate to the **Password Source** field and press `Enter` to open the picker. Select a source and fill in the required details. The picker lists each source with its HashiCorp/vendor name so there is no ambiguity. For example, the Vault KV secrets engine appears as **HashiCorp Vault KV**, clearly distinct from the **Vault SSH role** field directly above it in the same form (which configures the Vault SSH secrets engine for certificate signing). Both fields are independent and can be set on the same host.
+Open the host form (`e` to edit, `a` to add), navigate to the **Password Source** field and press `Space` to open the picker. Select a source and fill in the required details. The picker lists each source with its HashiCorp/vendor name so there is no ambiguity. For example, the Vault KV secrets engine appears as **HashiCorp Vault KV**, clearly distinct from the **Vault SSH role** field directly above it in the same form (which configures the Vault SSH secrets engine for certificate signing). Both fields are independent and can be set on the same host.
 
 ### From the CLI
 

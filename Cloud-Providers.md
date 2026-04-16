@@ -227,7 +227,7 @@ Token format: `app_key:app_secret:consumer_key` (colon-separated).
 purple provider add ovh --token APP_KEY:APP_SECRET:CONSUMER_KEY --project PROJECT_ID
 ```
 
-In the TUI, press Enter on the Endpoint field to pick EU, CA or US (defaults to EU).
+In the TUI, press Space on the Endpoint field to pick EU, CA or US (defaults to EU).
 
 Metadata synced: region, type (flavor), image, status.
 
