@@ -103,6 +103,10 @@ purple theme set "Dracula"
 
 Yes. Place TOML files in `~/.purple/themes/`. Only `name` is required. Missing color slots fall back to the default Purple theme. See [[Themes]] for the full guide with all configurable color slots, ANSI overrides and examples.
 
+### How do I see what changed in the latest release?
+
+Press `n` inside purple to open the What's New overlay. After an upgrade a sticky toast reminds you. From the CLI, run `purple whats-new` for recent releases or `purple whats-new --since 2.40.0` to scope the range. See [[Whats New]].
+
 ### Which terminal emulators work?
 
-Any terminal that supports ANSI escape codes. Tested with iTerm2, Terminal.app, Alacritty, kitty, WezTerm, Warp and Windows Terminal (via WSL). Respects NO_COLOR and adapts to three color tiers: modifiers only, ANSI 16 and truecolor.
+Any terminal that supports ANSI escape codes. Developed and tested primarily on Ghostty. Also tested with iTerm2, Terminal.app, Alacritty, kitty, WezTerm, Warp and Windows Terminal (via WSL). Respects NO_COLOR and adapts to three color tiers: modifiers only, ANSI 16 and truecolor.

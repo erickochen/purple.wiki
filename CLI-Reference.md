@@ -9,6 +9,8 @@ purple -c myserver                  # direct connect (skip the TUI)
 purple --config ~/other/ssh_config  # use alternate config file
 purple --list                       # list all configured hosts
 purple update                       # self-update to latest version
+purple whats-new                    # print release notes since your last-seen version
+purple whats-new --since 2.40.0     # only entries newer than 2.40.0
 purple --verbose                    # enable debug-level logging
 purple --completions zsh            # generate shell completions (bash, zsh, fish)
 purple --demo                       # launch with built-in demo data

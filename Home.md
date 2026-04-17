@@ -50,6 +50,7 @@ See [[Getting Started]] for a walkthrough.
 | **[[Host Patterns]]** | Manage SSH wildcard patterns (`Host *.example.com`) from the TUI |
 | **[[MCP Server]]** | AI agent integration via Model Context Protocol. Claude Code, Cursor and other MCP clients |
 | **Command palette** | Press `:` for 24 searchable actions. Type to filter, Enter to execute |
+| **[[Whats New]]** | Sticky toast and overlay summarising releases since you last opened. Press `n` to reopen |
 | **Round-trip fidelity** | Comments, indentation, unknown directives, CRLF and Include files all preserved |
 
 ## Additional features

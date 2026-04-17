@@ -16,6 +16,10 @@ On first launch, purple shows a welcome dialog:
 
 The welcome dialog only appears once.
 
+## After an upgrade
+
+When you upgrade to a newer version, purple shows a sticky toast inviting you to press `n` to see what's new. The What's New overlay lists recent releases with feature, change and fix bullets per version. See [[Whats New]] for the full behaviour, or run `purple whats-new` from the CLI.
+
 ## Adding hosts
 
 ### From the TUI

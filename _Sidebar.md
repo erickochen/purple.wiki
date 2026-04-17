@@ -15,6 +15,7 @@
 - [[Host Patterns]]
 - [[Themes]]
 - [[MCP Server]]
+- [[Whats New]]
 
 **Reference**
 - [[CLI Reference]]

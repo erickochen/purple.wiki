@@ -56,5 +56,5 @@ purple --completions fish > ~/.config/fish/completions/purple.fish
 ## Requirements
 
 - macOS or Linux (Windows via WSL)
-- A terminal emulator with ANSI escape code support (iTerm2, Terminal.app, Alacritty, kitty, WezTerm, Warp, Windows Terminal via WSL)
+- A terminal emulator with ANSI escape code support (Ghostty, iTerm2, Terminal.app, Alacritty, kitty, WezTerm, Warp, Windows Terminal via WSL). purple is developed and tested primarily on Ghostty
 - System `ssh` binary (purple uses your installed OpenSSH, it does not bundle its own SSH implementation)
