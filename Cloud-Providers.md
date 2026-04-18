@@ -1,4 +1,4 @@
-purple syncs servers from sixteen cloud providers into your SSH config. Each provider is configured with an API token (or credentials file). Synced hosts get an alias prefix (a short provider identifier followed by the server name, e.g. `do-web-1` for a DigitalOcean droplet named "web-1") and are tracked via comments in your config.
+purple syncs servers from sixteen cloud providers into your SSH config. Each provider is configured with an API token (or credentials file). Synced hosts get an alias prefix (a short provider identifier followed by the server name, e.g. `do-web-1` for a DigitalOcean droplet named "web-1") and are tracked via comments in your config. Provider configs with multi-alias Host lines are fully supported: deleting one alias from the TUI keeps the surviving aliases and their shared directives in place.
 
 ## Supported providers
 

@@ -1,3 +1,17 @@
+## Multi-alias Host lines
+
+OpenSSH lets you list several aliases on one `Host` line so they share directives. purple supports these as first-class:
+
+```
+Host web-01 web-01.prod web01.internal
+    HostName 10.30.1.5
+    User deploy
+```
+
+You see each alias as its own row in the host list with the same shared settings. Edit or rename from any alias and purple keeps the line intact. Delete one alias and the surviving aliases stay on the line, with their shared directives untouched. The delete confirm dialog spells out which sibling aliases will survive so you know exactly what stays.
+
+Per-host Vault SSH certificate roles and Vault HTTP endpoints scope themselves per alias automatically, keeping shared lines clean.
+
 ## What are host patterns?
 
 SSH configs support wildcard `Host` blocks that apply settings to groups of hosts. For example:

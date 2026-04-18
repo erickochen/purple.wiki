@@ -52,6 +52,7 @@ See [[Getting Started]] for a walkthrough.
 | **Command palette** | Press `:` for 24 searchable actions. Type to filter, Enter to execute |
 | **[[Whats New]]** | Sticky toast and overlay summarising releases since you last opened. Press `n` to reopen |
 | **Round-trip fidelity** | Comments, indentation, unknown directives, CRLF and Include files all preserved |
+| **Multi-alias Host lines** | `Host web-01 web-01.prod` syntax. Edit, rename and delete from any alias. Shared directives survive when one sibling is removed |
 
 ## Additional features
 
@@ -67,6 +68,9 @@ See [[Getting Started]] for a walkthrough.
 - **Shell completions** Bash, zsh and fish via `purple --completions`
 - **Command palette** Press `:` for a searchable overlay with all actions. Type to filter by name, press Enter to execute. Case-insensitive matching
 - **Color themes** 11 built-in themes (default: Purple). Custom themes via `~/.purple/themes/`. Respects [NO_COLOR](https://no-color.org/)
+- **Live sync progress** Footer shows active provider, `n/total` counter and running `(+added ~updated -stale)` diff while syncs are in flight
+- **Breathing host indicator** Online dots pulse gently so a quick scan tells you which hosts are alive right now
+- **Full-width IPs** Address column never truncates IP addresses, even next to ProxyJump (↗) and tunnel (⇄) indicators
 
 ## Navigation
 

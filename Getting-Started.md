@@ -26,6 +26,10 @@ When you upgrade to a newer version, purple shows a sticky toast inviting you to
 
 Press `a` to open the add host form. The form starts with just two fields: name (a short alias you use to connect, e.g. `webserver`) and hostname (IP address or domain name). Press `Enter` to save, or press `Tab` / `Down` from the hostname field to expand the form and set optional fields like user, port, SSH key and password source.
 
+### Multi-alias Host lines
+
+If your SSH config uses multi-alias Host lines like `Host web-01 web-01.prod`, purple lists each alias separately but keeps them bound. Edit, rename or delete from any alias and the shared directives survive. See [[Host Patterns#multi-alias-host-lines|Multi-alias Host lines]].
+
 ### Quick-add from CLI
 
 ```bash
