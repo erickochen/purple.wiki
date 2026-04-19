@@ -22,3 +22,4 @@
 - [[Keybindings]]
 - [[Troubleshooting]]
 - [[FAQ]]
+- [[Privacy]]

@@ -88,7 +88,11 @@ Run with `--verbose` to enable debug logging, then `purple logs --tail` in anoth
 
 ### Can AI assistants use purple?
 
-Yes. Run `purple mcp` to start a Model Context Protocol server. Claude Code, Cursor and other MCP-compatible AI assistants can list hosts, run commands and manage containers through your SSH config. See [[MCP Server]] for setup instructions.
+Yes. Run `purple mcp` to start a Model Context Protocol server. Claude Code, Cursor and other MCP-compatible AI assistants can list hosts, run commands and manage containers through your SSH config. Claude Desktop users can install a one-click `.mcpb` bundle from the [GitHub releases page](https://github.com/erickochen/purple/releases/latest). See [[MCP Server]] for setup instructions.
+
+### How do I keep the MCP server safe when an AI agent is driving it?
+
+Two flags are built in. Pass `--read-only` to restrict the server to `list_hosts`, `get_host` and `list_containers` (denies `run_command` and `container_action`, removes them from `tools/list`). Every call is appended to `~/.purple/mcp-audit.log` as a JSON line with timestamp, tool, args and outcome. The `run_command` body is redacted from the log. Disable with `--no-audit` or override the path with `--audit-log <PATH>`. The `.mcpb` Claude Desktop bundle ships in `--read-only` mode by default. See [[MCP Server]] for the full audit log schema.
 
 ### Can I change the color theme?
 

@@ -13,7 +13,7 @@ From the TUI you can:
 - **Sign SSH certificates** on demand via the HashiCorp Vault SSH secrets engine with automatic renewal and bulk signing
 - **Integrate with AI agents** via MCP (Model Context Protocol). Claude Code, Cursor and other AI assistants can query hosts, run commands and manage containers
 
-Written in Rust as a single binary with 6200+ tests. MIT license.
+Written in Rust as a single binary with 6500+ tests. MIT license.
 
 ## Install
 

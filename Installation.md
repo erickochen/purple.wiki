@@ -33,6 +33,12 @@ cd purple && cargo build --release
 
 The binary is at `target/release/purple`.
 
+## Claude Desktop (.mcpb bundle)
+
+For Claude Desktop users who only need the MCP server (not the TUI), download the latest `.mcpb` from the [GitHub releases page](https://github.com/erickochen/purple/releases/latest) and double-click to install. The bundled installation runs in `--read-only` mode by default. See [[MCP Server]] for details.
+
+This is independent of the regular install paths above. Install both if you want the TUI on your terminal AND a one-click setup for Claude Desktop.
+
 ## Updating
 
 ```bash

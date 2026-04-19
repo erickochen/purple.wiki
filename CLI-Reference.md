@@ -122,11 +122,16 @@ See [[Vault SSH Certificates]] for setup and policy.
 ## MCP server
 
 ```bash
-purple mcp                              # start MCP server for AI agents (stdio JSON-RPC)
-purple --config ~/other/ssh_config mcp  # with custom config
+purple mcp                                       # start MCP server for AI agents (stdio JSON-RPC)
+purple mcp --read-only                           # restrict to list_hosts, get_host, list_containers
+purple mcp --no-audit                            # disable the audit log
+purple mcp --audit-log /path/to/audit.log        # custom audit log path
+purple --config ~/other/ssh_config mcp           # with custom SSH config
 ```
 
-See [[MCP Server]] for client setup and available tools.
+By default every tool call is appended to `~/.purple/mcp-audit.log` as JSON Lines (timestamp, tool, args, outcome). The `run_command` body is redacted from the log.
+
+See [[MCP Server]] for client setup, the `.mcpb` Claude Desktop bundle and available tools.
 
 ## Logging
 
