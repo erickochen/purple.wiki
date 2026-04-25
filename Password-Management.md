@@ -10,13 +10,19 @@ When you connect to a host that has a password source configured, purple sets it
 
 When SSH needs a password, it invokes the purple binary as a subprocess. Purple parses the SSH config, finds the `# purple:askpass` comment for that host, retrieves the password from the configured source and prints it to stdout. SSH reads it and authenticates.
 
+## ProxyJump bastion authentication
+
+When you connect through a `ProxyJump` chain, ssh authenticates each hop in turn. Purple inspects the prompt argument SSH passes to askpass (`<user>@<host>'s password:`) to identify which hop is being authenticated, then looks up that host's own `# purple:askpass` source. Each hop can use a different credential source: keychain on the bastion, Vault KV on the target, or any combination.
+
+Prompt-based resolution is restricted to the hosts in the connection's ProxyJump chain. A malicious server cannot send a crafted prompt that names an unrelated entry in your `~/.ssh/config` to coax purple into returning that entry's credential. If the prompt's host is not in the chain, purple falls back to the connection's target alias.
+
 ## Prompt filtering
 
 Purple checks the prompt text (passed as the first argument by SSH) to avoid responding to the wrong prompts. It skips key passphrase prompts (when SSH asks for the password to decrypt a private key, which is different from a server password) and host key verification prompts ("yes/no", when connecting to a server for the first time) by exiting with an error, which makes SSH fall back to interactive input.
 
 ## Retry detection
 
-If the password is wrong, SSH calls ASKPASS again. Purple detects retries using a timestamp marker file at `~/.purple/.askpass_<alias>`. If the marker was created within 60 seconds, purple knows the previous password was rejected. It removes the marker and exits with an error so SSH falls back to the normal interactive password prompt. This prevents infinite loops with wrong passwords.
+If the password is wrong, SSH calls ASKPASS again. Purple detects retries using a timestamp marker file at `~/.purple/.askpass_<alias>`. The marker is keyed on the resolved hop alias, so a wrong password on one ProxyJump hop does not block askpass on the next hop. If the marker was created within 60 seconds, purple knows the previous password was rejected. It removes the marker and exits with an error so SSH falls back to the normal interactive password prompt. This prevents infinite loops with wrong passwords. After a successful connection purple clears every `.askpass_*` marker it owns so rapid reconnects are not blocked by stale state.
 
 ## Global defaults
 

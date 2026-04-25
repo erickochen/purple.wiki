@@ -48,7 +48,7 @@ Not natively. purple runs on macOS and Linux. On Windows, use WSL and install pu
 
 ### Does purple work with ProxyJump bastion hosts?
 
-Yes. purple uses the system ssh binary with your config, so ProxyJump chains work transparently. Connecting, file transfer, container management and snippets all work through ProxyJump.
+Yes. purple uses the system ssh binary with your config, so ProxyJump chains work transparently. Connecting, file transfer, container management and snippets all work through ProxyJump. Each hop can have its own `# purple:askpass` source, so the bastion and the target can pull credentials from different keychains, password managers or Vault paths. See [[Password Management]] for the full mechanism.
 
 ### How do I speed up the file explorer?
 
