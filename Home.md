@@ -6,6 +6,7 @@ From the TUI you can:
 
 - **Search and connect** to any host instantly with fuzzy search and frecency sorting
 - **Sync servers** from 16 cloud providers (AWS, Azure, DigitalOcean, GCP, Hetzner, i3D.net, Leaseweb, Linode, OCI, OVHcloud, Proxmox, Scaleway, Tailscale, TransIP, UpCloud and Vultr)
+- **Monitor live tunnels** across every host on a dedicated Tunnels page. See throughput, channel events and the apps moving bytes, in real time
 - **Manage containers** over SSH (Docker and Podman, no agent required)
 - **Browse remote files** in a split-screen explorer and copy with a keystroke
 - **Run command snippets** across one host, a selection or all hosts at once
@@ -13,7 +14,7 @@ From the TUI you can:
 - **Sign SSH certificates** on demand via the HashiCorp Vault SSH secrets engine with automatic renewal and bulk signing
 - **Integrate with AI agents** via MCP (Model Context Protocol). Claude Code, Cursor and other AI assistants can query hosts, run commands and manage containers
 
-Written in Rust as a single binary with 6500+ tests. MIT license.
+Written in Rust as a single binary with 6800+ tests. MIT license.
 
 ## Install
 
@@ -45,7 +46,7 @@ See [[Getting Started]] for a walkthrough.
 | **[[Command Snippets]]** | Save commands, run on single host, selection or all hosts |
 | **[[Password Management]]** | OS Keychain, 1Password, Bitwarden, pass, Vault KV, custom commands |
 | **[[Vault SSH Certificates]]** | HashiCorp Vault SSH secrets engine. Signed-cert auth with auto-renewal |
-| **[[SSH Tunnels]]** | LocalForward, RemoteForward, DynamicForward. TUI and CLI |
+| **[[SSH Tunnels]]** | Dedicated Tunnels page (`Tab` from Hosts) with live throughput, channel events and per-client roster. LocalForward, RemoteForward, DynamicForward. TUI and CLI |
 | **[[Tags and Search]]** | User tags, provider tags, fuzzy and exact filtering |
 | **[[Host Patterns]]** | Manage SSH wildcard patterns (`Host *.example.com`) from the TUI |
 | **[[MCP Server]]** | AI agent integration via Model Context Protocol. Claude Code, Cursor and other MCP clients |

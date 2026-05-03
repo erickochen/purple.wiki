@@ -7,8 +7,8 @@ Press `?` on any screen in the TUI to see context-sensitive help.
 | `j` / `k` | Navigate down and up |
 | `PgDn` / `PgUp` | Page down / up |
 | `Enter` | Connect to selected host |
-| `Tab` | Next group tab (filter by group) |
-| `Shift+Tab` | Previous group tab |
+| `Tab` | Switch to Tunnels page |
+| `Shift+Tab` | Switch to Tunnels page |
 | `Esc` | Clear group filter / quit |
 | `a` | Add new host |
 | `A` | Add pattern |
@@ -89,7 +89,41 @@ All confirmations follow the same contract:
 
 Footer labels use action verbs for destructive operations (`y delete | Esc keep`, `y sign | Esc skip`, `y purge | Esc keep`) so the choice is explicit.
 
-## Tunnel List
+## Tunnels Page
+
+Reachable from the Host List with `Tab` (or `Shift+Tab`). Lists every tunnel directive from your SSH config across all hosts. Active tunnels show live throughput, channel events and the client processes using them in the detail panel on the right.
+
+| Key | Action |
+|-----|--------|
+| `j` / `k` | Navigate |
+| `PgDn` / `PgUp` | Page down / up |
+| `Enter` | Start / stop tunnel |
+| `a` | Add tunnel (opens host picker first) |
+| `e` | Edit selected tunnel |
+| `d` | Delete selected tunnel |
+| `s` | Cycle sort (most recent / alphabetical) |
+| `/` | Search by alias or forward |
+| `n` | What's new overlay |
+| `:` | Command palette |
+| `?` | Help |
+| `Tab` / `Shift+Tab` | Switch back to Hosts page |
+| `q` / `Esc` | Quit |
+
+## Tunnel Host Picker
+
+Reachable from the Tunnels page with `a` when adding a tunnel. Filters the editable hosts (excluding hosts from included files) as you type.
+
+| Key | Action |
+|-----|--------|
+| Type | Filter hosts by alias or hostname |
+| `j` / `k` | Navigate filtered list |
+| `Enter` | Pick host and open tunnel form |
+| `Backspace` | Pop one query character (closes picker when query is empty) |
+| `Esc` | Cancel and return to Tunnels page |
+
+## Tunnel List (per host)
+
+Reachable from the Host List with `T`. Manages tunnel directives for the selected host only.
 
 | Key | Action |
 |-----|--------|

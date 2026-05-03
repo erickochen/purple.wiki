@@ -1,8 +1,33 @@
 Manage SSH tunnels (encrypted connections that forward network traffic between ports on different machines) from the TUI or CLI. Active tunnels run as background `ssh -N` processes and are cleaned up on exit.
 
-## TUI usage
+## Tunnels page
 
-Press `T` on any host to open the tunnel overlay. From here you can add, edit, delete and start/stop tunnels.
+Press `Tab` from the Host List to open the Tunnels page. Every tunnel directive across all your hosts shows up in one list, sorted by most recently started by default. Active tunnels show a green dot, current throughput, uptime and a live detail panel on the right.
+
+| Key | Action |
+|-----|--------|
+| `j` / `k` | Navigate |
+| `Enter` | Start / stop selected tunnel |
+| `a` | Add tunnel (opens host picker, then tunnel form) |
+| `e` | Edit selected tunnel |
+| `d` | Delete selected tunnel |
+| `s` | Cycle sort (most recent / alphabetical by host) |
+| `/` | Search by alias or forward (`bind → remote` or `bind → any` for SOCKS) |
+| `Tab` / `Shift+Tab` | Switch back to Hosts page |
+
+### Detail panel
+
+Whenever the cursor lands on an active tunnel, a detail panel opens on the right. It shows:
+
+- **Roster:** every client process using the tunnel right now, with PID, source port, age, current bps and a sparkline of recent throughput. The responsible app (Ghostty, Safari, Chrome, DataGrip) is shown when the OS reports it
+- **Swimlane:** every channel opened or closed in the last 60 seconds, with duration markers for closed channels and live indicators for open ones. Direct channels (`L` / `R`) and dynamic channels (`D` for SOCKS) are colour-coded
+- **Counters:** uptime, peak concurrent channels, total opens, current rx and tx in bytes per second, peak rx and tx
+
+The roster and swimlane only surface events and sockets actually observed on the wire, so motion always implies live data.
+
+## Per-host overlay
+
+Press `T` on any host in the Host List to open the per-host tunnel overlay. From here you can add, edit, delete and start/stop tunnels for that one host.
 
 | Key | Action |
 |-----|--------|
@@ -14,7 +39,7 @@ Press `T` on any host to open the tunnel overlay. From here you can add, edit, d
 | `PgDn` / `PgUp` | Page down / up |
 | `q` / `Esc` | Back |
 
-Hosts with active tunnels appear green in the host list. The detail panel also shows configured tunnels for the selected host.
+Hosts with active tunnels appear green in the host list. The host detail panel also shows configured tunnels for the selected host.
 
 ## Tunnel types
 
