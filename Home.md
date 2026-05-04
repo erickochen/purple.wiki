@@ -1,6 +1,6 @@
 ## What is purple?
 
-purple is a terminal cockpit for your servers. Search, connect, transfer files, manage containers and run commands across hosts from one TUI. Free, open-source Rust binary for macOS and Linux. Reads and writes `~/.ssh/config` directly with full round-trip fidelity, preserving your comments, indentation and unknown directives through every edit.
+purple is an open-source terminal SSH manager and SSH config editor for macOS and Linux. Search, connect to and manage hundreds of SSH hosts from a single TUI. Transfer files, run commands and manage Docker and Podman containers over SSH. Free Rust binary, MIT licensed. Reads and writes `~/.ssh/config` directly with full round-trip fidelity, preserving your comments, indentation and unknown directives through every edit.
 
 From the TUI you can:
 

@@ -24,6 +24,31 @@ cargo install purple-ssh
 
 Update with `cargo install purple-ssh` (overwrites the existing binary).
 
+## Nix
+
+Nix and NixOS users can install via the flake:
+
+```bash
+nix profile install github:erickochen/purple
+```
+
+A development shell with Rust, `cargo-audit` and `cargo-deny` is also available:
+
+```bash
+nix develop github:erickochen/purple
+```
+
+Update by running the install command again or via your flake update workflow.
+
+If you import this flake as an input in a NixOS configuration, pin its `nixpkgs` to your own to avoid pulling in a second nixpkgs evaluation:
+
+```nix
+inputs.purple = {
+  url = "github:erickochen/purple";
+  inputs.nixpkgs.follows = "nixpkgs";
+};
+```
+
 ## From source
 
 ```bash
@@ -42,9 +67,10 @@ This is independent of the regular install paths above. Install both if you want
 ## Updating
 
 ```bash
-purple update              # curl installs: downloads and replaces binary
-brew upgrade purple        # Homebrew
-cargo install purple-ssh   # Cargo
+purple update                                              # curl installs: downloads and replaces binary
+brew upgrade purple                                        # Homebrew
+cargo install purple-ssh                                   # Cargo
+nix profile upgrade github:erickochen/purple               # Nix
 ```
 
 The TUI shows an update notification badge when a new version is available. The badge shows the first changelog bullet as a headline. Run `purple update` to see the full release notes.
