@@ -5,7 +5,7 @@ purple is an open-source terminal SSH manager and SSH config editor for macOS an
 From the TUI you can:
 
 - **Search and connect** to any host instantly with fuzzy search and frecency sorting
-- **Sync servers** from 16 cloud providers (AWS, Azure, DigitalOcean, GCP, Hetzner, i3D.net, Leaseweb, Linode, OCI, OVHcloud, Proxmox, Scaleway, Tailscale, TransIP, UpCloud and Vultr)
+- **Keep your ssh config in sync with your cloud infra** across 16 cloud providers (AWS, Azure, DigitalOcean, GCP, Hetzner, i3D.net, Leaseweb, Linode, OCI, OVHcloud, Proxmox, Scaleway, Tailscale, TransIP, UpCloud and Vultr). New VMs appear in your host list automatically. Decommissioned hosts dim. No more hand-editing after every Terraform run
 - **Monitor live tunnels** across every host on a dedicated Tunnels page. See throughput, channel events and the apps moving bytes, in real time
 - **Manage containers** over SSH (Docker and Podman, no agent required)
 - **Browse remote files** in a split-screen explorer and copy with a keystroke
@@ -60,7 +60,7 @@ See [[Getting Started]] for a walkthrough.
 - **Bulk import** from hosts files or `~/.ssh/known_hosts` (press `I`)
 - **SSH key management** Browse keys with metadata and host linking (press `K`)
 - **Detail panel** Split-pane view with connection info, activity sparkline, tags, metadata, inherited pattern directives (press `v`)
-- **Health status** TCP ping with RTT measurement. Status dot (green/amber/red) and response time per host. Auto-ping on startup. Sort by status (`s`), filter unreachable only (`!`). Press `p` / `P` to refresh
+- **Health status** TCP ping with RTT measurement. Status dot (green/amber/red) and response time per host. Auto-ping on startup. Results stay visible and the detail panel shows when each host was last checked. Selecting a host whose result is older than 2 minutes triggers a silent re-ping in the background. Sort by status (`s`), filter unreachable only (`!`). Press `p` / `P` to refresh
 - **Clipboard** Copy SSH command (`y`) or config block (`x`)
 - **Atomic writes** Temp file, chmod 600, rename. Automatic backups (last 5)
 - **Host key reset** Detects changed host keys, offers to remove and reconnect
