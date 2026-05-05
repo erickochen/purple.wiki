@@ -197,6 +197,8 @@ This is also what purple runs under the hood to compute the renewal countdown.
 
 purple signs the certificate automatically when you connect to a host that has a Vault SSH role configured and the cached certificate is missing, expired or within the renewal threshold. Both TUI Enter and `purple <alias>` from the CLI take this path. No flag required. The TUI detail panel reflects external `purple vault sign` actions (from another shell, or another purple instance) within one render frame via mtime-based cache invalidation. No 5-minute TTL wait.
 
+If the host you are connecting to sits behind a `ProxyJump` bastion, purple resolves the entire jump chain via `ssh -G` and signs every hop that has a Vault SSH role configured before the target. This works for both per-host `ProxyJump` directives and the more common pattern of inheriting `ProxyJump` from a wildcard or `Match` block in the SSH config. Wildcard inheritance is invisible when reading the host's own block, but `ssh -G` reflects the real resolved value, so a target that gets its bastion from `Host *prod*` is handled the same as one with an explicit directive. Multi-hop chains (target → mid → bastion) are walked end to end and signed in dependency order, deepest hop first.
+
 ### Bulk signing from the TUI
 
 Press `V` in the host list to sign certificates for every signable host in one pass. Useful after `vault login` at the start of the day to pre-warm the cache.
