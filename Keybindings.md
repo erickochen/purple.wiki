@@ -43,8 +43,8 @@ Press `?` on any screen in the TUI to see context-sensitive help.
 | `V` | Sign Vault SSH certificates for all signable hosts. Always available. Press `V` again during a run to cancel. When no role is configured shows a hint to set one in the host form |
 | `K` | SSH key list |
 | `m` | Theme picker |
-| `n` | What's new overlay. Shows recent changelog sections. Also reachable via the command palette |
-| `:` | Command palette. Type to filter by name, Enter to execute |
+| `n` | What's new overlay. Shows recent changelog sections. Also reachable via [[Jump]] |
+| `:` | [[Jump]]. Universal fuzzy search across hosts, tunnels, containers, snippets and actions. Type to filter, Enter to open |
 | `?` | Help |
 | `q` / `Esc` | Quit |
 
@@ -104,7 +104,7 @@ Reachable from the Host List with `Tab` (or `Shift+Tab`). Lists every tunnel dir
 | `s` | Cycle sort (most recent / alphabetical) |
 | `/` | Search by alias or forward |
 | `n` | What's new overlay |
-| `:` | Command palette |
+| `:` | [[Jump]] |
 | `?` | Help |
 | `Tab` / `Shift+Tab` | Switch back to Hosts page |
 | `q` / `Esc` | Quit |

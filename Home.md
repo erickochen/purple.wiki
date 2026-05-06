@@ -4,6 +4,7 @@ purple is an open-source terminal SSH manager and SSH config editor for macOS an
 
 From the TUI you can:
 
+- **[[Jump]] to anything with one keystroke**. Press `:` for a universal fuzzy search bar across hosts, tunnels, containers, snippets and actions. Searches the SSH `User`, `ProxyJump` and Vault SSH role too. Like Linear's `Cmd+K`, but in your terminal
 - **Search and connect** to any host instantly with fuzzy search and frecency sorting
 - **Keep your ssh config in sync with your cloud infra** across 16 cloud providers (AWS, Azure, DigitalOcean, GCP, Hetzner, i3D.net, Leaseweb, Linode, OCI, OVHcloud, Proxmox, Scaleway, Tailscale, TransIP, UpCloud and Vultr). New VMs appear in your host list automatically. Decommissioned hosts dim. No more hand-editing after every Terraform run
 - **Monitor live tunnels** across every host on a dedicated Tunnels page. See throughput, channel events and the apps moving bytes, in real time
@@ -39,6 +40,7 @@ See [[Getting Started]] for a walkthrough.
 
 | Feature | Description |
 |---------|-------------|
+| **[[Jump]]** | Press `:` for a universal fuzzy search bar across hosts, tunnels, containers, snippets and actions. Searches the SSH `User`, `ProxyJump` and Vault SSH role too. Field prefixes `user:`, `proxy:`, `vault:`, `tag:` |
 | **Search and connect** | Instant fuzzy search across aliases, hostnames, users, tags and providers. Frecency sorting surfaces most-used hosts |
 | **[[Cloud Providers]]** | Sync from AWS EC2, Azure, DigitalOcean, GCP, Hetzner, i3D.net, Leaseweb, Linode, OCI, OVHcloud, Proxmox VE, Scaleway, Tailscale, TransIP, UpCloud and Vultr |
 | **[[Container Management]]** | Docker and Podman over SSH. No agent, no extra ports |
@@ -50,7 +52,6 @@ See [[Getting Started]] for a walkthrough.
 | **[[Tags and Search]]** | User tags, provider tags, fuzzy and exact filtering |
 | **[[Host Patterns]]** | Manage SSH wildcard patterns (`Host *.example.com`) from the TUI |
 | **[[MCP Server]]** | AI agent integration via Model Context Protocol. Claude Code, Cursor and other MCP clients |
-| **Command palette** | Press `:` for 24 searchable actions. Type to filter, Enter to execute |
 | **[[Whats New]]** | Sticky toast and overlay summarising releases since you last opened. Press `n` to reopen |
 | **Round-trip fidelity** | Comments, indentation, unknown directives, CRLF and Include files all preserved |
 | **Multi-alias Host lines** | `Host web-01 web-01.prod` syntax. Edit, rename and delete from any alias. Shared directives survive when one sibling is removed |
@@ -67,7 +68,6 @@ See [[Getting Started]] for a walkthrough.
 - **Auto-reload** Detects external config changes every 4 seconds
 - **Self-update** `purple update` or TUI notification badge
 - **Shell completions** Bash, zsh and fish via `purple --completions`
-- **Command palette** Press `:` for a searchable overlay with all actions. Type to filter by name, press Enter to execute. Case-insensitive matching
 - **Color themes** 11 built-in themes (default: Purple). Custom themes via `~/.purple/themes/`. Respects [NO_COLOR](https://no-color.org/)
 - **Live sync progress** Footer shows active provider, `n/total` counter and running `(+added ~updated -stale)` diff while syncs are in flight
 - **Breathing host indicator** Online dots pulse gently so a quick scan tells you which hosts are alive right now
@@ -77,6 +77,7 @@ See [[Getting Started]] for a walkthrough.
 
 - [[Installation]]
 - [[Getting Started]]
+- [[Jump]]
 - [[Cloud Providers]]
 - [[File Explorer]]
 - [[Command Snippets]]

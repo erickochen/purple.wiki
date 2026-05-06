@@ -42,7 +42,7 @@ Info and debug messages are operational flow markers without prefixes.
 Each session writes a banner to the log file with diagnostic context:
 
 ```
---- purple v3.5.0 started at 2026-05-05 08:15:32Z ---
+--- purple v3.6.0 started at 2026-05-06 08:15:32Z ---
     os=macos arch=aarch64 config=/Users/you/.ssh/config
     ssh=OpenSSH_9.6p1, LibreSSL 3.3.6
     term=xterm-256color colorterm=truecolor

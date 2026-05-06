@@ -4,6 +4,7 @@
 - [[Getting Started]]
 
 **Features**
+- [[Jump]]
 - [[Cloud Providers]]
 - [[File Explorer]]
 - [[Command Snippets]]
