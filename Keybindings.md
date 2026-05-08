@@ -9,7 +9,7 @@ Press `?` on any screen in the TUI to see context-sensitive help.
 | `Enter` | Connect to selected host |
 | `Tab` | Switch to Tunnels page |
 | `Shift+Tab` | Switch to Tunnels page |
-| `Esc` | Clear group filter / quit |
+| `Esc` | Clear group filter or multi-select. Cancels only, never quits. First idle press surfaces a one-shot toast pointing to `q` |
 | `a` | Add new host |
 | `A` | Add pattern |
 | `e` | Edit selected host or pattern |
@@ -46,7 +46,7 @@ Press `?` on any screen in the TUI to see context-sensitive help.
 | `n` | What's new overlay. Shows recent changelog sections. Also reachable via [[Jump]] |
 | `:` | [[Jump]]. Universal fuzzy search across hosts, tunnels, containers, snippets and actions. Type to filter, Enter to open |
 | `?` | Help |
-| `q` / `Esc` | Quit |
+| `q` | Quit |
 
 ## Search
 
@@ -107,7 +107,8 @@ Reachable from the Host List with `Tab` (or `Shift+Tab`). Lists every tunnel dir
 | `:` | [[Jump]] |
 | `?` | Help |
 | `Tab` / `Shift+Tab` | Switch back to Hosts page |
-| `q` / `Esc` | Quit |
+| `Esc` | Clear search. Cancels only, never quits. First idle press surfaces a one-shot toast pointing to `q` (flag shared with the Host List, shows at most once per session) |
+| `q` | Quit |
 
 ## Tunnel Host Picker
 
