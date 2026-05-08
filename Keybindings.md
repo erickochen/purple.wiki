@@ -140,9 +140,11 @@ Reachable from the Host List with `T`. Manages tunnel directives for the selecte
 | Key | Action |
 |-----|--------|
 | `j` / `k` | Navigate |
-| `Enter` | Configure provider |
-| `s` | Sync selected provider |
-| `d` | Remove provider |
+| `Enter` | Edit on a single config; expand/collapse on a multi-config provider |
+| `Space` | Toggle expand/collapse on a multi-config provider |
+| `a` | Add another config of the selected provider (prompts for labels when multi-config) |
+| `s` | Sync the selected config (or all configs of the provider when on a header) |
+| `d` | Remove the selected config |
 | `X` | Purge stale hosts |
 | `PgDn` / `PgUp` | Page down / up |
 | `q` / `Esc` | Back (cancels syncs) |

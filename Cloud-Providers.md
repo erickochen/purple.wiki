@@ -41,11 +41,42 @@ Provider list keybindings:
 
 When you sync a provider, purple calls the provider's API to get a list of servers, then diffs them against what is already in your SSH config:
 
-1. **Existing hosts** are identified by their `# purple:provider name:server_id` comment (a tracking marker purple adds to each synced host block). This is how purple tracks which config entries belong to which provider
+1. **Existing hosts** are identified by their `# purple:provider name:server_id` comment (or `name:label:server_id` for [multi-account configs](#multiple-accounts-per-provider)). This is how purple tracks which config entries belong to which provider/config
 2. **New servers** get an alias built from the provider prefix and a sanitized server name (e.g. `do-web-1` for a DigitalOcean droplet called "web-1"). Non-alphanumeric characters become hyphens. If the alias collides with an existing host, a numeric suffix is appended
 3. **Changed servers** (IP, user or metadata) are updated in place. Only the changed directives are rewritten. Unchanged directives preserve their original formatting
 4. **Status changes** (running/stopped) are treated as volatile. A status change alone does not trigger a config rewrite. The value is stored and displayed when the host is updated for other reasons
 5. **Disappeared servers** are marked stale (see below) rather than removed, unless `--remove` is passed
+
+## Multiple accounts per provider
+
+Run two AWS accounts (work + personal), three DigitalOcean teams or any mix in the same purple. Each account is a separate config under the same provider, with its own credentials, its own alias prefix and its own host set in `~/.ssh/config`.
+
+To add a second config of an existing provider:
+
+1. Open the provider list (`s` from host list).
+2. Highlight the provider that already has one config and press `a` (`add config`).
+3. Give the existing config a label (e.g. `default`) and the new config a label (e.g. `work`).
+4. Fill in the new config's credentials.
+
+Purple atomically rewrites:
+- `~/.purple/providers` from `[digitalocean]` to `[digitalocean:default]` + `[digitalocean:work]`
+- existing host markers in `~/.ssh/config` from `# purple:provider digitalocean:N` (legacy 2-segment) to `# purple:provider digitalocean:default:N` (3-segment) so they stay owned by the relabeled config
+
+Once you have multiple labeled configs, the provider list shows a tree: the provider name with `(N configs)`, expand with Enter or Space to see and pick a specific config. `s` on a labeled leaf syncs only that config; `s` on the provider header syncs all of them in sequence. `d` on a leaf removes only that one config; the provider's group header in `~/.ssh/config` stays as long as another labeled config still has hosts there.
+
+Each labeled config gets its own `vault_role` and `vault_addr`, so work and personal can sign short-lived SSH certs against their own Vault servers and roles.
+
+CLI:
+
+```bash
+purple sync digitalocean              # sync ALL DO configs
+purple sync digitalocean:work         # sync the work config only
+purple add digitalocean --label work --token dop_v1_xxx
+purple provider remove digitalocean:work     # one config
+purple provider remove digitalocean           # ALL DO configs
+```
+
+Label rules: lowercase letters, digits and dashes only; max 32 chars; no leading or trailing dash. Empty labels and uppercase are rejected.
 
 Provider tags from the API response are stored in `# purple:provider_tags` and always exactly mirror the remote. User tags in `# purple:tags` are never modified by sync.
 

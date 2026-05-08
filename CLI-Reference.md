@@ -49,11 +49,26 @@ purple provider list
 purple provider remove digitalocean
 ```
 
+### Multiple accounts per provider
+
+Add a second account of the same provider (e.g. work AWS + personal AWS) by giving each config a label. The TUI add-flow (press `a` in the provider list) walks you through the labeling. From the CLI:
+
+```bash
+purple provider add digitalocean --label work --token dop_v1_xxx
+purple provider add digitalocean --label personal --token dop_v1_yyy
+
+purple provider remove digitalocean:work       # remove just the work config
+purple provider remove digitalocean            # remove ALL DigitalOcean configs
+```
+
+Labels: lowercase letters, digits and dashes only. Max 32 chars. No leading or trailing dash.
+
 ## Syncing
 
 ```bash
-purple sync                     # sync all providers
-purple sync digitalocean        # sync single provider
+purple sync                     # sync all configured providers
+purple sync digitalocean        # sync ALL configs of one provider
+purple sync digitalocean:work   # sync one labeled config
 purple sync --dry-run           # preview changes
 purple sync --remove            # remove hosts deleted from provider
 ```
