@@ -24,7 +24,7 @@ Configure a password source per host (Enter on the Password Source field in the 
 
 ### Can I manage Docker or Podman containers?
 
-Yes. Press `C` on any host to see all containers over SSH. Start, stop and restart without leaving the TUI. Auto-detects Docker or Podman. No agent, no web UI, no ports to open. See [[Container Management]].
+Yes. Press `Tab` from the Hosts page until you reach the dedicated Containers page. Every Docker and Podman container across every cached host appears in one list, grouped per host. Shell in with `Enter`, tail logs with `l`, restart with `K`, stop with `S`, run a one-off command with `e`, or cycle a whole compose stack with `Ctrl-K`. `R` refreshes every host in parallel. The per-host `C` overlay still works for a single-host modal. Auto-detects Docker or Podman. No agent, no web UI, no ports to open. See [[Container Management]].
 
 ### Does the container view require root?
 

@@ -8,7 +8,7 @@ From the TUI you can:
 - **Search and connect** to any host instantly with fuzzy search and frecency sorting
 - **Keep your ssh config in sync with your cloud infra** across 16 cloud providers (AWS, Azure, DigitalOcean, GCP, Hetzner, i3D.net, Leaseweb, Linode, OCI, OVHcloud, Proxmox, Scaleway, Tailscale, TransIP, UpCloud and Vultr). New VMs appear in your host list automatically. Decommissioned hosts dim. No more hand-editing after every Terraform run
 - **Monitor live tunnels** across every host on a dedicated Tunnels page. See throughput, channel events and the apps moving bytes, in real time
-- **Manage containers** over SSH (Docker and Podman, no agent required)
+- **Manage containers across your fleet** on a dedicated Containers tab. Docker and Podman, grouped per host. Shell in, stream logs, restart, stop, exec or kick a whole compose stack. No agent required
 - **Browse remote files** in a split-screen explorer and copy with a keystroke
 - **Run command snippets** across one host, a selection or all hosts at once
 - **Retrieve SSH passwords** automatically (OS Keychain, 1Password, Bitwarden, pass, Vault KV or a custom command)
@@ -43,7 +43,7 @@ See [[Getting Started]] for a walkthrough.
 | **[[Jump]]** | Press `:` for a universal fuzzy search bar across hosts, tunnels, containers, snippets and actions. Searches the SSH `User`, `ProxyJump` and Vault SSH role too. Field prefixes `user:`, `proxy:`, `vault:`, `tag:` |
 | **Search and connect** | Instant fuzzy search across aliases, hostnames, users, tags and providers. Frecency sorting surfaces most-used hosts |
 | **[[Cloud Providers]]** | Sync from AWS EC2, Azure, DigitalOcean, GCP, Hetzner, i3D.net, Leaseweb, Linode, OCI, OVHcloud, Proxmox VE, Scaleway, Tailscale, TransIP, UpCloud and Vultr |
-| **[[Container Management]]** | Docker and Podman over SSH. No agent, no extra ports |
+| **[[Container Management]]** | Containers tab listing every Docker or Podman container across every host. Shell, logs, restart, stop, exec, stack restart. No agent, no extra ports |
 | **[[File Explorer]]** | Dual-pane local/remote file browsing with scp transfer |
 | **[[Command Snippets]]** | Save commands, run on single host, selection or all hosts |
 | **[[Password Management]]** | OS Keychain, 1Password, Bitwarden, pass, Vault KV, custom commands |

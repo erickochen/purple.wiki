@@ -61,11 +61,11 @@ The first row is not selected by default. The eye lands on the input field. Pres
 
 | Key | Action |
 |-----|--------|
-| `:` | Open Jump from the Hosts or Tunnels tab |
+| `:` | Open Jump from the Hosts, Tunnels or Containers tab |
 | Type any character | Filter |
 | `↑` / `↓` | Move selection. First press reveals the cursor on row 0 |
 | `Tab` | Jump to the next section header |
-| `Enter` | Open the selected hit. Hosts switch tabs and connect, tunnels jump to the row in the Tunnels tab, containers open the container screen, snippets open the snippet picker, actions execute |
+| `Enter` | Open the selected hit. Hosts switch tabs and connect, tunnels jump to the row in the Tunnels tab, containers switch to the Containers tab and place the cursor on the matching row, snippets open the snippet picker, actions execute |
 | `Backspace` on empty query | Close Jump |
 | `Esc` | Close Jump |
 
@@ -77,7 +77,7 @@ Selecting a hit and pressing `Enter` does different things depending on the kind
 |------|----------|
 | **Host** | Switch to Hosts tab, select the host, trigger the connect flow |
 | **Tunnel** | Switch to Tunnels tab, place the cursor on the matching tunnel row |
-| **Container** | Switch to Hosts tab, open the Container screen for the host |
+| **Container** | Switch to the Containers tab, place the cursor on the matching container row. Falls back to the host divider when the group is folded, then to the first visible row when the cache no longer carries the container |
 | **Snippet** | Open the Snippet picker on the currently selected host (or warn if no host is selected) |
 | **Action** | Synthesise the action's hotkey for the right handler (Hosts or Tunnels), switching tab first when the action's target is on a different tab |
 

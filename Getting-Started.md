@@ -103,6 +103,6 @@ SSH configs often contain wildcard blocks like `Host *.example.com` or `Host 10.
 - [[File Explorer]] - Visual file transfer
 - [[Password Management]] - Automatic SSH password retrieval
 - [[Vault SSH Certificates]] - Signed-cert auth via HashiCorp Vault with auto-renewal
-- [[Container Management]] - Docker and Podman over SSH
+- [[Container Management]] - Dedicated Containers tab for fleet-wide Docker and Podman over SSH
 - [[Tags and Search]] - Organize and filter hosts
 - [[Host Patterns]] - Manage SSH wildcard patterns

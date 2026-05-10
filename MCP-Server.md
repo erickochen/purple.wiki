@@ -36,7 +36,7 @@ purple mcp --read-only --audit-log /var/log/purple-mcp.log
 |------|-------------|-----------|
 | `list_hosts` | List all SSH hosts. Optional tag filter (fuzzy match). | yes |
 | `get_host` | Detailed info for one host: provider, tags, metadata, tunnels, askpass. | yes |
-| `list_containers` | List Docker/Podman containers on a remote host. | yes |
+| `list_containers` | List Docker/Podman containers on a remote host. Returns runtime, engine version (when reported by the daemon) and the parsed container list. | yes |
 | `run_command` | Run a command on a remote host via SSH. Timeout clamped to 1-300 seconds. | no |
 | `container_action` | Start, stop or restart a container. | no |
 

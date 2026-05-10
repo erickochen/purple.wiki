@@ -7,8 +7,8 @@ Press `?` on any screen in the TUI to see context-sensitive help.
 | `j` / `k` | Navigate down and up |
 | `PgDn` / `PgUp` | Page down / up |
 | `Enter` | Connect to selected host |
-| `Tab` | Switch to Tunnels page |
-| `Shift+Tab` | Switch to Tunnels page |
+| `Tab` | Cycle to next top tab (Hosts -> Tunnels -> Containers -> Hosts) |
+| `Shift+Tab` | Cycle to previous top tab (Hosts -> Containers -> Tunnels -> Hosts) |
 | `Esc` | Clear group filter or multi-select. Cancels only, never quits. First idle press surfaces a one-shot toast pointing to `q` |
 | `a` | Add new host |
 | `A` | Add pattern |
@@ -36,7 +36,7 @@ Press `?` on any screen in the TUI to see context-sensitive help.
 | `r` | Run snippet on host(s) |
 | `R` | Run snippet on all visible |
 | `F` | Remote file explorer (scp) |
-| `C` | Containers (Docker / Podman) |
+| `C` | Per-host container overlay for the selected host (Docker / Podman). For every container across every host, use the dedicated Containers tab via `Tab` |
 | `T` | Manage host tunnels |
 | `I` | Import from known_hosts |
 | `X` | Purge stale hosts |
@@ -192,17 +192,61 @@ Reachable from the Host List with `T`. Manages tunnel directives for the selecte
 | `PgDn` / `PgUp` | Page down / up |
 | `Esc` | Close |
 
-## Container List
+## Containers Tab
+
+Reach the Containers tab from the Host List with `Tab` (or `Shift+Tab` from Tunnels). Every Docker or Podman container across every cached host is grouped per host under a divider row that carries the host alias. The detail panel on the right summarises the host (engine version, runtime, sync age and running/exited counts) when the cursor sits on a divider, and the container (image digest, restart policy, user, privileged flag, mounts, network, healthcheck, compose project and a tail of recent logs) when it sits on a container row.
+
+### On a container row
 
 | Key | Action |
 |-----|--------|
-| `j` / `k` | Navigate |
-| `s` | Start container |
-| `x` | Stop container (confirms first) |
-| `r` | Restart container (confirms first) |
-| `R` | Refresh container list |
+| `j` / `k` / `↑` / `↓` | Navigate |
 | `PgDn` / `PgUp` | Page down / up |
-| `q` / `Esc` | Back |
+| `g` / `G` | Top / bottom |
+| `Enter` | Drop into an interactive shell on the container (`docker exec -it`) |
+| `l` | Open the logs viewer (last 200 lines) |
+| `K` | Restart this container (confirms first) |
+| `Ctrl-K` | Restart every running member of this compose stack, one by one (confirms first) |
+| `S` | Stop this container (confirms first) |
+| `e` | Run a one-off command inside the container (prompt) |
+| `s` | Cycle sort (A-Z host / A-Z container) |
+| `v` | Toggle detail panel |
+| `Space` | Fold / unfold the host group |
+| `/` | Search containers, hosts and images |
+| `Esc` | Clear search |
+
+### On a host divider
+
+| Key | Action |
+|-----|--------|
+| `K` | Restart every running container on this host, in order (confirms first) |
+| `S` | Stop every running container on this host, in order (confirms first) |
+| `r` | Refresh this host's listing |
+| `Space` / `Enter` | Fold / unfold the host group |
+
+### Tab-wide
+
+| Key | Action |
+|-----|--------|
+| `R` | Refresh every cached host in parallel (max four at a time) |
+| `a` | Add a host to the cache from a picker |
+| `n` | What's new overlay |
+| `:` | [[Jump]] |
+| `Tab` / `Shift+Tab` | Cycle top tabs |
+| `q` | Quit |
+
+### Logs viewer (`l`)
+
+| Key | Action |
+|-----|--------|
+| `j` / `k` / `↑` / `↓` | Scroll one line |
+| `PgDn` / `PgUp` | Page down / up |
+| `g` / `G` | Top / bottom |
+| `Esc` / `q` | Back to the Containers tab |
+
+### Per-host overlay (`C` from the Host List)
+
+The original per-host container overlay is still available with `C` on the Host List. It opens a single-host modal scoped to the selected host, with the same Docker / Podman runtime detection. For multi-host workflows (refresh all, restart whole stacks, jump between hosts) prefer the Containers tab.
 
 ## Theme Picker
 
