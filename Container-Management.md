@@ -19,7 +19,7 @@ Press `Space` on a divider to fold a host away. Folded state persists across ses
 | Key | Action |
 |-----|--------|
 | `Enter` | Drop into an interactive shell (`docker exec -it … sh -c 'bash \|\| sh'`). The TUI suspends, the shell runs in your terminal, the TUI restores when you exit |
-| `l` | Open the logs viewer with the last 200 lines (`docker logs --tail 200`). `j`/`k` to scroll, `g`/`G` for top/bottom, `Esc` to return |
+| `l` | Open the logs viewer with the last 200 lines (`docker logs --tail 200`). `j`/`k` to scroll, `g`/`G` for top/bottom, `/` to search (smart case), `Esc` to return. Search is modeless: while open, type to refine the query, `Tab`/`Shift+Tab` step through matches, `←`/`→`/`Home`/`End`/`Backspace`/`Delete` edit the query, `Esc` exits search |
 | `K` | Restart this container. Confirms first. SIGTERM, 10s grace, then SIGKILL |
 | `Ctrl-K` | Restart every running member of this container's compose stack, one at a time. Exited members are not touched. Confirms first |
 | `S` | Stop this container. Confirms first |

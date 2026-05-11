@@ -242,7 +242,13 @@ Reach the Containers tab from the Host List with `Tab` (or `Shift+Tab` from Tunn
 | `j` / `k` / `↑` / `↓` | Scroll one line |
 | `PgDn` / `PgUp` | Page down / up |
 | `g` / `G` | Top / bottom |
-| `Esc` / `q` | Back to the Containers tab |
+| `/` | Open modeless incremental search (smart case: lowercase matches anywhere, uppercase is case-sensitive) |
+| `Tab` / `Shift+Tab` | Next / previous match (only while search is active) |
+| `r` | Refresh (re-fetch last 200 lines) |
+| `Esc` | Close active search, or close the viewer when no search is active |
+| `q` | Back to the Containers tab |
+
+Search is modeless: while it is open, every keystroke is treated as input. Type to refine the query, `Tab` / `Shift+Tab` to step through matches, `←` / `→` / `Home` / `End` / `Backspace` / `Delete` to edit, and `Esc` to exit search.
 
 ### Per-host overlay (`C` from the Host List)
 
