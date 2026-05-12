@@ -222,7 +222,7 @@ Reach the Containers tab from the Host List with `Tab` (or `Shift+Tab` from Tunn
 | `K` | Restart every running container on this host, in order (confirms first) |
 | `S` | Stop every running container on this host, in order (confirms first) |
 | `r` | Refresh this host's listing |
-| `Space` / `Enter` | Fold / unfold the host group |
+| `Space` | Fold / unfold the host group |
 
 ### Tab-wide
 
