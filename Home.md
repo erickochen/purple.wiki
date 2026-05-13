@@ -23,7 +23,7 @@ Written in Rust as a single binary with 6800+ tests. MIT license.
 curl -fsSL getpurple.sh | sh
 ```
 
-See [[Installation]] for all methods (Homebrew, Cargo, from source).
+See [[Installation]] for all methods (Homebrew, Cargo, Nix, AUR, from source).
 
 ## Quick start
 

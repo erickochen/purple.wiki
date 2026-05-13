@@ -49,6 +49,31 @@ inputs.purple = {
 };
 ```
 
+## Arch Linux (AUR)
+
+Three flavours are available on the AUR:
+
+- `purple-bin` is the prebuilt binary, fastest install.
+- `purple` compiles from the release tarball.
+- `purple-git` is rolling and builds from master HEAD.
+
+Install with an AUR helper:
+
+```bash
+paru -S purple-bin
+yay -S purple-bin
+```
+
+`aura`, `pikaur` and any other AUR helper work the same way. Without a helper, build manually:
+
+```bash
+git clone https://aur.archlinux.org/purple-bin.git
+cd purple-bin
+makepkg -si
+```
+
+Update with the same command. The `-git` flavour rebuilds against current `master` on every update.
+
 ## From source
 
 ```bash
@@ -71,6 +96,7 @@ purple update                                              # curl installs: down
 brew upgrade purple                                        # Homebrew
 cargo install purple-ssh                                   # Cargo
 nix profile upgrade github:erickochen/purple               # Nix
+paru -S purple-bin                                         # Arch Linux (AUR), or: yay -S purple-bin
 ```
 
 The TUI shows an update notification badge when a new version is available. The badge shows the first changelog bullet as a headline. Run `purple update` to see the full release notes.
