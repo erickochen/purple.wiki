@@ -200,6 +200,7 @@ Look for `[config] Password manager binary not found: <tool>`. Tools purple inte
 | `op:` (1Password) | `op` | `brew install 1password-cli` |
 | `pass:` (pass) | `pass` | `brew install pass` or distro package |
 | `bw:` (Bitwarden) | `bw` | `brew install bitwarden-cli` |
+| `proton:` (Proton Pass) | `pass-cli` | `curl -fsSL https://proton.me/download/pass-cli/install.sh \| bash` |
 | `vault:` (Vault KV) | `vault` | Official HashiCorp installer |
 | `keychain` (OS keychain) | built-in | n/a |
 
@@ -230,6 +231,19 @@ vault kv get secret/ssh                       # the path your askpass points at
 ```
 
 `vault:` paths use `#field` syntax: `vault:secret/ssh#password` reads the `password` field. Mistyped field names produce empty strings, which purple treats as retrieval failure.
+
+### Proton Pass is not logged in
+
+Look for `[external] Password retrieval failed via proton:...`. The `proton:` askpass prefix calls `pass-cli item view --vault-name Vault --item-title Item --field field`. purple runs `pass-cli test` before every connect and prompts for a Personal Access Token on stdin when not authenticated. If the prompt was dismissed, or you connect from a non-interactive context where the PAT prompt cannot complete (a script with no stdin, an automation runner, an `ssh -F` invocation that bypasses purple), log in manually:
+
+```bash
+pass-cli login                                                       # default: web sign-in (opens a URL)
+pass-cli login --interactive                                         # username + password on the terminal
+PROTON_PASS_PERSONAL_ACCESS_TOKEN=pst_xxx... pass-cli login          # headless
+pass-cli item view --vault-name Vault --item-title Item --field password   # verify the lookup path
+```
+
+`proton:` paths use the `Vault/Item/field` form (no leading slash, no scheme). purple maps this to name-based lookup flags (`--vault-name`, `--item-title`, `--field`) on every retrieval, so Proton's internal share/item IDs never leak into your SSH config.
 
 ### SSH key permission issue
 

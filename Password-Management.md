@@ -68,6 +68,32 @@ Runs `op read op://Vault/Item/field` to retrieve the password. Requires the `op`
 
 Runs `bw get password item-name` to retrieve the password. Requires the `bw` CLI. Auto-prompts for master password when the vault is locked (purple detects the locked state and runs `bw unlock` to get a session token). Works with Vaultwarden. The Bitwarden session token is cached for the duration of the purple session.
 
+### Proton Pass
+
+**Value:** `proton:Vault/Item/field`
+
+Proton Pass is Proton's password manager. purple integrates with it via the official Proton Pass CLI (`pass-cli`).
+
+Install:
+
+```bash
+curl -fsSL https://proton.me/download/pass-cli/install.sh | bash
+```
+
+Documentation: [https://protonpass.github.io/pass-cli/](https://protonpass.github.io/pass-cli/).
+
+Authentication is a one-time `pass-cli login`, which by default opens a sign-in URL in your browser and polls until you complete it. For headless or scripted use, skip the browser and pass a Personal Access Token via the env var:
+
+```bash
+PROTON_PASS_PERSONAL_ACCESS_TOKEN=pst_xxx... pass-cli login
+```
+
+Configure the source per host via the **Password Source** picker (the form lists "Proton Pass" as an entry) or set it directly with `proton:Vault/Item/field`. To make Proton Pass the global default, press `Ctrl+D` in the password source picker (see [Global defaults](#global-defaults) above).
+
+On every connect, purple translates `proton:Vault/Item/field` to `pass-cli item view --vault-name Vault --item-title Item --field field`. The pass-cli session persists on disk after login. If pre-flight detects that the user is not logged in (via `pass-cli test`), purple prompts for a PAT on stdin and runs `pass-cli login` before the connection proceeds.
+
+Security: the PAT only travels through the `PROTON_PASS_PERSONAL_ACCESS_TOKEN` env var on the `pass-cli login` child process. It is never passed in argv and never propagated to SSH, snippet, tunnel, container or file-browser subprocesses.
+
 ### pass
 
 **Value:** `pass:path/to/entry`

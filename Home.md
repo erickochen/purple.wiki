@@ -11,7 +11,7 @@ From the TUI you can:
 - **Manage containers across your fleet** on a dedicated Containers tab. Docker and Podman, grouped per host. Shell in, stream logs, restart, stop, exec or kick a whole compose stack. No agent required
 - **Browse remote files** in a split-screen explorer and copy with a keystroke
 - **Run command snippets** across one host, a selection or all hosts at once
-- **Retrieve SSH passwords** automatically (OS Keychain, 1Password, Bitwarden, pass, Vault KV or a custom command)
+- **Retrieve SSH passwords** automatically (OS Keychain, 1Password, Bitwarden, pass, Vault KV, Proton Pass or a custom command)
 - **Sign SSH certificates** on demand via the HashiCorp Vault SSH secrets engine with automatic renewal and bulk signing
 - **Integrate with AI agents** via MCP (Model Context Protocol). Claude Code, Cursor and other AI assistants can query hosts, run commands and manage containers
 
@@ -46,7 +46,7 @@ See [[Getting Started]] for a walkthrough.
 | **[[Container Management]]** | Containers tab listing every Docker or Podman container across every host. Shell, logs, restart, stop, exec, stack restart. No agent, no extra ports |
 | **[[File Explorer]]** | Dual-pane local/remote file browsing with scp transfer |
 | **[[Command Snippets]]** | Save commands, run on single host, selection or all hosts |
-| **[[Password Management]]** | OS Keychain, 1Password, Bitwarden, pass, Vault KV, custom commands |
+| **[[Password Management]]** | OS Keychain, 1Password, Bitwarden, pass, Vault KV, Proton Pass, custom commands |
 | **[[Vault SSH Certificates]]** | HashiCorp Vault SSH secrets engine. Signed-cert auth with auto-renewal |
 | **[[SSH Tunnels]]** | Dedicated Tunnels page (`Tab` from Hosts) with live throughput, channel events and per-client roster. LocalForward, RemoteForward, DynamicForward. TUI and CLI |
 | **[[Tags and Search]]** | User tags, provider tags, fuzzy and exact filtering |
