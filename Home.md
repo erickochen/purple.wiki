@@ -72,6 +72,7 @@ See [[Getting Started]] for a walkthrough.
 - **Live sync progress** Footer shows active provider, `n/total` counter and running `(+added ~updated -stale)` diff while syncs are in flight
 - **Breathing host indicator** Online dots pulse gently so a quick scan tells you which hosts are alive right now
 - **Full-width IPs** Address column never truncates IP addresses, even next to ProxyJump (↗) and tunnel (⇄) indicators
+- **Full-width aliases** Name column scales to your longest alias and shrinks last on narrow terminals, after LAST and TAGS step aside
 
 ## Navigation
 
