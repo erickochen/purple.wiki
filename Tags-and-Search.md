@@ -54,7 +54,7 @@ Press `#` to open the tag picker. Shows all tags with host counts. Select a tag 
 
 ### Grouping by tag
 
-Press `g` to cycle group modes: ungrouped, provider or tag. In tag mode, the navigation bar at the top shows your most-used tags as tabs. Press Tab/Shift+Tab to filter by tag. Esc returns to "All".
+Press `g` to cycle group modes: ungrouped, provider or tag. In tag mode, the navigation bar at the top shows your most-used tags as tabs. Click or use the group-filter shortcuts to focus on one tag. `Esc` returns to "All". (Note: `Tab` / `Shift+Tab` are reserved for cycling top pages — Hosts, Tunnels, Containers, Keys — they no longer scope the tag filter.)
 
 The group preference is persisted. On next launch your hosts appear in the same grouping.
 

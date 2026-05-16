@@ -12,7 +12,7 @@ No. It's a single binary. Run it, use it, close it.
 
 ### Does purple send my SSH config anywhere?
 
-No. Your config never leaves your machine. Provider sync calls cloud APIs to fetch server lists. The TUI checks GitHub for new releases on startup (cached for 24 hours). No config data is transmitted in either case.
+No. Your config never leaves your machine. Provider sync calls cloud APIs to fetch server lists. The TUI checks GitHub for new releases on startup (cached for 1 hour). No config data is transmitted in either case.
 
 ### Can I use purple with Include files?
 
@@ -80,7 +80,7 @@ The name `purple` was taken on crates.io. The binary is still called `purple`.
 
 ### Does purple require an account or subscription?
 
-No. No account, no signup, no telemetry. purple is a local binary. The only network request it makes on its own is a GitHub release check for updates (cached 24 hours).
+No. No account, no signup, no telemetry. purple is a local binary. The only network request it makes on its own is a GitHub release check for updates (cached 1 hour).
 
 ### How do I troubleshoot connection problems?
 

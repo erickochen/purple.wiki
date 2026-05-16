@@ -14,7 +14,7 @@ Five sources, one ranked list:
 | **Tunnels** | Host alias, bind port, destination |
 | **Containers** | Container name, image, host alias (cached, no live SSH on open) |
 | **Snippets** | Snippet name, command preview |
-| **Actions** | All 29 keyboard-reachable actions across the TUI, with hidden aliases |
+| **Actions** | All 36 keyboard-reachable actions across the TUI, with hidden aliases |
 
 Results are ranked with [nucleo](https://github.com/helix-editor/nucleo) (the Helix editor's fuzzy matcher). Sections appear in a fixed order (Hosts, Tunnels, Containers, Snippets, Actions) so muscle memory survives.
 
@@ -53,7 +53,7 @@ Without these hints, a query like `eric` would surface hosts the user could not 
 Opening Jump with an empty query shows two sections:
 
 1. **Recent** — your last picks (any kind), persisted to `~/.purple/recents.json`. Most recent first. Capped at 50 entries.
-2. **Actions** — top 6 actions sampled across categories so the first impression covers Hosts, Tunnels, Containers, Files, Vault, Keys. Header reads `Actions  6 of 29`. Scroll past the cap by typing or pressing the down arrow.
+2. **Actions** — top 6 actions sampled across categories so the first impression covers Hosts, Tunnels, Containers, Files, Vault, Keys. Header reads `Actions  6 of 36`. Scroll past the cap by typing or pressing the down arrow.
 
 The first row is not selected by default. The eye lands on the input field. Pressing the down arrow reveals the cursor on row 0 and continues from there.
 
@@ -61,7 +61,7 @@ The first row is not selected by default. The eye lands on the input field. Pres
 
 | Key | Action |
 |-----|--------|
-| `:` | Open Jump from the Hosts, Tunnels or Containers tab |
+| `:` | Open Jump from the Hosts, Tunnels, Containers or Keys tab |
 | Type any character | Filter |
 | `↑` / `↓` | Move selection. First press reveals the cursor on row 0 |
 | `Tab` | Jump to the next section header |
@@ -117,8 +117,8 @@ No. `:` is a literal character inside form fields. Jump opens from the Hosts and
 **How is Jump different from purple's `/` filter?**
 `/` filters the visible list of the current tab in place (no jump). Jump opens an overlay, searches across all sources, and switches tab as needed. Two complementary keys.
 
-**Why six actions in the empty state, not all 29?**
-A wall of 29 rows competes with the input field for attention. The top 6 sample one action per priority category (Hosts, Tunnels, Containers, Files, Vault, Keys). The full list is one keystroke away. The header reads `Actions  6 of 29` so the truncation is explicit.
+**Why six actions in the empty state, not all 36?**
+A wall of 36 rows competes with the input field for attention. The top 6 sample one action per priority category (Hosts, Tunnels, Containers, Files, Vault, Keys). The full list is one keystroke away. The header reads `Actions  6 of 36` so the truncation is explicit.
 
 **What's the score floor on actions?**
 Action-source hits need to clear a higher fuzzy-match score (~30 in nucleo's scale) than data-source hits. Without this, a query like `eric` would drag in `Containers: List containers` because `e/r/i/c` happen to scatter across the label without semantic intent.

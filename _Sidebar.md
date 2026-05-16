@@ -12,6 +12,7 @@
 - [[Vault SSH Certificates]]
 - [[Container Management]]
 - [[SSH Tunnels]]
+- [[Keys]]
 - [[Tags and Search]]
 - [[Host Patterns]]
 - [[Themes]]

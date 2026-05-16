@@ -1,4 +1,4 @@
-Press `Tab` from the Host List to land on the Containers tab. Every Docker or Podman container across every cached host is grouped per host. Shell in, stream logs, restart, stop, exec or kick a whole compose stack from one screen. No agent on the remote, no extra ports, just SSH.
+Press `Tab` twice from the Host List (cycle Hosts -> Tunnels -> Containers) or `Shift+Tab` twice (cycle Hosts -> Keys -> Containers) to land on the Containers tab. Every Docker or Podman container across every cached host is grouped per host. Shell in, stream logs, restart, stop, exec or kick a whole compose stack from one screen. No agent on the remote, no extra ports, just SSH.
 
 ## The Containers tab
 

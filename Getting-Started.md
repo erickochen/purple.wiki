@@ -85,9 +85,10 @@ purple --config ~/other/ssh_config
 | `PgDn` / `PgUp` | Page down / up |
 | `/` | Search |
 | `Enter` | Connect |
-| `Tab` / `Shift+Tab` | Cycle group tabs (filter by provider or tag) |
+| `Tab` / `Shift+Tab` | Cycle to next / previous top tab (Hosts -> Tunnels -> Containers -> Keys -> Hosts) |
 | `?` | Help (context-sensitive) |
-| `q` / `Esc` | Quit |
+| `q` | Quit |
+| `Esc` | Cancel selection, search or group filter. Never quits; the first idle press surfaces a one-shot toast pointing to `q` |
 
 Press `?` on any screen to see the keybindings for that screen. See [[Keybindings]] for the full reference.
 

@@ -37,9 +37,12 @@ Press `T` on any host in the Host List to open the per-host tunnel overlay. From
 | `e` | Edit tunnel |
 | `d` | Delete tunnel |
 | `PgDn` / `PgUp` | Page down / up |
+| `?` | Help |
 | `q` / `Esc` | Back |
 
 Hosts with active tunnels appear green in the host list. The host detail panel also shows configured tunnels for the selected host.
+
+The dedicated Tunnels page is reached with `Tab` from the Host List. `Tab` cycles forward through all four top pages (Hosts -> Tunnels -> Containers -> Keys -> Hosts); `Shift+Tab` cycles backward.
 
 ## Tunnel types
 

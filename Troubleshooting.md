@@ -78,7 +78,7 @@ grep -E 'WARN|ERROR' ~/.purple/purple.log    # anything that needs attention
 Every session writes a banner to the log file with diagnostic context. The banner bypasses level filters: even with `PURPLE_LOG=off` the banner is still written. This guarantees a support bundle always has the environment context.
 
 ```
---- purple v3.12.3 started at 2026-05-12 18:55:14Z ---
+--- purple v3.14.0 started at 2026-05-16 09:30:00Z ---
     os=macos arch=aarch64 config=/Users/you/.ssh/config
     ssh=OpenSSH_9.6p1, LibreSSL 3.3.6
     term=xterm-256color colorterm=truecolor
@@ -354,7 +354,7 @@ sudo systemctl start docker        # or podman.socket for rootful Podman
 
 When you press `K` (restart) or `S` (stop) on a container, the result lands as a green Success toast. Look for `Container restart complete.` or `Container stop complete.` in the log. Missing entry usually means the SSH call failed; check the preceding line for `[external] Container action failed`.
 
-The previous Info-footer routing was changed in v3.10: results now route to the Success toast because the action is user-initiated.
+Since v3.10 the result routes to the Success toast because the action is user-initiated.
 
 ### Refresh batch hangs
 
@@ -530,11 +530,14 @@ Demo mode logs `[purple] ssh_config.write skipped (demo mode)` for every config 
 | `~/.ssh/config` | Source of truth for hosts | Backups at `~/.ssh/config.bak.<timestamp>` (5 most recent) |
 | `~/.purple/preferences` | UI preferences (sort, theme, view, askpass default) | Delete to reset to defaults |
 | `~/.purple/providers` | Cloud provider configurations | Backups not kept. Re-add via `purple provider add` |
-| `~/.purple/snippets.toml` | Saved snippets | Recreate via TUI or `purple snippet add` |
+| `~/.purple/snippets` | Saved snippets (INI format) | Recreate via TUI or `purple snippet add` |
 | `~/.purple/container_cache.jsonl` | Last-seen container list per host | Safe to delete. Will refetch on next visit |
 | `~/.purple/certs/<alias>-cert.pub` | Vault SSH signed certificates | Safe to delete. Will re-sign on next connect |
 | `~/.purple/themes/*.toml` | Custom themes | User-managed, not autosaved |
-| `~/.purple/history` | Connection history (frecency) | Safe to delete. Sort order resets |
+| `~/.purple/history.tsv` | Connection history (frecency) | Safe to delete. Sort order resets |
+| `~/.purple/sync_history.tsv` | Per-provider sync result history | Safe to delete. Sync banner timing resets |
+| `~/.purple/recents.json` | Jump bar recent picks (cap 50) | Safe to delete. Jump empty-state resets |
+| `~/.purple/key_activity.json` | Per-key SSH connection activity log (90-day retention) | Safe to delete. Keys-tab sparkline resets |
 | `~/.purple/mcp-audit.log` | MCP server audit log | Tail or rotate as needed |
 | `~/.purple/purple.log` | This log file | `purple logs --clear` |
 

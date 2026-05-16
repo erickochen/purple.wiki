@@ -2,13 +2,13 @@ Save frequently used commands and run them on one host, a selection or all visib
 
 ## Running snippets
 
-From the host list, press `r` to run a snippet on the selected host. To run on multiple hosts, select them first with `Ctrl+Space`, then press `r`. Press `R` to run on all visible hosts (respecting the current search filter).
+From the host list, press `r` to run a snippet on the selected host. To run on multiple hosts, select them first with `Space` (or `Ctrl+Space`), then press `r`. Press `R` to run on all visible hosts (respecting the current search filter).
 
 | Key | Action |
 |-----|--------|
 | `r` | Run snippet on selected host(s) |
 | `R` | Run snippet on all visible hosts |
-| `Ctrl+Space` | Select / deselect host (multi-select) |
+| `Space` / `Ctrl+Space` | Select / deselect host (multi-select) |
 
 This opens the snippet picker where you choose which command to run.
 

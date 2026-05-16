@@ -2,7 +2,7 @@
 
 > The canonical version of this policy lives at [PRIVACY.md](https://github.com/erickochen/purple/blob/master/PRIVACY.md) in the source repository. This wiki page mirrors it for discoverability.
 
-Last updated: 2026-04-19
+Last updated: 2026-05-16
 
 purple is an open-source SSH manager published by Eric Kochen as an individual. This policy covers the binary, the MCP server (`purple mcp`) and the Claude Desktop Extension (`.mcpb`).
 
