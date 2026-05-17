@@ -100,8 +100,11 @@ error_ansi = "Red"
 | `footer_key_fg` | Text on footer key badges | Derived |
 | `footer_key_bg` | Background of footer key badges | Derived |
 | `badge_bg` | Background of status badges | Derived |
+| `logo_dot` | Cyan accent on the trailing dot of the `purple.` wordmark | `#00F0FF` |
 
 Two slots are not configurable via TOML: `highlight` (Bold and Reversed modifiers) and `fg_bold` (Bold modifier). These are structural and consistent across all themes.
+
+If you supply a malformed hex value (or an unknown ANSI colour name in an `_ansi` override) purple keeps loading the theme and falls back to the Purple default for that slot. The mismatch is logged under the `[config]` fault domain so you can spot the typo without losing the rest of the theme.
 
 ### Color format
 
