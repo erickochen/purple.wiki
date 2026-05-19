@@ -130,9 +130,9 @@ Any MCP-compatible client that supports stdio transport can use purple. Point it
 Every tool call is appended to `~/.purple/mcp-audit.log` as a single JSON line:
 
 ```json
-{"ts":"2026-05-18T09:32:11Z","tool":"list_hosts","args":{"tag":"prod"},"outcome":"allowed","reason":null}
-{"ts":"2026-05-18T09:32:18Z","tool":"run_command","args":{"alias":"web-1","command":"<redacted>"},"outcome":"allowed","reason":null}
-{"ts":"2026-05-18T09:35:02Z","tool":"container_action","args":{"alias":"web-1","container_id":"abc","action":"start"},"outcome":"denied","reason":"read-only mode"}
+{"ts":"2026-05-19T09:32:11Z","tool":"list_hosts","args":{"tag":"prod"},"outcome":"allowed","reason":null}
+{"ts":"2026-05-19T09:32:18Z","tool":"run_command","args":{"alias":"web-1","command":"<redacted>"},"outcome":"allowed","reason":null}
+{"ts":"2026-05-19T09:35:02Z","tool":"container_action","args":{"alias":"web-1","container_id":"abc","action":"start"},"outcome":"denied","reason":"read-only mode"}
 ```
 
 Fields:
@@ -163,7 +163,7 @@ What the AI client sends and receives:
 
 ```
 → {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"claude","version":"1.0"}}}
-← {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"purple","version":"3.14.5"}}}
+← {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"purple","version":"3.15.0"}}}
 
 → {"jsonrpc":"2.0","method":"notifications/initialized"}
 (no response)
