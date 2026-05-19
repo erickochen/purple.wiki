@@ -62,6 +62,8 @@ Purple atomically rewrites:
 - `~/.purple/providers` from `[digitalocean]` to `[digitalocean:default]` + `[digitalocean:work]`
 - existing host markers in `~/.ssh/config` from `# purple:provider digitalocean:N` (legacy 2-segment) to `# purple:provider digitalocean:default:N` (3-segment) so they stay owned by the relabeled config
 
+To add a third (or fourth, fifth, ...) config, press `a` on the same provider row again. The form now starts with a `Name` field at the top; type a unique label (lowercase letters, digits, hyphens, up to 32 characters) and fill the credentials. Empty or already-used names are rejected up front so the save never fails partway. The same form opens if you delete one labeled config and want to add it back: type the name you want and the section lands in the file with the other configs untouched.
+
 Once you have multiple labeled configs, the provider list shows a tree: the provider name with `(N configs)`, expand with Enter or Space to see and pick a specific config. `s` on a labeled leaf syncs only that config; `s` on the provider header syncs all of them in sequence. `d` on a leaf removes only that one config; the provider's group header in `~/.ssh/config` stays as long as another labeled config still has hosts there.
 
 Each labeled config gets its own `vault_role` and `vault_addr`, so work and personal can sign short-lived SSH certs against their own Vault servers and roles.
