@@ -74,7 +74,7 @@ When a concrete host is selected, the detail panel shows a **PATTERN MATCH** sec
 
 Patterns are included in search results. Type `/` and search by pattern name. Tag filtering works too:
 
-- `tag:internal` fuzzy-matches pattern tags
+- `tag:internal` substring-matches pattern tags
 - `tag=internal` exact-matches pattern tags
 
 The search counter shows combined host and pattern results.

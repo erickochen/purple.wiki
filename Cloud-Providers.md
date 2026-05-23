@@ -149,7 +149,7 @@ When a provider no longer returns a host (e.g. a VM was deleted), the host is ma
 - Stale hosts automatically clear when they reappear in the next sync
 - Partial sync failures suppress stale marking to prevent false positives
 - Editing a stale host clears the stale marker on save
-- Filter with `tag:stale` (fuzzy) or `tag=stale` (exact)
+- Filter with `tag:stale` (substring) or `tag=stale` (exact)
 
 ## Managing providers
 

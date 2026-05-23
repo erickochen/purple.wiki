@@ -54,9 +54,10 @@ purple import hosts.txt
 
 ## Searching
 
-Press `/` to open the search bar. Type to filter hosts instantly. Search matches across aliases, hostnames, users, tags and providers.
+Press `/` to open the search bar. Type to filter hosts instantly. Search matches across aliases, hostnames, users, tags and providers. Separate words with spaces to require all of them, in any order.
 
-- `tag:web` - fuzzy tag filter
+- `web prod` - match both terms, in any field and any order
+- `tag:web` - substring tag filter
 - `tag=prod` - exact tag filter
 - `Tab` / `Shift+Tab` - next / previous result
 - `Enter` - connect to selected

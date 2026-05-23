@@ -62,7 +62,7 @@ Search is scoped to the active tab. When a group is selected, `/` filters only w
 
 ## Search
 
-Press `/` to open the search bar. Type to filter hosts instantly.
+Press `/` to open the search bar. Type to filter hosts instantly. Separate words with spaces to require all of them: `web prod` keeps hosts that match both terms, in any field and in any order.
 
 ### What is searched
 
@@ -78,9 +78,11 @@ Search matches across:
 
 | Syntax | Behavior |
 |--------|----------|
-| `web` | Fuzzy search across all fields |
-| `tag:web` | Fuzzy tag filter (matches `web`, `webserver`, etc.) |
-| `tag=prod` | Exact tag filter (matches `prod` only) |
+| `web` | Substring match across all fields |
+| `web prod` | Multiple terms separated by spaces. Every term must match some field, in any order |
+| `tag:web` | Tag filter, substring match (matches `web`, `webserver`, etc.) |
+| `tag:web prod` | Tag filter with multiple terms. Every term must match a tag or provider |
+| `tag=prod` | Exact tag filter (matches `prod` only, never split on spaces) |
 | `tag:stale` | Filter stale hosts |
 | `tag:vault-ssh` | Filter hosts using Vault SSH certificate signing |
 | `tag:vault-kv` | Filter hosts using Vault KV as password source |

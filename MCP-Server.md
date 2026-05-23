@@ -34,7 +34,7 @@ purple mcp --read-only --audit-log /var/log/purple-mcp.log
 
 | Tool | Description | Read-only |
 |------|-------------|-----------|
-| `list_hosts` | List all SSH hosts. Optional tag filter (fuzzy match). | yes |
+| `list_hosts` | List all SSH hosts. Optional tag filter (substring match). | yes |
 | `get_host` | Detailed info for one host: provider, tags, metadata, tunnels, askpass. | yes |
 | `list_containers` | List Docker/Podman containers on a remote host. Returns runtime, engine version (when reported by the daemon) and the parsed container list. | yes |
 | `run_command` | Run a command on a remote host via SSH. Timeout clamped to 1-300 seconds. | no |
@@ -163,7 +163,7 @@ What the AI client sends and receives:
 
 ```
 → {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"claude","version":"1.0"}}}
-← {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"purple","version":"3.15.20"}}}
+← {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"purple","version":"3.16.0"}}}
 
 → {"jsonrpc":"2.0","method":"notifications/initialized"}
 (no response)

@@ -5,7 +5,7 @@ purple is an open-source terminal SSH manager and SSH config editor for macOS an
 From the TUI you can:
 
 - **[[Jump]] to anything with one keystroke**. Press `:` for a universal fuzzy search bar across hosts, tunnels, containers, snippets and actions. Searches the SSH `User`, `ProxyJump` and Vault SSH role too. Like Linear's `Cmd+K`, but in your terminal
-- **Search and connect** to any host instantly with fuzzy search and frecency sorting
+- **Search and connect** to any host instantly with substring search and frecency sorting
 - **Keep your ssh config in sync with your cloud infra** across 16 cloud providers (AWS, Azure, DigitalOcean, GCP, Hetzner, i3D.net, Leaseweb, Linode, OCI, OVHcloud, Proxmox, Scaleway, Tailscale, TransIP, UpCloud and Vultr). New VMs appear in your host list automatically. Decommissioned hosts dim. No more hand-editing after every Terraform run
 - **Monitor live tunnels** across every host on a dedicated Tunnels page. See throughput, channel events and the apps moving bytes, in real time
 - **Manage containers across your fleet** on a dedicated Containers tab. Docker and Podman, grouped per host. Shell in, stream logs, restart, stop, exec or kick a whole compose stack. No agent required
@@ -41,7 +41,7 @@ See [[Getting Started]] for a walkthrough.
 | Feature | Description |
 |---------|-------------|
 | **[[Jump]]** | Press `:` for a universal fuzzy search bar across hosts, tunnels, containers, snippets and actions. Searches the SSH `User`, `ProxyJump` and Vault SSH role too. Field prefixes `user:`, `proxy:`, `vault:`, `tag:` |
-| **Search and connect** | Instant fuzzy search across aliases, hostnames, users, tags and providers. Frecency sorting surfaces most-used hosts |
+| **Search and connect** | Instant substring search across aliases, hostnames, users, tags and providers. Frecency sorting surfaces most-used hosts |
 | **[[Cloud Providers]]** | Sync from AWS EC2, Azure, DigitalOcean, GCP, Hetzner, i3D.net, Leaseweb, Linode, OCI, OVHcloud, Proxmox VE, Scaleway, Tailscale, TransIP, UpCloud and Vultr |
 | **[[Container Management]]** | Containers tab listing every Docker or Podman container across every host. Shell, logs, restart, stop, exec, stack restart. No agent, no extra ports |
 | **[[File Explorer]]** | Dual-pane local/remote file browsing with scp transfer |
@@ -50,7 +50,7 @@ See [[Getting Started]] for a walkthrough.
 | **[[Vault SSH Certificates]]** | HashiCorp Vault SSH secrets engine. Signed-cert auth with auto-renewal |
 | **[[SSH Tunnels]]** | Dedicated Tunnels page (`Tab` from Hosts) with live throughput, channel events and per-client roster. LocalForward, RemoteForward, DynamicForward. TUI and CLI |
 | **[[Keys]]** | Dedicated Keys page (`Shift+Tab` from Hosts, or cycle through Tunnels -> Containers with `Tab`) listing every SSH key in `~/.ssh/` with strength score, randomart fingerprint, encryption status and per-key activity sparkline. Press `p` to push the highlighted key to multiple hosts at once. Vault-managed hosts skip automatically. Vault SSH cert TTL strip at the top |
-| **[[Tags and Search]]** | User tags, provider tags, fuzzy and exact filtering |
+| **[[Tags and Search]]** | User tags, provider tags, substring and exact filtering |
 | **[[Host Patterns]]** | Manage SSH wildcard patterns (`Host *.example.com`) from the TUI |
 | **[[MCP Server]]** | AI agent integration via Model Context Protocol. Claude Code, Cursor and other MCP clients |
 | **[[Whats New]]** | Sticky toast and overlay summarising releases since you last opened. Press `n` to reopen |
