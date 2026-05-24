@@ -62,7 +62,7 @@ Warnings and errors carry a prefix that identifies the source of the problem. Th
 | `[config]` | Local configuration issue | Missing password manager binary, SSH key permissions, unrecognized config line, theme file invalid, preferences write failed, provider config parse error |
 | `[purple]` | Internal error in purple itself | Atomic write failed, SSH config write failed, snippet thread panicked, history save failed, vault sign thread spawn failed |
 
-Info and debug messages are operational flow markers without prefixes. They describe what purple did, not what went wrong.
+Info and debug messages are operational flow markers: they describe what purple did, not what went wrong. Many of them carry the same `[external]`/`[config]`/`[purple]` prefix as warnings and errors (for example the `[purple] apply_filter:`, `[purple] refresh_batch:` and `[config] reload_hosts:` lines referenced below), so a prefix alone does not mean a line is a problem. Filter by `WARN`/`ERROR` when you only want failures.
 
 Quick grep recipes:
 
@@ -142,11 +142,11 @@ Look for `[external] tmux new-window failed for <alias> (exit <code>)` or `[exte
 
 - No tmux session running. Start one first (`tmux new -s work`) or open purple outside of tmux.
 - tmux server crashed. `tmux kill-server` and start fresh.
-- tmux version too old. Requires tmux 2.6+.
+- An outdated tmux. Update to a current release and retry.
 
 ### Connection hangs at "Connecting..."
 
-Look for `[purple] container exec queued` or `[purple] tunnel start: alias=<alias>` lines and check if the next event ever fires. If purple queues the work but no completion arrives, the underlying `ssh` is blocked. Causes:
+Look for `[purple] container exec queued` or `[purple] cli tunnel start: alias=<alias>` lines and check if the next event ever fires. If purple queues the work but no completion arrives, the underlying `ssh` is blocked. Causes:
 
 - TCP timeout (host unreachable, slow DNS).
 - Server prompting for input outside purple's askpass flow (StrictHostKeyChecking, password fallback).
@@ -179,15 +179,15 @@ purple provider remove <name>
 purple provider add <name> --token <new-token>
 ```
 
-For AWS, check `~/.aws/credentials` or the `AWS_PROFILE` env var. Set `--profile` explicitly in `purple provider add aws` to pin a profile.
+For AWS, check `~/.aws/credentials` or the `AWS_ACCESS_KEY_ID`/`AWS_SECRET_ACCESS_KEY` env vars. Set `--profile` explicitly in `purple provider add aws` to pin a profile from `~/.aws/credentials`.
 
 ### Provider sync HTTP 429: rate limited
 
-Look for `[external] HTTP 429: rate limited`. The provider throttled the request. Retry after the provider's cool-off window (varies per provider, usually 60s). Background auto-sync respects the cool-off naturally; manual sync retries immediately.
+Look for `[external] HTTP 429: rate limited`. The provider throttled the request. Wait, then re-run the sync after the provider's cool-off window (varies per provider). purple does not auto-retry a throttled sync: it surfaces the 429 and leaves your existing hosts untouched.
 
 ### Unknown provider
 
-Look for `[config] Skipping unknown provider '<name>'` or `Skipping invalid section header [<header>]`. Your `~/.purple/providers` file references a provider purple does not know (typo, removed provider, future-only provider). Fix by editing the file or running `purple provider list` to see what is configured.
+Look for `[config] cli sync: skipping unknown provider '<name>'` (CLI sync) or `[config] Unknown provider requested for sync: <name>` (TUI), or `[config] Skipping invalid section header [<header>]`. Your `~/.purple/providers` file references a provider purple does not know (typo, removed provider, future-only provider). Fix by editing the file or running `purple provider list` to see what is configured.
 
 ## Password retrieval
 
@@ -197,7 +197,7 @@ Look for `[config] Password manager binary not found: <tool>`. Tools purple inte
 
 | Source | CLI binary | Install |
 |--------|------------|---------|
-| `op:` (1Password) | `op` | `brew install 1password-cli` |
+| `op://` (1Password) | `op` | `brew install 1password-cli` |
 | `pass:` (pass) | `pass` | `brew install pass` or distro package |
 | `bw:` (Bitwarden) | `bw` | `brew install bitwarden-cli` |
 | `proton:` (Proton Pass) | `pass-cli` | `curl -fsSL https://proton.me/download/pass-cli/install.sh \| bash` |
@@ -268,7 +268,7 @@ This section covers the Vault SSH secrets engine. For Vault KV password retrieva
 
 ### Vault unreachable / connection refused / timed out
 
-Look for any of the following Vault SSH signing errors (all surface as toasts and log under `[external] Vault SSH signing failed:`):
+Look for any of the following Vault SSH signing errors. They surface as toasts; in the log, connection problems appear under `[external] Vault unreachable:` and auth problems under `[external] Vault auth failed:`, with `[external] Vault SSH signing failed:` for anything unclassified:
 
 - `Vault SSH connection refused.`. server is not accepting connections (down, wrong port).
 - `Vault SSH connection timed out.`. network path or firewall.
@@ -310,7 +310,7 @@ The signed certificate is cached under `~/.purple/certs/<alias>-cert.pub`. Inspe
 
 ### Vault SSH cert cache hit and miss
 
-Look for `Vault SSH certificate cache hit: alias=... role=... path=...` (info-level) or `Vault SSH certificate cache miss: alias=... role=... status=... -> signing` (debug-level). The cache hit means an existing cert at `check_path` is still valid and was reused. A miss with status `Expired`, `WithinThreshold` or `Invalid` triggers re-signing.
+Look for `Vault SSH certificate cache hit: alias=... role=... path=...` (info-level) or `Vault SSH certificate cache miss: alias=... role=... status=... -> signing` (debug-level). The cache hit means an existing cert at `check_path` is still valid and was reused. A miss triggers re-signing when the status is `Missing`, `Expired`, `Invalid`, or a `Valid` cert with less time left than the renewal threshold.
 
 If you expect a fresh cert but always see cache hit, delete the cached file: `rm ~/.purple/certs/<alias>-cert.pub`.
 
@@ -352,7 +352,7 @@ sudo systemctl start docker        # or podman.socket for rootful Podman
 
 ### Container action complete is not visible
 
-When you press `K` (restart) or `S` (stop) on a container, the result lands as a green Success toast. Look for `Container restart complete.` or `Container stop complete.` in the log. Missing entry usually means the SSH call failed; check the preceding line for `[external] Container action failed`.
+When you press `K` (restart) or `S` (stop) on a container, the result lands as a green Success toast. Look for `Container restart complete.` or `Container stop complete.` in the log. Missing entry usually means the SSH call failed; check the preceding line for `[external] Container <action> failed: alias=...` (the action verb is interpolated, e.g. `Container restart failed`).
 
 Since v3.10 the result routes to the Success toast because the action is user-initiated.
 
@@ -376,7 +376,7 @@ Look for `[purple] cli tunnel start: no forwards for alias=<alias>`. You ran `pu
 
 ### Tunnel listed but never connects
 
-The TUI shows the tunnel as configured but the connection dot stays dim. The tunnel path runs `ssh -N` under the hood, so failures surface as `[external] SSH connection failed: <alias>` with whatever exit code `ssh` produced. Often this is a `ProxyJump` chain timing out or the remote refusing the forward.
+The TUI shows the tunnel as configured but the connection dot stays dim. The tunnel path runs `ssh -N` under the hood. Failures surface as `[external] tunnel start failed: alias=<alias>: <error>`. Often this is a `ProxyJump` chain timing out or the remote refusing the forward.
 
 ## File transfer (SCP)
 
