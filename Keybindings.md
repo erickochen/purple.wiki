@@ -189,8 +189,8 @@ Reachable from the Host List with `T`. Manages tunnel directives for the selecte
 | `j` / `k` | Navigate |
 | `Enter` | Open directory or copy selected file(s) |
 | `Backspace` | Go up one directory |
-| `Ctrl+Space` | Select / deselect file |
-| `Ctrl+A` | Select all / deselect all |
+| `Space` | Select / deselect file |
+| `a` | Select all / deselect all |
 | `.` | Toggle hidden files |
 | `s` | Cycle sort mode |
 | `R` | Refresh both panes |

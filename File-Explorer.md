@@ -22,8 +22,8 @@ Both panes support three sort modes (cycle with `s`):
 | `j` / `k` | Navigate up and down |
 | `Enter` | Open directory or copy selected file(s) |
 | `Backspace` | Go up one directory |
-| `Ctrl+Space` | Select / deselect file |
-| `Ctrl+A` | Select all / deselect all |
+| `Space` | Select / deselect file |
+| `a` | Select all / deselect all |
 | `.` | Toggle hidden files |
 | `s` | Cycle sort mode (name / date / date asc) |
 | `R` | Refresh both panes |
@@ -33,7 +33,7 @@ Both panes support three sort modes (cycle with `s`):
 ## Selecting and copying
 
 1. Navigate to the file(s) you want to copy
-2. Select with `Ctrl+Space` (or `Ctrl+A` for all)
+2. Select with `Space` (or `a` to toggle all)
 3. Press `Enter` to initiate the copy
 4. A confirmation dialog shows the files and transfer direction before anything moves
 
