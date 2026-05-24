@@ -193,9 +193,9 @@ This is also what purple runs under the hood to compute the renewal countdown.
 
 ## Signing certificates
 
-### On connect
+### On every SSH action
 
-purple signs the certificate automatically when you connect to a host that has a Vault SSH role configured and the cached certificate is missing, expired or within the renewal threshold. Both TUI Enter and `purple <alias>` from the CLI take this path. No flag required. The TUI detail panel reflects external `purple vault sign` actions (from another shell, or another purple instance) within one render frame via mtime-based cache invalidation. No 5-minute TTL wait.
+purple signs the certificate automatically whenever it opens an SSH connection to a host that has a Vault SSH role configured and the cached certificate is missing, expired or within the renewal threshold. This covers connecting (TUI Enter and `purple <alias>` from the CLI), opening the file browser, transferring files and every container action (the per-host container view and the Containers tab: listing, logs, inspect, start, stop, restart and exec). No flag required. The TUI detail panel reflects external `purple vault sign` actions (from another shell, or another purple instance) within one render frame via mtime-based cache invalidation. No 5-minute TTL wait.
 
 If the host you are connecting to sits behind a `ProxyJump` bastion, purple resolves the entire jump chain via `ssh -G` and signs every hop that has a Vault SSH role configured before the target. This works for both per-host `ProxyJump` directives and the more common pattern of inheriting `ProxyJump` from a wildcard or `Match` block in the SSH config. Wildcard inheritance is invisible when reading the host's own block, but `ssh -G` reflects the real resolved value, so a target that gets its bastion from `Host *prod*` is handled the same as one with an explicit directive. Multi-hop chains (target → mid → bastion) are walked end to end and signed in dependency order, deepest hop first.
 
@@ -275,7 +275,7 @@ vault write -field=signed_key ssh-client-signer/sign/engineer \
 
 **`role not found`.** The role path is wrong or the SSH secrets engine is mounted at a different path. Confirm with `vault list ssh-client-signer/roles`.
 
-**Certificate expired mid-session.** OpenSSH only reads the certificate at connect time. An expired certificate does not affect an established session. The next connect triggers automatic renewal.
+**Certificate expired mid-session.** OpenSSH only reads the certificate at connect time. An expired certificate does not affect an established session. The next connect, file transfer or container action triggers automatic renewal.
 
 **Cached cert is stuck on a stale value.** Delete the file under `~/.purple/certs/` and reconnect or press `V` to re-sign.
 
