@@ -31,7 +31,7 @@ This opens the snippet picker where you choose which command to run.
 - **`Enter`** runs the snippet with captured output. Stdout and stderr are collected and shown in a scrollable panel with per-host headers
 - **`!`** runs in raw terminal mode. The TUI is paused and the SSH session gets direct terminal access (stdin/stdout are passed through to the remote command). Useful for interactive commands like `top` or `vim`
 
-Multi-host execution runs sequentially by default.
+Multi-host execution runs in parallel from the TUI (up to 20 concurrent SSH sessions); the CLI runs hosts sequentially unless you pass `--parallel`.
 
 ## Snippet output
 

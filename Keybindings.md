@@ -44,7 +44,7 @@ Press `?` on any screen in the TUI to see context-sensitive help.
 | `K` | SSH key list overlay (legacy read-only view). For the multi-action surface use the [[Keys]] tab via `Tab` |
 | `m` | Theme picker |
 | `n` | What's new overlay. Shows recent changelog sections. Also reachable via [[Jump]] |
-| `:` | [[Jump]]. Universal fuzzy search across hosts, tunnels, containers, snippets and actions. Type to filter, Enter to open |
+| `:` | [[Jump]]. Universal fuzzy search across hosts, tunnels, containers, snippets and 50 actions. Type to filter, Enter to open or fire the action |
 | `?` | Help |
 | `q` | Quit |
 
@@ -72,7 +72,7 @@ Forms use progressive disclosure. Required fields are shown first. Press `Tab` o
 | `Enter` | **Always saves**, regardless of which field is focused |
 | `Space` (on toggle field) | Flip the boolean (Verify TLS, Auto Sync, Tunnel Type) |
 | `Space` (on empty picker field) | Open the picker (Identity File, ProxyJump, Password Source, Vault SSH Role, Regions) |
-| `Space` (on populated picker field) | Insert a literal space — supports paths like `/home/me/My Keys/id_rsa` and custom commands like `my-script %h` |
+| `Space` (on populated picker field) | Insert a literal space. Supports paths like `/home/me/My Keys/id_rsa` and custom commands like `my-script %h` |
 | `Ctrl+D` | Set global default (in password picker) |
 | `Esc` | Cancel (asks to discard if changed) |
 
@@ -88,7 +88,7 @@ All confirmations follow the same contract:
 |-----|--------|
 | `y` / `Y` | Confirm |
 | `n` / `N` / `Esc` | Cancel |
-| any other key | Ignored (by design — prevents stray keystrokes from cancelling) |
+| any other key | Ignored (by design, to prevent stray keystrokes from cancelling) |
 
 Footer labels use action verbs for destructive operations (`y delete | Esc keep`, `y sign | Esc skip`, `y purge | Esc keep`) so the choice is explicit.
 
@@ -104,10 +104,10 @@ Reachable from the Host List with `Tab` (or `Shift+Tab`). Lists every tunnel dir
 | `a` | Add tunnel (opens host picker first) |
 | `e` | Edit selected tunnel |
 | `d` | Delete selected tunnel |
-| `s` | Cycle sort (most recent / alphabetical) |
+| `s` | Cycle sort (most recent / A-Z hostname) |
 | `/` | Search by alias or forward |
 | `n` | What's new overlay |
-| `:` | [[Jump]] |
+| `:` | [[Jump]]. Universal fuzzy search across hosts, tunnels, containers, snippets and 50 actions. Type to filter, Enter to open or fire the action |
 | `?` | Help |
 | `Tab` / `Shift+Tab` | Cycle to next / previous top tab (same cycle as the Host List) |
 | `Esc` | Clear search. Cancels only, never quits. First idle press surfaces a one-shot toast pointing to `q` (flag shared with the Host List, shows at most once per session) |
@@ -235,7 +235,7 @@ Reach the Containers tab from the Host List with `Tab` (or `Shift+Tab` from Tunn
 | `R` | Refresh every cached host in parallel (max four at a time) |
 | `a` | Add a host to the cache from a picker |
 | `n` | What's new overlay |
-| `:` | [[Jump]] |
+| `:` | [[Jump]]. Universal fuzzy search across hosts, tunnels, containers, snippets and 50 actions. Type to filter, Enter to open or fire the action |
 | `?` | Help |
 | `Tab` / `Shift+Tab` | Cycle top tabs |
 | `q` | Quit |
@@ -308,7 +308,7 @@ Reachable from the Host List with `Tab` (cycles Hosts -> Tunnels -> Containers -
 | `V` | Sign Vault SSH certificates for all signable hosts (same handler as the Host List) |
 | `/` | Search keys by name |
 | `n` | What's new overlay |
-| `:` | [[Jump]] |
+| `:` | [[Jump]]. Universal fuzzy search across hosts, tunnels, containers, snippets and 50 actions. Type to filter, Enter to open or fire the action |
 | `Tab` / `Shift+Tab` | Cycle top tabs |
 | `?` | Help |
 | `Esc` | Cancel an in-flight push run. With no push running, the first idle press surfaces a one-shot toast pointing to `q` (flag shared with the Host List, Tunnels and Containers tabs) |

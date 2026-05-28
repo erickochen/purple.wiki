@@ -15,7 +15,7 @@ From the TUI you can:
 - **Sign SSH certificates** on demand via the HashiCorp Vault SSH secrets engine with automatic renewal and bulk signing
 - **Integrate with AI agents** via MCP (Model Context Protocol). Claude Code, Cursor and other AI assistants can query hosts, run commands and manage containers
 
-Written in Rust as a single binary with 7300+ tests. MIT license.
+Written in Rust as a single binary with 6100+ tests. MIT license.
 
 ## Install
 
@@ -32,6 +32,7 @@ purple                   # 1. Launch the TUI
                          # 2. Press a to add a host, or I to import from known_hosts
                          # 3. Press S to configure a cloud provider
                          # 4. Press / to search, Enter to connect
+                         # 5. Press : to find any host, tunnel, container, snippet or action by name
 ```
 
 See [[Getting Started]] for a walkthrough.

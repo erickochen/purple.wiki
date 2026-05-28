@@ -53,7 +53,7 @@ Run two AWS accounts (work + personal), three DigitalOcean teams or any mix in t
 
 To add a second config of an existing provider:
 
-1. Open the provider list (`s` from host list).
+1. Open the provider list (`S` from host list).
 2. Highlight the provider that already has one config and press `a` (`add config`).
 3. Give the existing config a label (e.g. `default`) and the new config a label (e.g. `work`).
 4. Fill in the new config's credentials.
@@ -73,7 +73,7 @@ CLI:
 ```bash
 purple sync digitalocean              # sync ALL DO configs
 purple sync digitalocean:work         # sync the work config only
-purple add digitalocean --label work --token dop_v1_xxx
+purple provider add digitalocean --label work --token dop_v1_xxx
 purple provider remove digitalocean:work     # one config
 purple provider remove digitalocean           # ALL DO configs
 ```

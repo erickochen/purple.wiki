@@ -84,7 +84,8 @@ purple --config ~/other/ssh_config
 |-----|--------|
 | `j` / `k` | Navigate down and up |
 | `PgDn` / `PgUp` | Page down / up |
-| `/` | Search |
+| `/` | Search the current tab |
+| `:` | Find any host, tunnel, container, snippet or action by name. See [[Jump]] |
 | `Enter` | Connect |
 | `Tab` / `Shift+Tab` | Cycle to next / previous top tab (Hosts -> Tunnels -> Containers -> Keys -> Hosts) |
 | `?` | Help (context-sensitive) |

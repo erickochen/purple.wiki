@@ -20,7 +20,7 @@ Press `Tab` from the Host List to open the Tunnels page. Every tunnel directive 
 Whenever the cursor lands on an active tunnel, a detail panel opens on the right. It shows:
 
 - **Roster:** every client process using the tunnel right now, with PID, source port, age, current bps and a sparkline of recent throughput. The responsible app (Ghostty, Safari, Chrome, DataGrip) is shown when the OS reports it
-- **Swimlane:** every channel opened or closed in the last 60 seconds, with duration markers for closed channels and live indicators for open ones. Direct channels (`L` / `R`) and dynamic channels (`D` for SOCKS) are colour-coded
+- **Swimlane:** every channel opened or closed in the last 20 seconds, with duration markers for closed channels and live indicators for open ones. Direct channels (`L` / `R`) and dynamic channels (`D` for SOCKS) are colour-coded
 - **Counters:** uptime, peak concurrent channels, total opens, current rx and tx in bytes per second, peak rx and tx
 
 The roster and swimlane only surface events and sockets actually observed on the wire, so motion always implies live data.
