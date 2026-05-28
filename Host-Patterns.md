@@ -62,9 +62,9 @@ Patterns from included files (via `Include` directives) are displayed but cannot
 
 ## Detail panel
 
-Press `v` to open the detail panel. When a pattern is selected, the detail panel shows:
+Press `v` to open the detail panel. When a pattern is selected, the detail panel groups the pattern's directives into per-category cards, the same way a host's own settings are grouped:
 
-- **Directives** in the pattern block
+- **Directives**, split into **Connection**, **Authentication**, **Proxy & Jump**, **Forwarding**, **Host Keys**, **Crypto**, **Session**, **Keepalive**, **Multiplexing**, **Environment** and **Logging** cards. Each card appears only when the pattern sets a directive in that category, and anything unrecognized lands in an **Other** card so nothing is hidden.
 - **Tags** assigned to the pattern
 - **Matches** listing all concrete hosts whose alias matches the pattern
 

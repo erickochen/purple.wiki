@@ -4,8 +4,8 @@ Press `?` on any screen in the TUI to see context-sensitive help.
 
 | Key | Action |
 |-----|--------|
-| `j` / `k` | Navigate down and up |
-| `PgDn` / `PgUp` | Page down / up |
+| `j` / `k` | Navigate down and up. Wraps around at the top and bottom, like the other tabs |
+| `PgDn` / `PgUp` | Page down / up. Wraps at the edges |
 | `Enter` | Connect to selected host |
 | `Tab` | Cycle to next top tab (Hosts -> Tunnels -> Containers -> Keys -> Hosts) |
 | `Shift+Tab` | Cycle to previous top tab (Hosts -> Keys -> Containers -> Tunnels -> Hosts) |
