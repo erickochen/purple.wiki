@@ -154,7 +154,40 @@ Reachable from the Host List with `T`. Manages tunnel directives for the selecte
 | `PgDn` / `PgUp` | Page down / up |
 | `q` / `Esc` | Back (cancels syncs) |
 
+## Snippets Tab
+
+`Tab` from the Host List cycles to the Snippets tab (Hosts, Tunnels, Containers, Snippets, Keys). It lists every snippet with an animated detail panel showing the command, parameters, an impact verdict and a track record.
+
+| Key | Action |
+|-----|--------|
+| `j` / `k` ↑↓ | Navigate |
+| `g` / `G` | First / last |
+| `PgDn` / `PgUp` | Page down / up |
+| `/` | Search (scoped to snippets) |
+| `Esc` | Clear filter |
+| `Enter` / `r` | Run on hosts (captured output) |
+| `!` | Run on hosts (raw terminal) |
+| `a` | Add snippet |
+| `e` | Edit snippet |
+| `d` | Delete snippet (confirms first) |
+| `v` | Toggle the detail panel |
+
+### Snippet Host Picker (`Enter`, `r` or `!` from the Snippets tab)
+
+| Key | Action |
+|-----|--------|
+| `j` / `k` ↑↓ | Navigate |
+| `Space` | Toggle the focused host |
+| `Space` on a group header | Toggle the whole group |
+| `a` / `A` | Select or deselect all visible hosts |
+| `/` | Filter hosts (fuzzy) |
+| `Enter` | Confirm (captured output) |
+| `!` | Confirm (raw terminal) |
+| `Esc` | Clear filter, then back |
+
 ## Snippet Picker
+
+Opened from the Host List (`r` / `R`) to run a snippet on the current selection.
 
 | Key | Action |
 |-----|--------|

@@ -1,8 +1,74 @@
-Save frequently used commands and run them on one host, a selection or all visible hosts at once. Snippets are stored in `~/.purple/snippets` in INI format (a simple key=value configuration format with `[section]` headers).
+Save frequently used commands and run them across your fleet from a dedicated Snippets tab. Snippets are stored in `~/.purple/snippets` in INI format (a simple key=value configuration format with `[section]` headers), and every run is recorded in `~/.purple/snippet_runs.json` so each snippet builds a track record.
 
-## Running snippets
+## The Snippets tab
 
-From the host list, press `r` to run a snippet on the selected host. To run on multiple hosts, select them first with `Space` (or `Ctrl+Space`), then press `r`. Press `R` to run on all visible hosts (respecting the current search filter).
+Press `Tab` from the Hosts page to cycle to the Snippets tab (the order is Hosts, Tunnels, Containers, Snippets, Keys). It lists every snippet with NAME, PARAMS and DESCRIPTION columns and an animated detail panel on the right.
+
+| Key | Action |
+|-----|--------|
+| `j` / `k` ↑↓ | Navigate |
+| `g` / `G` | First / last |
+| `PgDn` / `PgUp` | Page down / up |
+| `/` | Search (scoped to snippets) |
+| `Esc` | Clear filter |
+| `Enter` / `r` | Run on hosts (captured output) |
+| `!` | Run on hosts (raw terminal) |
+| `a` | Add snippet |
+| `e` | Edit snippet |
+| `d` | Delete snippet (confirms first) |
+| `v` | Toggle the detail panel |
+
+### Detail panel
+
+With the detail panel open (`v`), the selected snippet shows:
+
+- **Overview**: the description and the snippet's default hosts
+- **Track record**: a reliability percentage, a trend chart of past runs and the most recent outcome
+- **Command**: the full command with parameters highlighted
+- **Parameters**: each `{{name}}` placeholder and its default
+- **Impact**: a blast-radius verdict and targeted callouts (see [Impact analysis](#impact-analysis))
+
+## Running across multiple hosts
+
+From the Snippets tab press `Enter` or `r` to run the selected snippet with captured output, or `!` to run it in a live terminal. Either opens a multi-select host picker.
+
+| Key | Action |
+|-----|--------|
+| `j` / `k` ↑↓ | Navigate |
+| `Space` | Toggle the focused host |
+| `Space` on a group header | Toggle the whole group |
+| `a` / `A` | Select or deselect all visible hosts |
+| `/` | Filter hosts (fuzzy) |
+| `Enter` | Confirm (captured output) |
+| `!` | Confirm (raw terminal) |
+| `Esc` | Clear the filter, then leave |
+
+Hosts are grouped the same way as your host list (by provider, tag or flat), so group headers carry an aggregate checkbox. Confirming shows a dialog with the snippet name and the host count before the run starts.
+
+### Default hosts
+
+A snippet can remember which hosts it usually targets. In the add or edit form, focus the **Default hosts** field and press `Space` to open the host picker. The next time you run the snippet those hosts come pre-selected. An empty selection clears the defaults.
+
+## Impact analysis
+
+Before you fan a snippet out, purple analyses its command and shows a blast-radius verdict in the detail panel:
+
+| Verdict | Meaning |
+|---------|---------|
+| read-only, safe to fan out | The command only reads state |
+| writes state on each host | The command changes state |
+| elevated: read carefully | Runs as root, fetches remote code or similar |
+| irreversible or takes hosts offline | Destructive or availability-impacting |
+
+It also surfaces targeted callouts, for example `runs as root (sudo)`, `fetches and runs remote code`, `reboots or powers off the host` or `may expose secrets in captured output`. The analysis is static (it never runs the command), quote-aware (so `echo "rm -rf"` is not flagged) and recurses one level into `${...}` and `bash -c "..."` to catch hidden payloads.
+
+## Track record
+
+Every run is recorded with a timestamp, the host count and the success count, capped to the 30 most recent runs per snippet in `~/.purple/snippet_runs.json`. The detail panel turns this into a reliability percentage (green above 90%, amber above 60%, red below), a trend chart and the last outcome, so you can judge a snippet before trusting it across a fleet. Renaming a snippet carries its history along. Deleting a snippet clears its history.
+
+## Running from the host list
+
+Snippets also run straight from the Hosts page. Press `r` to run a snippet on the selected host. To run on several hosts, select them first with `Space` (or `Ctrl+Space`), then press `r`. Press `R` to run on all visible hosts (respecting the current search filter).
 
 | Key | Action |
 |-----|--------|
@@ -12,7 +78,7 @@ From the host list, press `r` to run a snippet on the selected host. To run on m
 
 This opens the snippet picker where you choose which command to run.
 
-## Snippet picker
+### Snippet picker
 
 | Key | Action |
 |-----|--------|
@@ -81,15 +147,17 @@ purple snippet remove check-disk                   # remove a snippet
 
 ## Storage format
 
-Snippets are stored as INI sections with `command` and optional `description` fields:
+Snippets are stored as INI sections with a `command` field, an optional `description` and an optional `hosts` line that holds the default hosts (comma-separated, with commas inside an alias escaped):
 
 ```ini
 [check-disk]
 command=df -h
 description=Check disk usage
 
-[uptime]
-command=uptime
+[deploy]
+command=cd /opt/{{app}} && git pull && docker compose up -d {{service:web}}
+description=Pull and roll a service
+hosts=prod-eu1,prod-eu2,aws-api-prod
 ```
 
-The file is written atomically (writes to a temporary file first, sets permissions to owner-only with chmod 600, then renames into place) to prevent corruption if purple crashes mid-write. Snippet names cannot be empty, contain `#`, `[`, `]` or control characters. Commands cannot be empty or contain control characters (tabs are allowed).
+The file is written atomically (writes to a temporary file first, sets permissions to owner-only with chmod 600, then renames into place) to prevent corruption if purple crashes mid-write. Snippet names cannot be empty, contain `#`, `[`, `]` or control characters. Commands cannot be empty or contain control characters (tabs are allowed). Run history lives separately in `~/.purple/snippet_runs.json`.

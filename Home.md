@@ -10,7 +10,7 @@ From the TUI you can:
 - **Monitor live tunnels** across every host on a dedicated Tunnels page. See throughput, channel events and the apps moving bytes, in real time
 - **Manage containers across your fleet** on a dedicated Containers tab. Docker and Podman, grouped per host. Shell in, stream logs, restart, stop, exec or kick a whole compose stack. No agent required
 - **Browse remote files** in a split-screen explorer and copy with a keystroke
-- **Run command snippets** across one host, a selection or all hosts at once
+- **Run command snippets** across your fleet from a dedicated Snippets tab. See a command's impact before you run it and track how reliable each snippet is
 - **Retrieve SSH passwords** automatically (OS Keychain, 1Password, Bitwarden, pass, Vault KV, Proton Pass or a custom command)
 - **Sign SSH certificates** on demand via the HashiCorp Vault SSH secrets engine with automatic renewal and bulk signing
 - **Integrate with AI agents** via MCP (Model Context Protocol). Claude Code, Cursor and other AI assistants can query hosts, run commands and manage containers
@@ -46,7 +46,7 @@ See [[Getting Started]] for a walkthrough.
 | **[[Cloud Providers]]** | Sync from AWS EC2, Azure, DigitalOcean, GCP, Hetzner, i3D.net, Leaseweb, Linode, OCI, OVHcloud, Proxmox VE, Scaleway, Tailscale, TransIP, UpCloud and Vultr |
 | **[[Container Management]]** | Containers tab listing every Docker or Podman container across every host. Shell, logs, restart, stop, exec, stack restart. No agent, no extra ports |
 | **[[File Explorer]]** | Dual-pane local/remote file browsing with scp transfer |
-| **[[Command Snippets]]** | Save commands, run on single host, selection or all hosts |
+| **[[Command Snippets]]** | Save commands, run them across your fleet from a tab, with impact preview and a track record |
 | **[[Password Management]]** | OS Keychain, 1Password, Bitwarden, pass, Vault KV, Proton Pass, custom commands |
 | **[[Vault SSH Certificates]]** | HashiCorp Vault SSH secrets engine. Signed-cert auth with auto-renewal |
 | **[[SSH Tunnels]]** | Dedicated Tunnels page (`Tab` from Hosts) with live throughput, channel events and per-client roster. LocalForward, RemoteForward, DynamicForward. TUI and CLI |
