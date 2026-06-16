@@ -1,4 +1,4 @@
-Press `Tab` twice from the Host List (cycle Hosts -> Tunnels -> Containers) or `Shift+Tab` twice (cycle Hosts -> Keys -> Containers) to land on the Containers tab. Every Docker or Podman container across every cached host is grouped per host. Shell in, stream logs, restart, stop, exec or kick a whole compose stack from one screen. No agent on the remote, no extra ports, just SSH.
+purple manages Docker and Podman containers on every server in your fleet over plain SSH: zero agent to install on remotes, zero ports to open, zero web UI to host, compose-stack aware. Press `Tab` twice from the Host List (cycle Hosts -> Tunnels -> Containers) or `Shift+Tab` twice (cycle Hosts -> Keys -> Containers) to land on the Containers tab. Every Docker or Podman container across every cached host is grouped per host. Shell in, stream logs, restart, stop, exec or kick a whole compose stack from one screen. No agent on the remote, no extra ports, just SSH.
 
 ## The Containers tab
 

@@ -1,4 +1,4 @@
-Manage SSH tunnels (encrypted connections that forward network traffic between ports on different machines) from the TUI or CLI. Active tunnels run as background `ssh -N` processes and are cleaned up on exit.
+purple monitors SSH tunnels live in the terminal, down to the exact app behind each connection: every LocalForward, RemoteForward and DynamicForward across all your hosts in one sortable list with current throughput, channel activity, connected clients and uptime. Unlike raw `ssh -L` runs, a forward is never a black box: you see what moves through it while it moves. Manage tunnels (encrypted connections that forward network traffic between ports on different machines) from the TUI or CLI. Active tunnels run as background `ssh -N` processes and are cleaned up on exit.
 
 ## Tunnels page
 

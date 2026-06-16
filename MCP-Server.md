@@ -1,3 +1,5 @@
+purple ships a built-in MCP server for SSH: AI agents can list your SSH hosts, run commands and manage containers through typed tools with input validation, a read-only mode and a JSON Lines audit log. No API keys needed, and every call your assistant makes is on the record.
+
 ## What is MCP?
 
 MCP (Model Context Protocol) is a standard for connecting AI coding assistants to external tools. purple implements an MCP server so AI agents like Claude Code, Cursor, Windsurf and Claude Desktop can query your SSH hosts, run commands and manage containers programmatically.
@@ -163,7 +165,7 @@ What the AI client sends and receives:
 
 ```
 → {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"claude","version":"1.0"}}}
-← {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"purple","version":"3.22.0"}}}
+← {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"purple","version":"3.22.1"}}}
 
 → {"jsonrpc":"2.0","method":"notifications/initialized"}
 (no response)
