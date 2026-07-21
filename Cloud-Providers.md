@@ -43,9 +43,10 @@ When you sync a provider, purple calls the provider's API to get a list of serve
 
 1. **Existing hosts** are identified by their `# purple:provider name:server_id` comment (or `name:label:server_id` for [multi-account configs](#multiple-accounts-per-provider)). This is how purple tracks which config entries belong to which provider/config
 2. **New servers** get an alias built from the provider prefix and a sanitized server name (e.g. `do-web-1` for a DigitalOcean droplet called "web-1"). Non-alphanumeric characters become hyphens. If the alias collides with an existing host, a numeric suffix is appended
-3. **Changed servers** (IP, user or metadata) are updated in place. Only the changed directives are rewritten. Unchanged directives preserve their original formatting
-4. **Status changes** (running/stopped) are treated as volatile. A status change alone does not trigger a config rewrite. The value is stored and displayed when the host is updated for other reasons
-5. **Disappeared servers** are marked stale (see below) rather than removed, unless `--remove` is passed
+3. **Changed servers** (IP or metadata) are updated in place. Only the changed directives are rewritten. Unchanged directives preserve their original formatting
+4. **Provider config changes** (the default username or SSH key) propagate to every existing host from that provider on the next sync, so you change it once instead of editing each host. A host where you set a different username or key by hand keeps your value: purple only updates hosts still on the provider default
+5. **Status changes** (running/stopped) are treated as volatile. A status change alone does not trigger a config rewrite. The value is stored and displayed when the host is updated for other reasons
+6. **Disappeared servers** are marked stale (see below) rather than removed, unless `--remove` is passed
 
 ## Multiple accounts per provider
 
