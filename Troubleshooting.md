@@ -179,7 +179,7 @@ purple provider remove <name>
 purple provider add <name> --token <new-token>
 ```
 
-For AWS, check `~/.aws/credentials` or the `AWS_ACCESS_KEY_ID`/`AWS_SECRET_ACCESS_KEY` env vars. Set `--profile` explicitly in `purple provider add aws` to pin a profile from `~/.aws/credentials`.
+For AWS, check `~/.aws/credentials`. Set `--profile` explicitly in `purple provider add aws` to pin a profile. An access key starting with `ASIA` is a temporary STS credential. Those expire within the hour on most setups, so refresh the session and sync again.
 
 ### Provider sync HTTP 429: rate limited
 

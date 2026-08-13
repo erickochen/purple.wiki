@@ -4,7 +4,7 @@ purple keeps `~/.ssh/config` in sync with 16 cloud providers: spin up a VM and i
 
 | Provider | Auth | CLI setup |
 |----------|------|-----------|
-| **AWS EC2** | `~/.aws/credentials` profile or access key pair | `purple provider add aws --profile default --regions us-east-1,eu-west-1` |
+| **AWS EC2** | `~/.aws/credentials` profile, access key pair or STS session credentials | `purple provider add aws --profile default --regions us-east-1,eu-west-1` |
 | **Azure** | Service principal JSON or Bearer token | `purple provider add azure --token /path/to/sp.json --regions SUBSCRIPTION_ID` |
 | **DigitalOcean** | Personal access token | `purple provider add digitalocean --token YOUR_TOKEN` |
 | **GCP** | Service account JSON or access token | `purple provider add gcp --token /path/to/sa-key.json --project my-project` |
@@ -174,7 +174,9 @@ Multi-region sync. AMI names (Amazon Machine Image, the template used to create 
 **Authentication options:**
 - `--profile default` reads `~/.aws/credentials`
 - `--token AKID:SECRET` for inline credentials
-- Falls back to `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` env vars
+- `--token AKID:SECRET:SESSION_TOKEN` when the credentials are temporary
+
+**Temporary credentials:** access keys that start with `ASIA` come from AWS STS, which is what IAM Identity Center (SSO), `assume-role` and `get-session-token` hand out. They only work when the session token travels with them, so purple reads it from `aws_session_token` in the profile or from a third part on the inline token, then signs it into the request as `x-amz-security-token`. Note that these sessions are short, often an hour, so a profile keeps working where a pasted inline token goes stale.
 
 **Region selection:** TUI shows a region picker with geographic grouping. CLI uses `--regions us-east-1,eu-west-1`.
 
