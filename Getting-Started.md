@@ -72,6 +72,8 @@ purple myserver            # connect if exact match, otherwise open TUI with sea
 purple -c myserver         # direct connect (skip the TUI)
 ```
 
+purple runs the system `ssh` for the login. To use a wrapper instead, such as kitty's `kitten ssh`, set `ssh_command=kitten ssh` in `~/.purple/preferences` or export `PURPLE_SSH_COMMAND="kitten ssh"`. The environment variable wins, so `env PURPLE_SSH_COMMAND=kitten ssh` in `kitty.conf` keeps the wrapper scoped to kitty. purple appends its own `-F ~/.ssh/config -- <alias>` arguments. The wrapper covers interactive logins, container shells and the copied ssh command (`y`); tunnels, snippets, key push, file transfer and the MCP server keep using plain `ssh`, since wrappers like kitten need an interactive terminal.
+
 ## Using an alternate config
 
 ```bash
@@ -101,7 +103,7 @@ SSH configs often contain wildcard blocks like `Host *.example.com` or `Host 10.
 ## Next steps
 
 - [[FAQ#can-i-change-the-color-theme|Themes]] - 11 built-in color themes, custom themes via TOML
-- [[Cloud Providers]] - Sync servers from AWS, Azure, GCP and 13 more
+- [[Cloud Providers]] - Sync servers from AWS, Azure, GCP and 14 more
 - [[Command Snippets]] - Save and run commands across hosts
 - [[File Explorer]] - Visual file transfer
 - [[Password Management]] - Automatic SSH password retrieval

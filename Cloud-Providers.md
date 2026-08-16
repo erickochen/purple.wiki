@@ -1,4 +1,4 @@
-purple keeps `~/.ssh/config` in sync with 16 cloud providers: spin up a VM and it appears in your host list, destroy it and the entry dims so your list never lies. No more manual config edits after a Terraform run. Multiple accounts per provider run side by side. Each provider is configured with an API token (or credentials file). Synced hosts get an alias prefix (a short provider identifier followed by the server name, e.g. `do-web-1` for a DigitalOcean droplet named "web-1") and are tracked via comments in your config. Provider configs with multi-alias Host lines are fully supported: deleting one alias from the TUI keeps the surviving aliases and their shared directives in place.
+purple keeps `~/.ssh/config` in sync with 17 cloud providers: spin up a VM and it appears in your host list, destroy it and the entry dims so your list never lies. No more manual config edits after a Terraform run. Multiple accounts per provider run side by side. Each provider is configured with an API token (or credentials file). Synced hosts get an alias prefix (a short provider identifier followed by the server name, e.g. `do-web-1` for a DigitalOcean droplet named "web-1") and are tracked via comments in your config. Provider configs with multi-alias Host lines are fully supported: deleting one alias from the TUI keeps the surviving aliases and their shared directives in place.
 
 ## Supported providers
 
@@ -17,6 +17,7 @@ purple keeps `~/.ssh/config` in sync with 16 cloud providers: spin up a VM and i
 | **Proxmox VE** | API token + cluster URL | `purple provider add proxmox --url https://pve:8006 --token TOKEN` |
 | **Scaleway** | Secret key | `purple provider add scaleway --token YOUR_TOKEN --regions fr-par-1` |
 | **Tailscale** | Local CLI (no token) or API key | `purple provider add tailscale` |
+| **Teleport** | Local `tsh` CLI (no token, `tsh login` first) | `purple provider add teleport --user root` |
 | **TransIP** | RSA private key or Bearer token | `purple provider add transip --token LOGIN:~/.transip/key.pem` |
 | **UpCloud** | API token | `purple provider add upcloud --token YOUR_TOKEN` |
 | **Vultr** | API token | `purple provider add vultr --token YOUR_TOKEN` |
@@ -132,6 +133,7 @@ Provider metadata (server details like region, instance type and OS) is stored a
 | Proxmox VE | node, type, specs, os, status |
 | Scaleway | zone, type, image, status |
 | Tailscale | os, status |
+| Teleport | cluster, address, type |
 | TransIP | zone, plan, os, status |
 | UpCloud | zone, plan, image, status |
 | Vultr | region, plan, os, status |
@@ -349,6 +351,25 @@ API keys (`tskey-api-*`) use HTTP Basic auth. OAuth tokens use Bearer auth. Tags
 ```bash
 purple provider add tailscale                            # local CLI
 purple provider add tailscale --token tskey-api-YOUR_KEY # API
+```
+
+### Teleport
+
+No API token. purple talks to the local `tsh` CLI, so log in first with `tsh login --proxy=teleport.example.com` and keep that session alive. Every sync runs `tsh status`, `tsh config` and `tsh ls --format=json` for the active cluster.
+
+Each node lands in `~/.ssh/config` as a normal host with the transport `tsh config` prescribes: `ProxyCommand tsh proxy ssh ...`, `IdentityFile`, `CertificateFile` and `UserKnownHostsFile` under `~/.tsh`. Plain `ssh` (and therefore purple's connect, file transfer, snippets and container management) goes through the Teleport proxy without any extra setup. When your certificate expires, `tsh proxy ssh` asks you to log in again on the next connect; the sync itself stops with a "run tsh login" message instead of waiting on a prompt.
+
+- Node labels and command labels become provider tags (`env:prod`, `arch:x86_64`). Your own tags stay editable
+- Detail panel shows the cluster, the node address and `type: openssh` for agentless nodes
+- Port follows the node's own address: Teleport agents on 3022, agentless OpenSSH nodes on 22, reverse-tunnel nodes fall back to the `Port` from `tsh config`
+- The provider user is the Teleport login (`root`, `ubuntu`). Leave it empty to use your local username, like `tsh ssh` does
+- Set an IdentityFile on the provider only if you want it to replace the tsh-managed key
+- Ping shows these hosts as proxied: there is nothing to probe directly, `tsh` opens the connection
+- Only the active cluster is synced (what `tsh ls` lists). Log in to another cluster to sync that one
+
+```bash
+purple provider add teleport --user root       # local tsh CLI
+purple sync teleport
 ```
 
 ### UpCloud

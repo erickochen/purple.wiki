@@ -45,6 +45,7 @@ purple provider add leaseweb --token YOUR_API_KEY
 purple provider add i3d --token YOUR_API_KEY
 purple provider add transip --token /path/to/private-key.pem
 purple provider add transip --token BEARER_TOKEN
+purple provider add teleport --user root                    # local tsh CLI, tsh login first
 purple provider add digitalocean --token TOKEN --no-auto-sync
 purple provider list
 purple provider remove digitalocean

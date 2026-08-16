@@ -78,7 +78,7 @@ grep -E 'WARN|ERROR' ~/.purple/purple.log    # anything that needs attention
 Every session writes a banner to the log file with diagnostic context. The banner bypasses level filters: even with `PURPLE_LOG=off` the banner is still written. This guarantees a support bundle always has the environment context.
 
 ```
---- purple v3.24.0 started at 2026-08-13 09:30:00Z ---
+--- purple v3.25.0 started at 2026-08-16 09:30:00Z ---
     os=macos arch=aarch64 config=/Users/you/.ssh/config
     ssh=OpenSSH_9.6p1, LibreSSL 3.3.6
     term=xterm-256color colorterm=truecolor
@@ -451,6 +451,7 @@ Each preference has its own debug line:
 - `[purple] saving askpass default=<value>`
 - `[purple] saving slow_threshold_ms=<value>`
 - `[purple] saving theme=<value>`
+- `[purple] saving ssh_command=<value>`
 
 If the debug line is there but no warn follows, the write succeeded. If both are missing, the code path was never reached. Check the keybinding or screen handler.
 
@@ -528,7 +529,7 @@ Demo mode logs `[purple] ssh_config.write skipped (demo mode)` for every config 
 | File | Purpose | Recovery |
 |------|---------|----------|
 | `~/.ssh/config` | Source of truth for hosts | Backups at `~/.ssh/config.bak.<timestamp>` (5 most recent) |
-| `~/.purple/preferences` | UI preferences (sort, theme, view, askpass default) | Delete to reset to defaults |
+| `~/.purple/preferences` | UI preferences (sort, theme, view, askpass default, ssh_command) | Delete to reset to defaults |
 | `~/.purple/providers` | Cloud provider configurations | Backups not kept. Re-add via `purple provider add` |
 | `~/.purple/snippets` | Saved snippets (INI format) | Recreate via TUI or `purple snippet add` |
 | `~/.purple/container_cache.jsonl` | Last-seen container list per host | Safe to delete. Will refetch on next visit |

@@ -50,6 +50,10 @@ Not natively. purple runs on macOS and Linux. On Windows, use WSL and install pu
 
 Yes. purple uses the system ssh binary with your config, so ProxyJump chains work transparently. Connecting, file transfer, container management and snippets all work through ProxyJump. Each hop can have its own `# purple:askpass` source, so the bastion and the target can pull credentials from different keychains, password managers or Vault paths. See [[Password Management]] for the full mechanism.
 
+### Why does ping show "proxied" for some hosts?
+
+A host with a `ProxyCommand` (Teleport nodes, `ssh -W` helpers, cloudflared) is only reachable through that helper, so a direct TCP probe to its HostName says nothing. purple skips the probe and shows the host as proxied. ProxyJump hosts are different: they inherit the ping result of their bastion.
+
 ### How do I speed up the file explorer?
 
 Add ControlMaster to your SSH config. See [[File Explorer]] for the recommended configuration.
@@ -114,3 +118,7 @@ Press `n` inside purple to open the What's New overlay. After an upgrade a stick
 ### Which terminal emulators work?
 
 Any terminal that supports ANSI escape codes. Developed and tested primarily on Ghostty. Also tested with iTerm2, Terminal.app, Alacritty, kitty, WezTerm, Warp and Windows Terminal (via WSL). Respects NO_COLOR and adapts to three color tiers: modifiers only, ANSI 16 and truecolor.
+
+### Can purple use kitty's ssh kitten or another ssh wrapper?
+
+Yes. Set `ssh_command=kitten ssh` in `~/.purple/preferences` or export `PURPLE_SSH_COMMAND="kitten ssh"` (put `env PURPLE_SSH_COMMAND=kitten ssh` in `kitty.conf` to keep it scoped to kitty). purple then runs that command for interactive logins, container shells and the copied ssh command, with its usual `-F ~/.ssh/config -- <alias>` arguments appended. Tunnels, snippets, key push, file transfer and the MCP server stay on plain `ssh`. Quote a path with spaces (`"/Applications/kitty.app/Contents/MacOS/kitten" ssh`). An unparseable value is logged and ignored so plain `ssh` still works. Inside tmux the kitten only works when tmux passes kitty's escape codes through, see the kitty docs.
