@@ -173,7 +173,7 @@ Host prod-db-1
 
 ## Certificate cache
 
-Signed certificates are written atomically to:
+Signed certificates are written atomically to the data directory, `~/.purple` unless you use XDG paths (see [[Getting Started#where-purple-keeps-its-files|Getting Started]]):
 
 ```
 ~/.purple/certs/<alias>-cert.pub

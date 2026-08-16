@@ -107,6 +107,10 @@ purple theme list
 purple theme set "Dracula"
 ```
 
+### Does purple follow the XDG Base Directory specification?
+
+Yes, once you set the variables. With `XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_STATE_HOME` or `XDG_CACHE_HOME` set (or a `PURPLE_CONFIG_DIR`, `PURPLE_DATA_DIR`, `PURPLE_STATE_DIR` or `PURPLE_CACHE_DIR` override) purple keeps that category under `$XDG_..._HOME/purple`: preferences, snippets, providers and themes are config, certificates and the original SSH config backup are data, history, recents and logs are state, the container cache and version check are cache. Existing files are copied over on the first run and `~/.purple` is left untouched. Without those variables everything stays in `~/.purple`. See [[Getting Started#where-purple-keeps-its-files|Getting Started]] for the full table.
+
 ### Can I create custom themes?
 
 Yes. Place TOML files in `~/.purple/themes/`. Only `name` is required. Missing color slots fall back to the default Purple theme. See [[Themes]] for the full guide with all configurable color slots, ANSI overrides and examples.

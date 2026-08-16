@@ -37,7 +37,7 @@ See [[Keybindings#Keys-Tab]] for the full table. Quick reference:
 
 Press `p` on the highlighted key. A picker opens with every host in `~/.ssh/config`. Use `Space` to toggle hosts, `a` to flip every eligible host at once, `Enter` to commit, `Esc` to cancel.
 
-Hosts that use Vault SSH (either a `# purple:vault-ssh` role comment or a `CertificateFile` inside `~/.purple/certs/`) render as `[-]` and are skipped automatically. Pressing `Space` on one of those hosts surfaces a brief toast and the host stays unselected. This is intentional: signed-cert hosts already authenticate via short-lived certs and should not also carry the static key.
+Hosts that use Vault SSH (either a `# purple:vault-ssh` role comment or a `CertificateFile` inside purple's certs directory, `~/.purple/certs/` by default) render as `[-]` and are skipped automatically. Pressing `Space` on one of those hosts surfaces a brief toast and the host stays unselected. This is intentional: signed-cert hosts already authenticate via short-lived certs and should not also carry the static key.
 
 After commit, a destructive confirm dialog names the key and the host count. Press `y` to start the push.
 

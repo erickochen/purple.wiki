@@ -104,6 +104,23 @@ Check it works: connect with `Enter`. With `purple --verbose` the log shows `ssh
 purple --config ~/other/ssh_config
 ```
 
+## Where purple keeps its files
+
+Your hosts live in `~/.ssh/config`. Everything else purple writes falls into four categories, following the [XDG Base Directory specification](https://specifications.freedesktop.org/basedir/latest/):
+
+| Category | Files | Default | Override | XDG |
+|----------|-------|---------|----------|-----|
+| config | `preferences`, `snippets`, `providers`, `themes/` | `~/.purple` | `PURPLE_CONFIG_DIR` | `$XDG_CONFIG_HOME/purple` |
+| data | `certs/`, `config.original` | `~/.purple` | `PURPLE_DATA_DIR` | `$XDG_DATA_HOME/purple` |
+| state | `history.tsv`, `recents.json`, `key_activity.json`, `snippet_runs.json`, `sync_history.tsv`, `purple.log`, `mcp-audit.log`, `.askpass_*` | `~/.purple` | `PURPLE_STATE_DIR` | `$XDG_STATE_HOME/purple` |
+| cache | `container_cache.jsonl`, `last_version_check` | `~/.purple` | `PURPLE_CACHE_DIR` | `$XDG_CACHE_HOME/purple` |
+
+Each category resolves on its own, highest wins: the `PURPLE_*_DIR` override when set, then `$XDG_*_HOME/purple` when that variable is set to an absolute path, else `~/.purple`. Set only `XDG_CONFIG_HOME` and only the config files move; state, data and cache stay in `~/.purple` until you set their variables too. Without any of these variables nothing changes.
+
+The first time a category resolves outside `~/.purple`, purple copies that category's files into the new directory (directories mode 0700, file modes kept), as long as the new directory holds none of them yet. A category is copied as a whole: if one file fails, purple removes what it copied for that category, logs the failure and tries again on the next start. `~/.purple` stays as it is, so unsetting the variables rolls you back. Once you are happy, remove `~/.purple` yourself. Hosts that already carry a `CertificateFile` pointing into `~/.purple/certs` keep using that path; edit the directive if you want those certs to move too.
+
+`purple logs` prints the resolved log path and the startup banner in that log lists all four directories.
+
 ## Navigating the TUI
 
 | Key | Action |

@@ -34,7 +34,7 @@ The **No Color** theme activates automatically when the `NO_COLOR` environment v
 
 ## Custom themes
 
-Place `.toml` files in `~/.purple/themes/`. Each file defines one theme.
+Place `.toml` files in `~/.purple/themes/` (or `themes/` in your config directory when you use XDG paths, see [[Getting Started#where-purple-keeps-its-files|Getting Started]]). Each file defines one theme.
 
 ### Minimal example
 

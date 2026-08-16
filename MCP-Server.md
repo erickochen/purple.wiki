@@ -24,7 +24,7 @@ purple --config ~/other/ssh_config mcp
 |------|--------|
 | `--read-only` | Restricts the server to `list_hosts`, `get_host` and `list_containers`. State-changing tools (`run_command`, `container_action`) are denied and removed from `tools/list`. Recommended when exposing purple to autonomous agents. |
 | `--no-audit` | Disables the audit log. By default every tool call is appended to `~/.purple/mcp-audit.log` as a JSON line. |
-| `--audit-log <PATH>` | Custom audit log path. Default: `~/.purple/mcp-audit.log`. Ignored when `--no-audit` is set. |
+| `--audit-log <PATH>` | Custom audit log path. Default: `mcp-audit.log` in the state directory, `~/.purple` unless you use XDG paths. Ignored when `--no-audit` is set. |
 
 Example: read-only mode for an autonomous agent, audit log to a custom path:
 
@@ -165,7 +165,7 @@ What the AI client sends and receives:
 
 ```
 → {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"claude","version":"1.0"}}}
-← {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"purple","version":"3.25.0"}}}
+← {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"purple","version":"3.26.0"}}}
 
 → {"jsonrpc":"2.0","method":"notifications/initialized"}
 (no response)

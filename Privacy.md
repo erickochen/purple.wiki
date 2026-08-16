@@ -16,7 +16,7 @@ purple processes data only on your machine to serve the function you invoked.
 
 ## Storage
 
-Everything stays local under `~/.ssh/config` and `~/.purple/`. Provider API tokens live in `~/.purple/providers/*.toml` as plaintext. The MCP audit log `~/.purple/mcp-audit.log` is created with mode `0o600` and records `ts`, `tool`, `args`, `outcome`, `reason` per call. The `args` of `run_command` are replaced with `<redacted>`.
+Everything stays local under `~/.ssh/config` and `~/.purple/` (or the XDG directories you point purple at, see [[Getting Started#where-purple-keeps-its-files|Getting Started]]). Provider API tokens live in `~/.purple/providers` as plaintext. The MCP audit log `~/.purple/mcp-audit.log` is created with mode `0o600` and records `ts`, `tool`, `args`, `outcome`, `reason` per call. The `args` of `run_command` are replaced with `<redacted>`.
 
 ## Sharing
 

@@ -1,4 +1,4 @@
-purple writes structured logs to `~/.purple/purple.log`. This page is a complete reference for diagnosing every kind of failure: connection, sync, password, certificate, container, tunnel, snippet, MCP, theme, persistence, rendering. Each section names the exact log strings to grep for and the concrete fix.
+purple writes structured logs to `~/.purple/purple.log` (or `purple.log` in the state directory when you set `XDG_STATE_HOME` or `PURPLE_STATE_DIR`, see [[Getting Started#where-purple-keeps-its-files|Getting Started]]). This page is a complete reference for diagnosing every kind of failure: connection, sync, password, certificate, container, tunnel, snippet, MCP, theme, persistence, rendering. Each section names the exact log strings to grep for and the concrete fix.
 
 ## Quick orientation
 
@@ -29,7 +29,7 @@ purple logs --tail       # follow in real time (uses tail -f)
 purple logs --clear      # delete the log file (next run starts fresh)
 ```
 
-When `~/.purple/` is not writable (read-only home, hardened user, container without HOME) purple still runs but writes no log. The TUI shows status normally. The fix is to create `~/.purple/` with mode 700 or set `HOME` to a writable directory.
+When `~/.purple/` is not writable (read-only home, hardened user, container without HOME) purple still runs but writes no log. The TUI shows status normally. The fix is to create `~/.purple/` with mode 700, set `HOME` to a writable directory or point `PURPLE_STATE_DIR` at one.
 
 ## Log levels
 
@@ -78,7 +78,7 @@ grep -E 'WARN|ERROR' ~/.purple/purple.log    # anything that needs attention
 Every session writes a banner to the log file with diagnostic context. The banner bypasses level filters: even with `PURPLE_LOG=off` the banner is still written. This guarantees a support bundle always has the environment context.
 
 ```
---- purple v3.25.0 started at 2026-08-16 09:30:00Z ---
+--- purple v3.26.0 started at 2026-08-16 15:30:00Z ---
     os=macos arch=aarch64 config=/Users/you/.ssh/config
     ssh=OpenSSH_9.6p1, LibreSSL 3.3.6
     term=xterm-256color colorterm=truecolor
@@ -88,6 +88,7 @@ Every session writes a banner to the log file with diagnostic context. The banne
     askpass=keychain,vault:secret/ssh#password
     proxy_env=none
     vault_ssh=enabled (addr=https://vault.example.com:8200)
+    dirs: config=/Users/you/.purple data=/Users/you/.purple state=/Users/you/.purple cache=/Users/you/.purple
     log_level=debug
 ```
 
@@ -98,6 +99,7 @@ Every session writes a banner to the log file with diagnostic context. The banne
 | `ssh` | `ssh` binary version. Old OpenSSH (<8.0) lacks features purple expects |
 | `term` / `colorterm` | Color tier detection (NO_COLOR / ANSI 16 / truecolor) |
 | `theme` | Active theme. Mismatch with expectations means preferences load failed |
+| `dirs` | Where config, data, state and cache resolved. All four read `~/.purple` unless `XDG_*_HOME` or `PURPLE_*_DIR` is set |
 | `hosts` / `patterns` / `snippets` | Parsed counts. Zero on a non-empty config means parse error elsewhere |
 | `providers` | Configured cloud providers. Empty means none configured |
 | `askpass` | Password sources in use. Helps diagnose auth flow |
@@ -526,21 +528,26 @@ Demo mode logs `[purple] ssh_config.write skipped (demo mode)` for every config 
 
 ## Configuration files
 
-| File | Purpose | Recovery |
-|------|---------|----------|
-| `~/.ssh/config` | Source of truth for hosts | Backups at `~/.ssh/config.bak.<timestamp>` (5 most recent) |
-| `~/.purple/preferences` | UI preferences (sort, theme, view, askpass default, ssh_command) | Delete to reset to defaults |
-| `~/.purple/providers` | Cloud provider configurations | Backups not kept. Re-add via `purple provider add` |
-| `~/.purple/snippets` | Saved snippets (INI format) | Recreate via TUI or `purple snippet add` |
-| `~/.purple/container_cache.jsonl` | Last-seen container list per host | Safe to delete. Will refetch on next visit |
-| `~/.purple/certs/<alias>-cert.pub` | Vault SSH signed certificates | Safe to delete. Will re-sign on next connect |
-| `~/.purple/themes/*.toml` | Custom themes | User-managed, not autosaved |
-| `~/.purple/history.tsv` | Connection history (frecency) | Safe to delete. Sort order resets |
-| `~/.purple/sync_history.tsv` | Per-provider sync result history | Safe to delete. Sync banner timing resets |
-| `~/.purple/recents.json` | Jump bar recent picks (cap 50) | Safe to delete. Jump empty-state resets |
-| `~/.purple/key_activity.json` | Per-key SSH connection activity log (90-day retention) | Safe to delete. Keys-tab sparkline resets |
-| `~/.purple/mcp-audit.log` | MCP server audit log | Tail or rotate as needed |
-| `~/.purple/purple.log` | This log file | `purple logs --clear` |
+Paths below show the default layout. With `XDG_*_HOME` or `PURPLE_*_DIR` set, each category moves to its own directory as described in [[Getting Started#where-purple-keeps-its-files|Getting Started]]; the startup banner (`dirs:` line) shows where they resolved.
+
+| File | Category | Purpose | Recovery |
+|------|----------|---------|----------|
+| `~/.ssh/config` | | Source of truth for hosts | Backups at `~/.ssh/config.bak.<timestamp>` (5 most recent) |
+| `~/.purple/preferences` | config | UI preferences (sort, theme, view, askpass default, ssh_command) | Delete to reset to defaults |
+| `~/.purple/providers` | config | Cloud provider configurations | Backups not kept. Re-add via `purple provider add` |
+| `~/.purple/snippets` | config | Saved snippets (INI format) | Recreate via TUI or `purple snippet add` |
+| `~/.purple/themes/*.toml` | config | Custom themes | User-managed, not autosaved |
+| `~/.purple/certs/<alias>-cert.pub` | data | Vault SSH signed certificates | Safe to delete. Will re-sign on next connect |
+| `~/.purple/config.original` | data | Your SSH config as it was before the first launch | Never overwritten |
+| `~/.purple/history.tsv` | state | Connection history (frecency) | Safe to delete. Sort order resets |
+| `~/.purple/sync_history.tsv` | state | Per-provider sync result history | Safe to delete. Sync banner timing resets |
+| `~/.purple/recents.json` | state | Jump bar recent picks (cap 50) | Safe to delete. Jump empty-state resets |
+| `~/.purple/key_activity.json` | state | Per-key SSH connection activity log (90-day retention) | Safe to delete. Keys-tab sparkline resets |
+| `~/.purple/snippet_runs.json` | state | Per-snippet run ledger | Safe to delete. Reliability history resets |
+| `~/.purple/mcp-audit.log` | state | MCP server audit log | Tail or rotate as needed |
+| `~/.purple/purple.log` | state | This log file | `purple logs --clear` |
+| `~/.purple/container_cache.jsonl` | cache | Last-seen container list per host | Safe to delete. Will refetch on next visit |
+| `~/.purple/last_version_check` | cache | Update check result (1h TTL) | Safe to delete |
 
 ## What is never logged
 

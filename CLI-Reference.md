@@ -160,3 +160,17 @@ purple logs --clear                 # delete the log file
 ```
 
 Pass `--verbose` to any command to enable debug-level logging. Or set `PURPLE_LOG` (trace, debug, info, warn, error, off) for finer control. See [[Troubleshooting]] for details on log format and fault domains.
+
+## Environment variables
+
+| Variable | Effect |
+|----------|--------|
+| `PURPLE_LOG` | Log level: trace, debug, info, warn, error or off. Wins over `--verbose` |
+| `PURPLE_SSH_COMMAND` | Program that runs interactive logins instead of `ssh`, e.g. `kitten ssh`. Wins over the `ssh_command` preference |
+| `PURPLE_TOKEN` | Provider API token for `purple provider add` when you do not want it on the command line |
+| `PURPLE_CONFIG_DIR`, `PURPLE_DATA_DIR`, `PURPLE_STATE_DIR`, `PURPLE_CACHE_DIR` | Directory for that category of purple files, used as given (a leading `~/` expands to your home). Wins over the XDG variables |
+| `XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_STATE_HOME`, `XDG_CACHE_HOME` | Base directory for that category; purple uses the `purple` subdirectory. Must be absolute. Unset means `~/.purple` |
+| `VAULT_ADDR` | Fallback Vault SSH address when no `--vault-addr`, host or provider address is set |
+| `NO_COLOR` | Disable color output |
+
+See [[Getting Started#where-purple-keeps-its-files|Getting Started]] for the file categories.
