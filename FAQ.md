@@ -121,4 +121,8 @@ Any terminal that supports ANSI escape codes. Developed and tested primarily on 
 
 ### Can purple use kitty's ssh kitten or another ssh wrapper?
 
-Yes. Set `ssh_command=kitten ssh` in `~/.purple/preferences` or export `PURPLE_SSH_COMMAND="kitten ssh"` (put `env PURPLE_SSH_COMMAND=kitten ssh` in `kitty.conf` to keep it scoped to kitty). purple then runs that command for interactive logins, container shells and the copied ssh command, with its usual `-F ~/.ssh/config -- <alias>` arguments appended. Tunnels, snippets, key push, file transfer and the MCP server stay on plain `ssh`. Quote a path with spaces (`"/Applications/kitty.app/Contents/MacOS/kitten" ssh`). An unparseable value is logged and ignored so plain `ssh` still works. Inside tmux the kitten only works when tmux passes kitty's escape codes through, see the kitty docs.
+Yes. Put `env PURPLE_SSH_COMMAND=kitten ssh` in `kitty.conf` (kitty only) or `ssh_command=kitten ssh` in `~/.purple/preferences` (everywhere). Any wrapper that takes ssh arguments works. Steps and details in [[Getting Started#using-a-different-ssh-command|Getting Started]].
+
+### Does purple work with Teleport?
+
+Yes, as a provider. Log in with `tsh login`, add Teleport in the provider list (`S`) or with `purple provider add teleport --user root` and sync. Every node from `tsh ls` shows up as a host that connects through the Teleport proxy. Steps in [[Cloud Providers#teleport|Cloud Providers]].

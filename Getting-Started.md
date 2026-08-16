@@ -72,7 +72,31 @@ purple myserver            # connect if exact match, otherwise open TUI with sea
 purple -c myserver         # direct connect (skip the TUI)
 ```
 
-purple runs the system `ssh` for the login. To use a wrapper instead, such as kitty's `kitten ssh`, set `ssh_command=kitten ssh` in `~/.purple/preferences` or export `PURPLE_SSH_COMMAND="kitten ssh"`. The environment variable wins, so `env PURPLE_SSH_COMMAND=kitten ssh` in `kitty.conf` keeps the wrapper scoped to kitty. purple appends its own `-F ~/.ssh/config -- <alias>` arguments. The wrapper covers interactive logins, container shells and the copied ssh command (`y`); tunnels, snippets, key push, file transfer and the MCP server keep using plain `ssh`, since wrappers like kitten need an interactive terminal.
+purple runs the system `ssh` for the login. See [[Getting Started#using-a-different-ssh-command|Using a different ssh command]] to swap in a wrapper such as kitty's `kitten ssh`.
+
+## Using a different ssh command
+
+purple can run another program instead of `ssh` for interactive logins. Any wrapper that accepts ssh's own arguments works: kitty's `kitten ssh`, `sshpass -f <file> ssh`, a company wrapper script. purple appends `-F ~/.ssh/config -- <alias>` (and `-t <command>` for container shells) after the words you configure.
+
+Two ways to set it, the environment variable wins:
+
+- **Per terminal** with `PURPLE_SSH_COMMAND`. For kitty, add this line to `kitty.conf` and restart kitty, so the wrapper is only used inside kitty:
+
+  ```
+  env PURPLE_SSH_COMMAND=kitten ssh
+  ```
+
+- **Everywhere** with a line in `~/.purple/preferences`:
+
+  ```
+  ssh_command=kitten ssh
+  ```
+
+Quote a path with spaces: `ssh_command="/Applications/kitty.app/Contents/MacOS/kitten" ssh`. Extra flags stay attached: `ssh_command=kitten ssh --kitten interpreter=python`.
+
+What it covers: `Enter` on a host, container shells from the Containers tab and the command copied with `y`. What stays on plain `ssh`: tunnels, snippets, key push, file transfer and the MCP server, since wrappers like kitten need an interactive terminal.
+
+Check it works: connect with `Enter`. With `purple --verbose` the log shows `ssh launcher from PURPLE_SSH_COMMAND: kitten ssh`. An unparseable value (unbalanced quote) is logged and ignored, so plain `ssh` keeps working. Kitty notes: `kitten` must be on your PATH (kitty installs it next to `kitty`), it only runs inside a kitty window and inside tmux it depends on tmux passing kitty's escape codes through.
 
 ## Using an alternate config
 

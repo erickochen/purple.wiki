@@ -355,22 +355,36 @@ purple provider add tailscale --token tskey-api-YOUR_KEY # API
 
 ### Teleport
 
-No API token. purple talks to the local `tsh` CLI, so log in first with `tsh login --proxy=teleport.example.com` and keep that session alive. Every sync runs `tsh status`, `tsh config` and `tsh ls --format=json` for the active cluster.
+No API token. purple talks to the local `tsh` CLI and reuses your Teleport session.
 
-Each node lands in `~/.ssh/config` as a normal host with the transport `tsh config` prescribes: `ProxyCommand tsh proxy ssh ...`, `IdentityFile`, `CertificateFile` and `UserKnownHostsFile` under `~/.tsh`. Plain `ssh` (and therefore purple's connect, file transfer, snippets and container management) goes through the Teleport proxy without any extra setup. When your certificate expires, `tsh proxy ssh` asks you to log in again on the next connect; the sync itself stops with a "run tsh login" message instead of waiting on a prompt.
+**Setup**
+
+1. Install `tsh` ([Teleport docs](https://goteleport.com/docs/connect-your-client/tsh/)) and log in: `tsh login --proxy=teleport.example.com --user=you`. Check with `tsh status`.
+2. Add the provider. TUI: press `S`, pick **Teleport**, press `Enter`, type the Teleport login (`root`, `ubuntu`) in the User field, `Enter` to save. Or from the CLI:
+
+   ```bash
+   purple provider add teleport --user root
+   ```
+
+3. Sync: press `s` on the Teleport row in the provider list or run `purple sync teleport`. Auto-sync on startup is on by default; toggle it in the form.
+4. Your nodes now show up as `tp-<node>` hosts. `Enter` connects through the Teleport proxy, file transfer, snippets and container management work the same way.
+
+**How it works**
+
+Every sync runs `tsh status --client`, `tsh config` and `tsh ls --format=json` for the cluster you are logged in to. Each node lands in `~/.ssh/config` as a normal host with the transport `tsh config` prescribes: `ProxyCommand tsh proxy ssh ...`, `IdentityFile`, `CertificateFile` and `UserKnownHostsFile` under `~/.tsh`. Nothing else has to be set up for plain `ssh` to reach the node.
 
 - Node labels and command labels become provider tags (`env:prod`, `arch:x86_64`). Your own tags stay editable
 - Detail panel shows the cluster, the node address and `type: openssh` for agentless nodes
 - Port follows the node's own address: Teleport agents on 3022, agentless OpenSSH nodes on 22, reverse-tunnel nodes fall back to the `Port` from `tsh config`
-- The provider user is the Teleport login (`root`, `ubuntu`). Leave it empty to use your local username, like `tsh ssh` does
+- The provider user is the Teleport login. Leave it empty to use your local username, like `tsh ssh` does
 - Set an IdentityFile on the provider only if you want it to replace the tsh-managed key
 - Ping shows these hosts as proxied: there is nothing to probe directly, `tsh` opens the connection
-- Only the active cluster is synced (what `tsh ls` lists). Log in to another cluster to sync that one
 
-```bash
-purple provider add teleport --user root       # local tsh CLI
-purple sync teleport
-```
+**Session expiry and clusters**
+
+- When your certificate expires, sync stops with a "run tsh login" message instead of waiting on a prompt. Log in again and sync
+- Connecting with an expired certificate makes `tsh proxy ssh` ask you to log in, the same as `tsh ssh` would
+- purple syncs the cluster `tsh` is currently logged in to. Logging in to a different cluster and syncing marks the previous cluster's nodes stale (they are no longer in `tsh ls`); switch back and sync to revive them
 
 ### UpCloud
 
