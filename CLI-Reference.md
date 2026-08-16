@@ -34,6 +34,7 @@ purple provider add digitalocean --token YOUR_TOKEN
 purple provider add aws --profile default --regions us-east-1,eu-west-1
 purple provider add aws --token AKID:SECRET --regions us-east-1,eu-west-1
 purple provider add aws --token AKID:SECRET:SESSION_TOKEN --regions us-east-1   # STS session credentials
+purple provider add aws --regions us-east-1                 # credentials from the AWS_* environment variables
 purple provider add proxmox --url https://pve:8006 --token user@pam!token=secret
 purple provider add gcp --token /path/to/sa-key.json --project my-project --regions us-central1-a
 purple provider add azure --token /path/to/sp.json --regions SUBSCRIPTION_ID

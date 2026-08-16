@@ -4,7 +4,7 @@ purple keeps `~/.ssh/config` in sync with 17 cloud providers: spin up a VM and i
 
 | Provider | Auth | CLI setup |
 |----------|------|-----------|
-| **AWS EC2** | `~/.aws/credentials` profile, access key pair or STS session credentials | `purple provider add aws --profile default --regions us-east-1,eu-west-1` |
+| **AWS EC2** | `~/.aws/credentials` profile, access key pair, STS session credentials or the `AWS_*` environment variables | `purple provider add aws --profile default --regions us-east-1,eu-west-1` |
 | **Azure** | Service principal JSON or Bearer token | `purple provider add azure --token /path/to/sp.json --regions SUBSCRIPTION_ID` |
 | **DigitalOcean** | Personal access token | `purple provider add digitalocean --token YOUR_TOKEN` |
 | **GCP** | Service account JSON or access token | `purple provider add gcp --token /path/to/sa-key.json --project my-project` |
@@ -177,6 +177,13 @@ Multi-region sync. AMI names (Amazon Machine Image, the template used to create 
 - `--profile default` reads `~/.aws/credentials`
 - `--token AKID:SECRET` for inline credentials
 - `--token AKID:SECRET:SESSION_TOKEN` when the credentials are temporary
+- Neither flag, in which case purple reads `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` from the environment, plus `AWS_SESSION_TOKEN` when the session needs one
+
+Order of precedence: a profile wins over an inline token, which wins over the environment. The environment is read whenever the profile is empty and the token does not resolve to a key pair, so `purple provider add aws --regions eu-central-1` is a complete setup when your shell already exports credentials. A set profile is used on its own rather than as a first attempt, so a profile that is missing from `~/.aws/credentials` fails the sync instead of falling through to the token or the environment. Clear it with `--profile ""` to get the fallthrough back.
+
+**Only `~/.aws/credentials` is read.** purple does not parse `~/.aws/config`. A profile declared there as `[profile name]`, which is where IAM Identity Center puts it, is invisible to purple even though `aws --profile name` works fine. Write a key pair into `~/.aws/credentials` or leave the profile empty and export the credentials instead.
+
+**Environment variables are captured once, at startup.** A TUI you left open keeps the values it launched with, so refreshed STS credentials only land after a restart. Running `purple sync` from your shell starts a new process and picks up whatever is exported right then.
 
 **Temporary credentials:** access keys that start with `ASIA` come from AWS STS, which is what IAM Identity Center (SSO), `assume-role` and `get-session-token` hand out. They only work when the session token travels with them, so purple reads it from `aws_session_token` in the profile or from a third part on the inline token, then signs it into the request as `x-amz-security-token`. Note that these sessions are short, often an hour, so a profile keeps working where a pasted inline token goes stale.
 
