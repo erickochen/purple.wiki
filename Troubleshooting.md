@@ -1,4 +1,4 @@
-purple writes structured logs to `~/.purple/purple.log` (or `purple.log` in the state directory when you set `XDG_STATE_HOME` or `PURPLE_STATE_DIR`, see [[Getting Started#where-purple-keeps-its-files|Getting Started]]). This page is a complete reference for diagnosing every kind of failure: connection, sync, password, certificate, container, tunnel, snippet, MCP, theme, persistence, rendering. Each section names the exact log strings to grep for and the concrete fix.
+purple writes structured logs to `~/.purple/purple.log` (or `purple.log` in the state directory when you set `XDG_STATE_HOME` or `PURPLE_STATE_DIR`, see [[Getting Started#where-purple-keeps-its-files|Getting Started]]). This page is a complete reference for diagnosing every kind of failure: connection, sync, password, certificate, container, tunnel, file transfer, snippet, key push, MCP, theme, persistence, updates, rendering. Each section names the exact log strings to grep for and the concrete fix.
 
 ## Quick orientation
 
@@ -78,7 +78,7 @@ grep -E 'WARN|ERROR' ~/.purple/purple.log    # anything that needs attention
 Every session writes a banner to the log file with diagnostic context. The banner bypasses level filters: even with `PURPLE_LOG=off` the banner is still written. This guarantees a support bundle always has the environment context.
 
 ```
---- purple v3.26.1 started at 2026-08-24 15:30:00Z ---
+--- purple v3.27.0 started at 2026-08-26 18:30:00Z ---
     os=macos arch=aarch64 config=/Users/you/.ssh/config
     ssh=OpenSSH_9.6p1, LibreSSL 3.3.6
     term=xterm-256color colorterm=truecolor
@@ -156,6 +156,10 @@ Look for `[purple] container exec queued` or `[purple] cli tunnel start: alias=<
 
 Workaround: open a vanilla `ssh -v <alias>` in another terminal to see the prompt or the hang point.
 
+### Custom ssh command is ignored
+
+Look for `[config] ignoring PURPLE_SSH_COMMAND=<value>: <error>` or `[config] ignoring preference ssh_command=<value>: <error>`. The configured wrapper (kitten ssh, sshpass, a company script) could not be parsed, for example through unbalanced quotes or an empty command. purple falls back to plain `ssh` so connecting keeps working. Fix the value where it is set: `kitty.conf`, your shell init or `~/.purple/preferences`. The environment variable wins over the preference.
+
 ## Provider sync
 
 ### Provider sync returns 0 hosts
@@ -191,6 +195,20 @@ Look for `[external] HTTP 429: rate limited`. The provider throttled the request
 
 Look for `[config] cli sync: skipping unknown provider '<name>'` (CLI sync) or `[config] Unknown provider requested for sync: <name>` (TUI), or `[config] Skipping invalid section header [<header>]`. Your `~/.purple/providers` file references a provider purple does not know (typo, removed provider, future-only provider). Fix by editing the file or running `purple provider list` to see what is configured.
 
+Related parse warnings from the same file: `[config] Skipping duplicate section header [<header>]` (the first section wins) and `[config] Skipping [<header>]: mixing bare and labeled sections for provider '<name>' is not allowed` (give the bare section a label or remove the labeled one). A save that would produce an invalid file is refused with `[config] Refusing to save invalid provider config: <reason>`.
+
+### Sync completes but nothing was written
+
+Three refusal lines, all protective:
+
+- `[config] sync write refused: external config change for provider=<name>`. Your `~/.ssh/config` changed on disk while the sync ran. Nothing was written; re-run the sync.
+- `[config] sync skipped: no config for provider=<name>` or `[config] sync skipped: unknown provider=<name>`. The requested provider has no configuration or is not recognized.
+- `[config] cli sync: skipping ssh config write due to hard failures`. One or more providers failed hard, so the whole write was skipped to avoid losing hosts. `purple sync` then exits 1 and logs `[purple] cli sync: completed with failures (exit 1)`.
+
+### Proxmox syncs some VMs but not others
+
+Look for `[external] Proxmox resolve failed: <node>/<type>/<vmid> '<name>': <reason>`. Proxmox sync makes a per-VM detail call after listing; a VM that fails to resolve is skipped while the rest continues. The `authentication (401/403)` variant means the API token lacks permission on that specific VM or node; align its privileges with the VMs that do sync.
+
 ## Password retrieval
 
 ### Password manager binary not found
@@ -209,6 +227,8 @@ Look for `[config] Password manager binary not found: <tool>`. Tools purple inte
 `keychain` is the only source without a trailing colon. it has no payload argument because the lookup key is the host alias itself. All other sources use `prefix:argument` form (e.g. `vault:secret/ssh#password`).
 
 Fix: install the binary, then verify with `which op` (or the relevant tool). purple does not need a configuration step beyond that.
+
+Every failed lookup logs a per-source line with the tool, lookup key, exit code and first line of scrubbed stderr, e.g. `[external] askpass keychain lookup failed: alias=<alias> exit=<code> stderr=<...>`. Variants exist for secret-tool, 1Password, pass, Bitwarden, Vault KV and the custom command source.
 
 ### Bitwarden vault is locked
 
@@ -246,6 +266,8 @@ pass-cli item view --vault-name Vault --item-title Item --field password   # ver
 ```
 
 `proton:` paths use the `Vault/Item/field` form (no leading slash, no scheme). purple maps this to name-based lookup flags (`--vault-name`, `--item-title`, `--field`) on every retrieval, so Proton's internal share/item IDs never leak into your SSH config.
+
+The pre-flight and login steps log their own lines: `[external] Proton Pass PAT prompt read failed: <error>`, `[external] Proton Pass login failed after retries: <error>` and `[external] Proton Pass returned empty secret` (the item exists but the field name is wrong or the field is empty).
 
 ### SSH key permission issue
 
@@ -316,6 +338,8 @@ Look for `Vault SSH certificate cache hit: alias=... role=... path=...` (info-le
 
 If you expect a fresh cert but always see cache hit, delete the cached file: `rm ~/.purple/certs/<alias>-cert.pub`.
 
+Rare internal failures: `[purple] vault sign thread: spawn failed: <error>` (the worker thread could not start) and `[external] Failed to read vault stdout pipe: <error>` or `stderr pipe` (the vault child died mid-read). Both surface as a failed sign; retry it.
+
 See [Vault SSH Certificates](Vault-SSH-Certificates) for setup, policy and role configuration.
 
 ## Container management
@@ -358,6 +382,16 @@ When you press `K` (restart) or `S` (stop) on a container, the result lands as a
 
 Since v3.10 the result routes to the Success toast because the action is user-initiated.
 
+### Containers listed but detail panel stays sparse
+
+Look for `[external] container inspect failed: alias=<alias> id=<id>: <error>` or `[external] container logs tail failed: alias=<alias> id=<id>: <error>`. The listing worked but the per-container `docker inspect` or log tail failed. The `l` log stream ends with `[external] container_logs_complete: alias=<alias> id=<id> error=<error>` when it dies on an error.
+
+### Container list came back unparseable
+
+Look for `[external] Container list parse failed: alias=<alias>: <error>`. The remote `docker ps` or `podman ps` produced output purple could not parse (a very old runtime, a shell wrapper printing extra lines). Run the same command manually over SSH to see what the runtime emits.
+
+A cache save failure logs `[config] Failed to write container cache <path>: <error>`; the tab still works and refetches next time.
+
 ### Refresh batch hangs
 
 Look for `[purple] refresh_batch: alias=... done=X/Y in_flight=Z queue=Q spawned_next=N`. Each completion logs one line. If `in_flight > 0` but no new lines arrive, an SSH child is stuck. Either kill the `ssh` child manually (`pkill -f "ssh.*<alias>"`) or wait for the per-host TCP timeout.
@@ -380,11 +414,19 @@ Look for `[purple] cli tunnel start: no forwards for alias=<alias>`. You ran `pu
 
 The TUI shows the tunnel as configured but the connection dot stays dim. The tunnel path runs `ssh -N` under the hood. Failures surface as `[external] tunnel start failed: alias=<alias>: <error>`. Often this is a `ProxyJump` chain timing out or the remote refusing the forward.
 
+### Tunnel starts, then dies on its own
+
+Look for `[external] Tunnel exited unexpectedly: alias=<alias> exit=<code>`. The `ssh -N` process ended without you stopping it: the remote closed the connection, an idle timeout fired or the network dropped. Exit 255 is ssh's own transport failure; the surrounding lines carry the captured stderr.
+
+### Throughput counters missing on Linux
+
+The live per-tunnel counters on the Tunnels page come from netlink INET_DIAG. Look for `[external] netlink INET_DIAG family=<family> dump failed: <error>`, `[external] netlink OVERRUN: kernel dropped messages, counters incomplete this tick` or `[external] netlink dump truncated at <N> sockets`. All three only degrade the display for a tick; the tunnels themselves keep running.
+
 ## File transfer (SCP)
 
 ### SCP transfer failed
 
-Look for `[external] SCP transfer failed: <alias> exit=<code>`. The exit code comes straight from the `scp` binary; OpenSSH does not publish a stable code table, so treat any non-zero value as "something went wrong" and read the captured stderr in the toast or the preceding log line.
+Look for `[external] scp transfer failed: alias=<alias> exit=<code> stderr=<...>`. The exit code comes straight from the `scp` binary; OpenSSH does not publish a stable code table, so treat any non-zero value as "something went wrong" and read the captured stderr at the end of the same line. When `scp` itself could not start (binary missing, exec failure) the line is `[external] scp spawn failed: alias=<alias>: <error>` instead.
 
 Common failure modes:
 
@@ -394,6 +436,10 @@ Common failure modes:
 - Remote disk full.
 
 The file browser overlay shows the same error inline; the log adds the exact exit code so you can correlate with `man scp` exit semantics for your platform.
+
+### Remote directory listing fails
+
+Look for `[external] remote ls failed: alias=<alias> path=<path> exit=<code> stderr=<...>` or `[external] remote ls spawn failed: alias=<alias> path=<path>: <error>`. The file browser runs `ls` on the remote for every directory you enter. Permission denied and deleted directories produce the first form; the second means the ssh child itself could not start. The overlay shows the same error inline.
 
 ## Snippets
 
@@ -409,6 +455,26 @@ Inspect the affected host's stderr in the snippet output overlay; the captured t
 ### Snippet run does not start
 
 Look for `[purple] cli snippet: dispatch` followed by nothing. The dispatcher hit an early-exit branch (no host, snippet name typo). Check the next stderr line.
+
+### Snippet skips a host with a spawn error
+
+Look for `[external] snippet ssh spawn failed: run_id=<id> alias=<alias> err=<error>`. The ssh child for that host could not start, for example when file descriptors run out during a large parallel run. Other hosts in the run continue.
+
+## SSH keys and key push
+
+### Push reports Failed for a host
+
+Look for `[external] key_push: failed alias=<alias> err=<error>`. The per-host append failed: connection error, no write permission on `~/.ssh`, read-only home on the remote. Other hosts in the run continue and the summary counts Appended, AlreadyPresent and Failed.
+
+### Push refuses the public key file
+
+Three validation refusals, all logged before anything is sent:
+
+- `[config] key_push: pubkey too large path=<path> bytes=<n>`. The `.pub` exceeds the 16 KiB cap.
+- `[config] key_push: pubkey not a regular file path=<path>`. The path is a symlink or a special file; purple opens the key with `O_NOFOLLOW` by design.
+- `[config] key_push: invalid pubkey path=<path> err=<reason>`. Not a single-line OpenSSH public key of an allowed algorithm. Certificate tokens (`*-cert-v01@openssh.com`) are intentionally not pushable.
+
+`[purple] key_push: failed to spawn worker: <error>` means the background thread could not start; retry the push.
 
 ## Themes
 
@@ -454,8 +520,12 @@ Each preference has its own debug line:
 - `[purple] saving slow_threshold_ms=<value>`
 - `[purple] saving theme=<value>`
 - `[purple] saving ssh_command=<value>`
+- `[purple] saving auto_ping=<value>`
+- `[purple] saving last_seen_version=<value>`
 
 If the debug line is there but no warn follows, the write succeeded. If both are missing, the code path was never reached. Check the keybinding or screen handler.
+
+Other state files follow the same pattern on failure: `[config] Failed to save connection history: <error>` (history.tsv), `[purple] failed to save recents: <error>` (recents.json), `[config] snippet_runs flush failed: <error>` (snippet_runs.json) and `[config] failed to save sync_history.tsv at <path>: <error>`.
 
 ### SSH config write failed
 
@@ -468,11 +538,20 @@ Look for `[purple] SSH config write failed: <path>: <error>` or `[purple] Atomic
 
 purple keeps the last 5 backups: `~/.ssh/config.bak.<timestamp>`. Restore with `cp ~/.ssh/config.bak.<latest> ~/.ssh/config` if a write corrupted the file.
 
+Host and tag saves log their own `[config] failed to save ...: alias=<alias>: <error>` line before the toast, tunnel saves add the directive (`[config] failed to save tunnel forward: alias=<alias> <key> <value>: <error>`) and snippet saves log `[config] snippet store save failed, rolling back: <error>`. The log names the exact operation that failed. A field value containing line-breaking characters is sanitized before the write and logs `[purple] sanitized line-breaking characters from value before writing to ssh_config`.
+
 ### Externally-edited SSH config detected
 
 Look for `[config] check_config_changed: mtime drift detected on <path> -> reloading`. Someone (you, another purple instance, an editor) modified `~/.ssh/config` while purple was running. purple reloads automatically and clears ping results. When the screen is a form, picker or confirm overlay, the reload is deferred until you close the overlay.
 
 For the Vault SSH bulk sign path, an external edit during a long-running sign batch is detected separately. Look for `External ssh config edits detected, merged N CertificateFile directives` (good) or `External ssh config edits detected; certs on disk, no CertificateFile written` (the sign succeeded but the directive merge was skipped to avoid clobbering your edit).
+
+### Include file cannot be read
+
+Hosts from Include files are shown but never modified. Two parse warnings:
+
+- `[config] Could not read Include file <path>: <error>`. The referenced file is missing or unreadable. The rest of the config still loads.
+- `[config] Include cycle detected, skipping <path> (already visited up the chain)`. Two files include each other; purple reads each file once and skips the loop.
 
 ## TUI rendering
 
@@ -520,6 +599,20 @@ Look for `Tool denied. Server started with --read-only. Restart without --read-o
 
 Look for `[external] MCP SSH command timed out after <N>s (pid <pid>)`. The remote command exceeded the per-call timeout. Either the command is genuinely slow or the SSH connection stalled. For long-running commands the MCP server is not the right interface; use `purple snippet` or a regular interactive session.
 
+### MCP run_command reports a failure
+
+Look for `[external] MCP ssh_exec failed: alias=<alias> exit=<code>`. The remote command failed; the exit code goes back to the client in the tool result. Exit 255 is ssh's own transport failure (auth, network, host key); any other code is the command's own status.
+
+## Updates
+
+### Update check never shows a new version
+
+Look for `[external] Version check failed: <error>`. The GitHub release check failed (offline, proxy, rate limit). The result is cached in `last_version_check` (1h TTL); delete the file to force a fresh check.
+
+### purple update refuses to run
+
+`purple update` self-updates curl-installed binaries only. When the binary sits in a Homebrew Cellar or in `~/.cargo/bin`, it stops and prints the right command instead (`brew upgrade erickochen/purple/purple` or `cargo install purple-ssh`). Nix and AUR installs update through their own package manager.
+
 ## Demo mode
 
 Demo mode is purple running on synthetic data (`purple --demo`). Connection, sync, signing, file transfer and container actions are disabled and surface yellow Warning toasts instead of executing. The startup banner shows the same fields with `providers=` listing the synthetic providers.
@@ -529,6 +622,8 @@ Demo mode logs `[purple] ssh_config.write skipped (demo mode)` for every config 
 ## Configuration files
 
 Paths below show the default layout. With `XDG_*_HOME` or `PURPLE_*_DIR` set, each category moves to its own directory as described in [[Getting Started#where-purple-keeps-its-files|Getting Started]]; the startup banner (`dirs:` line) shows where they resolved.
+
+When a category moves, existing files are copied on the first run. A failed copy logs `[config] Could not copy <file> to its new directory: <error>` and the whole category is retried on the next start. On the very first launch, `[config] Failed to create data directory <dir>: <error>` or `[config] Failed to backup SSH config to <path>: <error>` means the `config.original` snapshot could not be written.
 
 | File | Category | Purpose | Recovery |
 |------|----------|---------|----------|
@@ -544,6 +639,7 @@ Paths below show the default layout. With `XDG_*_HOME` or `PURPLE_*_DIR` set, ea
 | `~/.purple/recents.json` | state | Jump bar recent picks (cap 50) | Safe to delete. Jump empty-state resets |
 | `~/.purple/key_activity.json` | state | Per-key SSH connection activity log (90-day retention) | Safe to delete. Keys-tab sparkline resets |
 | `~/.purple/snippet_runs.json` | state | Per-snippet run ledger | Safe to delete. Reliability history resets |
+| `~/.purple/.askpass_<alias>` | state | Askpass retry markers (60s lifetime, cleared after a successful connect) | Safe to delete |
 | `~/.purple/mcp-audit.log` | state | MCP server audit log | Tail or rotate as needed |
 | `~/.purple/purple.log` | state | This log file | `purple logs --clear` |
 | `~/.purple/container_cache.jsonl` | cache | Last-seen container list per host | Safe to delete. Will refetch on next visit |

@@ -2,6 +2,10 @@
 
 Only when you add, edit, delete or sync. Auto-sync runs on startup for providers that have it enabled (toggle per provider, on by default except Proxmox and NetBox). All writes are atomic with automatic backups.
 
+### How do I restore my SSH config after a bad edit?
+
+purple keeps the last 5 backups next to your config as `~/.ssh/config.bak.<timestamp>`. Copy the latest one back over `~/.ssh/config`. Your config as it was before purple's very first launch is kept separately as `config.original` in the data directory and is never overwritten.
+
 ### Will purple break my comments or formatting?
 
 No. purple preserves comments, indentation and unknown directives through every read-write cycle. Consecutive blank lines are collapsed to one.
@@ -9,6 +13,10 @@ No. purple preserves comments, indentation and unknown directives through every 
 ### Does purple need a daemon or background process?
 
 No. It's a single binary. Run it, use it, close it.
+
+### How is the TUI organized?
+
+Five top-level pages: Hosts, Tunnels, Containers, Snippets and Keys. `Tab` and `Shift+Tab` cycle through them. Everything else (forms, pickers, the file explorer) opens as an overlay on top of the current page. Press `?` anywhere for the keybindings of the current page and `:` for Jump, the universal fuzzy search bar that finds any host, tunnel, container, snippet or action in one keystroke.
 
 ### Does purple send my SSH config anywhere?
 
@@ -34,6 +42,18 @@ No. The SSH user just needs permission to run Docker or Podman commands (e.g. me
 
 Yes. Press `F` on any host to open the remote file explorer. Local files on the left, remote on the right. See [[File Explorer]].
 
+### How do I manage SSH tunnels?
+
+Two ways. Press `Tab` from the Hosts page to reach the dedicated Tunnels page: every forward across all hosts in one sortable, searchable list, with live throughput, a per-client process roster and a channel swimlane for active tunnels. Or press `T` on a host for the per-host overlay. Add with `a`, edit with `e`, start or stop with `Enter`. LocalForward, RemoteForward and DynamicForward are all supported. See [[SSH Tunnels]].
+
+### Can I run the same command on many hosts at once?
+
+Yes. Save it as a snippet and run it from the Snippets page (`Tab` from the Hosts page) or with `r` on a host. Multi-select hosts with `Space` and run on all visible hosts with `R`. The CLI covers scripted runs: `purple snippet run NAME --tag prod --parallel`. Snippets support `{{param}}` placeholders with defaults; a form asks for the values at run time. See [[Command Snippets]].
+
+### Can I push an SSH key to many hosts at once?
+
+Yes. On the Keys page (`Tab` from the Hosts page) press `p` on a key, pick hosts with `Space` and confirm. purple appends the `.pub` to each host's authorized_keys idempotently and reports Appended, AlreadyPresent or Failed per host. Hosts that use Vault SSH certificates are skipped automatically. See [[Keys]].
+
 ### What cloud providers are supported?
 
 AWS EC2, Azure, DigitalOcean, GCP (Compute Engine), Hetzner, i3D.net, Leaseweb, Linode (Akamai), NetBox, Oracle Cloud Infrastructure (OCI), OVHcloud, Proxmox VE, Scaleway, Tailscale, Teleport, TransIP, UpCloud and Vultr. See [[Cloud Providers]].
@@ -41,6 +61,14 @@ AWS EC2, Azure, DigitalOcean, GCP (Compute Engine), Hetzner, i3D.net, Leaseweb, 
 ### How does provider sync handle name conflicts?
 
 Synced hosts get an alias prefix (e.g. `do-web-1` for DigitalOcean). If a name collides with an existing host, purple appends a numeric suffix (`do-web-1-2`).
+
+### What happens when a server is deleted from my cloud provider?
+
+The next sync marks it stale instead of deleting it: the host dims and sorts to the bottom. It clears automatically when the server comes back. `X` in the provider list purges all stale hosts of a provider after a confirmation, while `purple sync --remove` deletes them straight away. Filter them with `tag=stale`.
+
+### Can I add two accounts of the same provider?
+
+Yes. Press `a` in the provider list to add a second config with a label (e.g. work and personal). Each labeled config syncs in its own lane. The CLI uses `provider:label` syntax: `purple provider add digitalocean --label work`, then `purple sync digitalocean:work`.
 
 ### Can I use purple on Windows?
 
@@ -114,6 +142,10 @@ Yes, once you set the variables. With `XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_S
 ### Can I create custom themes?
 
 Yes. Place TOML files in `~/.purple/themes/`. Only `name` is required. Missing color slots fall back to the default Purple theme. See [[Themes]] for the full guide with all configurable color slots, ANSI overrides and examples.
+
+### How do I update purple?
+
+Run `purple update`. It self-updates curl-installed binaries; when purple was installed via Homebrew or cargo it prints the right command instead (`brew upgrade erickochen/purple/purple` or `cargo install purple-ssh`). Nix and AUR users update through their package manager. The TUI shows a badge when a new release is out.
 
 ### How do I see what changed in the latest release?
 
