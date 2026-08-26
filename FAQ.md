@@ -1,6 +1,6 @@
 ### Does purple modify my existing SSH config?
 
-Only when you add, edit, delete or sync. Auto-sync runs on startup for providers that have it enabled (toggle per provider, on by default except Proxmox). All writes are atomic with automatic backups.
+Only when you add, edit, delete or sync. Auto-sync runs on startup for providers that have it enabled (toggle per provider, on by default except Proxmox and NetBox). All writes are atomic with automatic backups.
 
 ### Will purple break my comments or formatting?
 
@@ -36,7 +36,7 @@ Yes. Press `F` on any host to open the remote file explorer. Local files on the 
 
 ### What cloud providers are supported?
 
-AWS EC2, Azure, DigitalOcean, GCP (Compute Engine), Hetzner, i3D.net, Leaseweb, Linode (Akamai), Oracle Cloud Infrastructure (OCI), OVHcloud, Proxmox VE, Scaleway, Tailscale, TransIP, UpCloud and Vultr. See [[Cloud Providers]].
+AWS EC2, Azure, DigitalOcean, GCP (Compute Engine), Hetzner, i3D.net, Leaseweb, Linode (Akamai), NetBox, Oracle Cloud Infrastructure (OCI), OVHcloud, Proxmox VE, Scaleway, Tailscale, Teleport, TransIP, UpCloud and Vultr. See [[Cloud Providers]].
 
 ### How does provider sync handle name conflicts?
 

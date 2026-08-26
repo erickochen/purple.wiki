@@ -1,4 +1,4 @@
-purple keeps `~/.ssh/config` in sync with 17 cloud providers: spin up a VM and it appears in your host list, destroy it and the entry dims so your list never lies. No more manual config edits after a Terraform run. Multiple accounts per provider run side by side. Each provider is configured with an API token (or credentials file). Synced hosts get an alias prefix (a short provider identifier followed by the server name, e.g. `do-web-1` for a DigitalOcean droplet named "web-1") and are tracked via comments in your config. Provider configs with multi-alias Host lines are fully supported: deleting one alias from the TUI keeps the surviving aliases and their shared directives in place.
+purple keeps `~/.ssh/config` in sync with 18 cloud providers: spin up a VM and it appears in your host list, destroy it and the entry dims so your list never lies. No more manual config edits after a Terraform run. Multiple accounts per provider run side by side. Each provider is configured with an API token (or credentials file). Synced hosts get an alias prefix (a short provider identifier followed by the server name, e.g. `do-web-1` for a DigitalOcean droplet named "web-1") and are tracked via comments in your config. Provider configs with multi-alias Host lines are fully supported: deleting one alias from the TUI keeps the surviving aliases and their shared directives in place.
 
 ## Supported providers
 
@@ -12,6 +12,7 @@ purple keeps `~/.ssh/config` in sync with 17 cloud providers: spin up a VM and i
 | **i3D.net** | API key | `purple provider add i3d --token YOUR_API_KEY` |
 | **Leaseweb** | API key | `purple provider add leaseweb --token YOUR_API_KEY` |
 | **Linode (Akamai)** | API token | `purple provider add linode --token YOUR_TOKEN` |
+| **NetBox** | API token + instance URL (v2 `nbt_` and classic tokens) | `purple provider add netbox --url https://netbox.example.com --token YOUR_TOKEN` |
 | **Oracle Cloud (OCI)** | `~/.oci/config` file | `purple provider add oracle --token ~/.oci/config --compartment OCID` |
 | **OVHcloud** | App key + app secret + consumer key | `purple provider add ovh --token APP_KEY:APP_SECRET:CONSUMER_KEY --project PROJECT_ID` |
 | **Proxmox VE** | API token + cluster URL | `purple provider add proxmox --url https://pve:8006 --token TOKEN` |
@@ -105,7 +106,7 @@ purple sync --remove            # remove hosts deleted from provider
 
 ## Auto-sync
 
-Auto-sync runs on startup for providers that have it enabled. Default is on for all providers except Proxmox (which defaults to off since self-signed TLS and local networks make unattended sync less reliable). You can toggle auto-sync per provider in the TUI provider form or via the CLI:
+Auto-sync runs on startup for providers that have it enabled. Default is on for all providers except Proxmox and NetBox (both self-hosted; self-signed TLS and VPN-only networks make unattended sync less reliable). You can toggle auto-sync per provider in the TUI provider form or via the CLI:
 
 ```bash
 purple provider add digitalocean --token TOKEN --no-auto-sync   # disable
@@ -128,6 +129,8 @@ Provider metadata (server details like region, instance type and OS) is stored a
 | Leaseweb (dedicated) | location, specs, status |
 | Leaseweb (cloud) | region, type, image, status |
 | Linode | region, plan, image, status |
+| NetBox (device) | location, role, os, type, status |
+| NetBox (VM) | location, role, os, cluster, status |
 | OCI | region, shape, os, status |
 | OVHcloud | region, type, image, status |
 | Proxmox VE | node, type, specs, os, status |
@@ -238,6 +241,29 @@ API token. Page pagination. Private IPs filtered.
 ```bash
 purple provider add linode --token YOUR_TOKEN
 ```
+
+### NetBox
+
+Syncs devices and virtual machines from a self-hosted NetBox instance. Both object types are fetched in one sync; device and VM ids get a `device-`/`vm-` prefix so they never collide.
+
+**Requirements:**
+- URL must start with `https://` (validated)
+- Toggle Verify TLS off (TUI) or pass `--no-verify-tls` (CLI) for self-signed certificates
+- Auto-sync disabled by default
+- Objects need a name and a primary IP to sync; the primary IPv4 (or IPv6) becomes the HostName
+
+**Authentication:** an API token from your NetBox user profile. Both token forms work and are detected automatically: v2 tokens (`nbt_...`, sent as `Authorization: Bearer`) and classic tokens (sent as `Authorization: Token`). A token with an allowed-IPs restriction must include the machine purple runs on; behind a proxy or dual-stack listener NetBox may see the IPv6-mapped form (`::ffff:10.0.0.5`), so allow that shape too when a correct-looking entry still gets a 403.
+
+**Filter:** the Filter field takes raw NetBox query parameters, applied to both the devices and the virtual machines endpoint. The default is `status=active`. Combine anything NetBox can filter on: `tag=ssh&site=ams1`, `role=server`, `cf_env=prod`. Multiple `tag=` values are AND; use `tag__any=` for OR. NetBox silently ignores parameters that do not apply to an endpoint, so one filter string safely drives both. That also means a typo in the filter fails silently and syncs everything, so check the host count after changing it.
+
+TUI: press `S`, pick **NetBox**, fill URL and Token, then Tab past the required fields for Filter and the other options. CLI:
+
+```bash
+purple provider add netbox --url https://netbox.example.com --token nbt_YOUR_TOKEN
+purple provider add netbox --url https://netbox.example.com --token-stdin --filter "status=active&tag=ssh"
+```
+
+Tag slugs become provider tags. Device metadata: site (location), role, platform (os), device type and status. VM metadata swaps device type for the cluster name.
 
 ### Oracle Cloud Infrastructure (OCI)
 
