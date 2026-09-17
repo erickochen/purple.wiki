@@ -4,7 +4,7 @@ purple keeps `~/.ssh/config` in sync with 18 cloud providers: spin up a VM and i
 
 | Provider | Auth | CLI setup |
 |----------|------|-----------|
-| **AWS EC2** | `~/.aws/credentials` profile, access key pair, STS session credentials or the `AWS_*` environment variables | `purple provider add aws --profile default --regions us-east-1,eu-west-1` |
+| **AWS EC2** | `~/.aws/config` and `~/.aws/credentials` profile (assume-role chains included), access key pair, STS session credentials or the `AWS_*` environment variables | `purple provider add aws --profile default --regions us-east-1,eu-west-1` |
 | **Azure** | Service principal JSON or Bearer token | `purple provider add azure --token /path/to/sp.json --regions SUBSCRIPTION_ID` |
 | **DigitalOcean** | Personal access token | `purple provider add digitalocean --token YOUR_TOKEN` |
 | **GCP** | Service account JSON or access token | `purple provider add gcp --token /path/to/sa-key.json --project my-project` |
@@ -119,7 +119,7 @@ Provider metadata (server details like region, instance type and OS) is stored a
 
 | Provider | Metadata fields |
 |----------|----------------|
-| AWS EC2 | region, instance, os, status |
+| AWS EC2 | region, instance, os, status, via (only on a host routed through Session Manager) |
 | Azure | region, vm_size, image, status |
 | DigitalOcean | region, size, image, status |
 | GCP | zone, machine, os, status |
@@ -177,14 +177,77 @@ purple provider remove digitalocean # remove provider
 Multi-region sync. AMI names (Amazon Machine Image, the template used to create the instance) resolved for OS metadata. Tags synced (excluding internal `aws:*` tags). SigV4 request signing (AWS's authentication protocol that signs every HTTP request with your credentials).
 
 **Authentication options:**
-- `--profile default` reads `~/.aws/credentials`
+- `--profile default` reads `~/.aws/config` and `~/.aws/credentials`
 - `--token AKID:SECRET` for inline credentials
 - `--token AKID:SECRET:SESSION_TOKEN` when the credentials are temporary
 - Neither flag, in which case purple reads `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` from the environment, plus `AWS_SESSION_TOKEN` when the session needs one
 
-Order of precedence: a profile wins over an inline token, which wins over the environment. The environment is read whenever the profile is empty and the token does not resolve to a key pair, so `purple provider add aws --regions eu-central-1` is a complete setup when your shell already exports credentials. A set profile is used on its own rather than as a first attempt, so a profile that is missing from `~/.aws/credentials` fails the sync instead of falling through to the token or the environment. Clear it with `--profile ""` to get the fallthrough back.
+Order of precedence: a profile wins over an inline token, which wins over the environment. The environment is read whenever the profile is empty and the token does not resolve to a key pair, so `purple provider add aws --regions eu-central-1` is a complete setup when your shell already exports credentials. A set profile is used on its own rather than as a first attempt, so a profile that is missing fails the sync instead of falling through to the token or the environment. Clear it with `--profile ""` to get the fallthrough back.
 
-**Only `~/.aws/credentials` is read.** purple does not parse `~/.aws/config`. A profile declared there as `[profile name]`, which is where IAM Identity Center puts it, is invisible to purple even though `aws --profile name` works fine. Write a key pair into `~/.aws/credentials` or leave the profile empty and export the credentials instead.
+**Both AWS files are read.** `~/.aws/config` and `~/.aws/credentials` are merged per profile name, with the credentials file winning key by key. Named profiles are `[profile name]` in the config file and `[name]` in the credentials file; `default` is bare in both. `AWS_CONFIG_FILE` and `AWS_SHARED_CREDENTIALS_FILE` move either file. Blanking one of those variables means no file rather than the default one.
+
+The key pair is the exception to the key-by-key merge: `aws_access_key_id`, `aws_secret_access_key` and `aws_session_token` come from one file together. Signing an id from one file with a secret from another only ever gets you `SignatureDoesNotMatch`, so purple names the half that is missing instead.
+
+In the TUI the Profile field is a picker. Press `Space` on it and purple lists the profiles it found, marking the ones that assume a role and the ones it will refuse, with the reason. Picking one also fills in that profile's region when Regions is still empty.
+
+**Several accounts under one Organization.** This is the usual AWS shape: one key pair, a role per account. Put the role in `~/.aws/config`:
+
+```ini
+[profile org-prod]
+role_arn = arn:aws:iam::111122223333:role/Admin
+source_profile = base
+region = eu-west-1
+
+[profile org-dev]
+role_arn = arn:aws:iam::444455556666:role/Admin
+source_profile = base
+region = eu-west-1
+```
+
+with the keys in `~/.aws/credentials`:
+
+```ini
+[base]
+aws_access_key_id = AKIA...
+aws_secret_access_key = ...
+```
+
+Then give each account its own purple config:
+
+```bash
+purple provider add aws --label prod --profile org-prod --regions eu-west-1
+purple provider add aws --label dev --profile org-dev --regions eu-west-1
+```
+
+purple walks to the profile that holds the keys and calls `sts:AssumeRole` once per hop, so a `source_profile` that itself assumes a role works too. A profile it reaches through `source_profile` stops at its own keys, the way the AWS CLI does, so a `role_arn` sitting beside those keys is not a further hop. A profile may name itself as its own `source_profile`, which is how you keep static keys and a role in one block; a chain that points back at itself any other way is refused by name. When the credentials doing the assuming are themselves an assumed-role session, the requested duration is capped at one hour, which is what AWS requires.
+
+**What purple does not do for you:** `credential_process`, `credential_source`, `mfa_serial`, `web_identity_token_file` and IAM Identity Center (`sso_session` / `sso_start_url`) profiles are each reported by name rather than guessed at. A sync runs in the background with no terminal, so it cannot run your command, read an instance role, exchange an OIDC token or ask for an MFA code. For any of them, `aws configure export-credentials --profile <name>` gives you a key pair you can paste or export.
+
+Where two sources could both answer, purple follows the AWS CLI's own order. A key pair in `~/.aws/credentials` beats `credential_process`; one in `~/.aws/config` loses to it. Identity Center beats a leftover key pair either way.
+
+An Identity Center profile is reported even when `~/.aws/credentials` still holds the key pair it had before the migration. `aws configure sso` leaves that block in place. The AWS CLI runs its SSO provider first, so those keys usually reach a different account than `aws --profile x` does. Reporting the profile beats syncing the wrong account's instances.
+
+**Session Manager as a transport:** set `--ssm auto` (Session Manager in the TUI form) and purple asks AWS Systems Manager which managed nodes are online, then writes the proxy command AWS documents for each one:
+
+```
+Host aws-worker-eu
+  HostName i-0a1b2c3d4e5f60003
+  ProxyCommand sh -c "aws ssm start-session --target %h --document-name AWS-StartSSHSession --parameters 'portNumber=%p' --profile org-prod --region eu-west-1"
+```
+
+The instance ID becomes the `HostName`, which is what `%h` hands to `--target`. `ssh`, `scp`, `sftp` and the file browser all work unchanged, through a tunnel the instance opens outbound, so no inbound port has to be open and no bastion is needed. An instance with no public or private address at all shows up for the first time, because Session Manager does not need one.
+
+Instances Systems Manager does not report keep their IP address, so nothing that already worked changes. Three modes:
+
+| Mode | What it does |
+|------|--------------|
+| `off` | Default. Hosts connect to their IP address. |
+| `auto` | Ask Systems Manager per region and route only the nodes it reports online. |
+| `always` | Route every instance without asking. For a caller allowed `ssm:StartSession` but not `ssm:DescribeInstanceInformation`. |
+
+Needs the AWS CLI and the [Session Manager plugin](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html) on your PATH, an instance running SSM Agent with the `AmazonSSMManagedInstanceCore` policy plus `ssm:StartSession` on both the instance and the `AWS-StartSSHSession` document. SSH keys still apply: Session Manager is the transport, not the authentication. Setting the mode back to `off` removes the command purple wrote on every host that has an address to fall back to and leaves a `ProxyCommand` you wrote by hand alone. An instance with no address at all keeps its command, because withdrawing it would leave nothing that reaches the host.
+
+The proxy command carries the region and, when one is set, a `--profile`. It passes no credentials of its own, so purple's own token field never reaches the session. With Session Manager on and no profile set, the `aws` CLI falls back to its own credentials and purple says so when you save. A profile name purple cannot quote into that line, one holding a space or a quote, is refused when you save rather than on the next sync.
 
 **Environment variables are captured once, at startup.** A TUI you left open keeps the values it launched with, so refreshed STS credentials only land after a restart. Running `purple sync` from your shell starts a new process and picks up whatever is exported right then.
 

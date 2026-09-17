@@ -35,6 +35,7 @@ purple provider add aws --profile default --regions us-east-1,eu-west-1
 purple provider add aws --token AKID:SECRET --regions us-east-1,eu-west-1
 purple provider add aws --token AKID:SECRET:SESSION_TOKEN --regions us-east-1   # STS session credentials
 purple provider add aws --regions us-east-1                 # credentials from the AWS_* environment variables
+purple provider add aws --profile org-prod --regions eu-west-1 --ssm auto       # route through Session Manager
 purple provider add proxmox --url https://pve:8006 --token user@pam!token=secret
 purple provider add gcp --token /path/to/sa-key.json --project my-project --regions us-central1-a
 purple provider add azure --token /path/to/sp.json --regions SUBSCRIPTION_ID
@@ -67,6 +68,17 @@ purple provider remove digitalocean            # remove ALL DigitalOcean configs
 ```
 
 Labels: lowercase letters, digits and dashes only. Max 32 chars. No leading or trailing dash.
+
+A labeled config gets `<short label>-<label>` as its alias prefix unless you pass `--prefix`, so two accounts never collide on the same host names. The short label is the prefix that provider already uses, which is not always its name: `--label work` on DigitalOcean gives `do-work`, on Proxmox VE `pve-work` and on AWS `aws-work`.
+
+For AWS accounts under an Organization, point each label at a profile that assumes that account's role. See [Cloud Providers](Cloud-Providers#aws-ec2) for the `~/.aws/config` side:
+
+```bash
+purple provider add aws --label prod --profile org-prod --regions eu-west-1
+purple provider add aws --label dev --profile org-dev --regions eu-west-1
+```
+
+Adding a provider that already has a config updates that config in place and keeps the values you leave out. purple says so when it happens. A bare config and a labeled one cannot live side by side, so `--label` is refused while a bare config exists. To end up with two, add the second one from the TUI with `a` in the provider list: it names the existing config first, then opens the form for the new one.
 
 ## Syncing
 

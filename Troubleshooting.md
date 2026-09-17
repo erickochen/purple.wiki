@@ -78,7 +78,7 @@ grep -E 'WARN|ERROR' ~/.purple/purple.log    # anything that needs attention
 Every session writes a banner to the log file with diagnostic context. The banner bypasses level filters: even with `PURPLE_LOG=off` the banner is still written. This guarantees a support bundle always has the environment context.
 
 ```
---- purple v3.27.0 started at 2026-08-26 18:30:00Z ---
+--- purple v3.28.0 started at 2026-09-17 18:30:00Z ---
     os=macos arch=aarch64 config=/Users/you/.ssh/config
     ssh=OpenSSH_9.6p1, LibreSSL 3.3.6
     term=xterm-256color colorterm=truecolor
@@ -185,7 +185,20 @@ purple provider remove <name>
 purple provider add <name> --token <new-token>
 ```
 
-For AWS, check `~/.aws/credentials`. Set `--profile` explicitly in `purple provider add aws` to pin a profile. An access key starting with `ASIA` is a temporary STS credential. Those expire within the hour on most setups, so refresh the session and sync again.
+For AWS, check `~/.aws/config` and `~/.aws/credentials`. Both are read and merged per profile name. Set `--profile` explicitly in `purple provider add aws` to pin one. An access key starting with `ASIA` is a temporary STS credential. Those expire within the hour on most setups, so refresh the session and sync again.
+
+A profile that assumes a role reports what went wrong by name: `Could not assume <role-arn>. AccessDenied: ...` means the trust policy or your permissions, not purple. `Profile 'x' sets role_arn but no source_profile` and `Profile 'x' uses credential_process, which purple does not run` say exactly which line in `~/.aws/config` to look at.
+
+### Session Manager hosts do not connect
+
+A host whose `HostName` is an instance ID reaches AWS through Session Manager. Check in this order:
+
+1. `session-manager-plugin --version` and `aws --version`. Both have to be on the PATH purple starts `ssh` with. A missing plugin fails with `SessionManagerPlugin is not found`.
+2. `TargetNotConnected` means the instance is not a managed node, is in another region or is in another account. The message is identical for all three, so check the region on the `ProxyCommand` line matches the instance.
+3. `ssm:StartSession` has to be allowed on the instance **and** on the `AWS-StartSSHSession` document. A policy that grants only the instance fails with an access denied that names the document.
+4. SSH keys still apply. Session Manager carries the connection, it does not authenticate you.
+
+If the sync itself fails with `Could not list Session Manager nodes in <region>`, your credentials may open sessions but not list nodes. Set Session Manager to `always` to skip the lookup.
 
 ### Provider sync HTTP 429: rate limited
 
