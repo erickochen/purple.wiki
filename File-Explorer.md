@@ -6,6 +6,14 @@ The file explorer is a dual-pane browser. The local pane uses `std::fs::read_dir
 
 File transfer uses `scp -F <config_path>` (secure copy, the standard SSH file transfer tool) under the hood, passing your full SSH config so ProxyJump chains (bastion/jump hosts), identity files (SSH keys) and other directives all apply transparently.
 
+## Hosts that ask for something
+
+The listing runs in the background, so `ssh` has no terminal to ask a question on. A host that takes a password and has no source configured opens the password prompt in the TUI; a host that is not in `known_hosts` yet opens the trust dialog first. Answer it and purple lists the directory again. `Esc` leaves the reason in the remote pane so you can read it.
+
+Choosing **this session only** in the prompt keeps the password in memory until you quit purple. Every later listing, transfer and container command on that host reuses it. So the explorer asks once per host, not once per directory.
+
+A refusal from a jump host on the way there opens no dialog. `ssh` names the hop that refused. Only the target's own refusal is one the explorer can answer. The reason stays in the remote pane either way, so `R` retries once you have sorted it out. See [Password Management](Password-Management) for both dialogs.
+
 ## Sorting
 
 Both panes support three sort modes (cycle with `s`):

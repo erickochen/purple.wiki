@@ -78,7 +78,7 @@ grep -E 'WARN|ERROR' ~/.purple/purple.log    # anything that needs attention
 Every session writes a banner to the log file with diagnostic context. The banner bypasses level filters: even with `PURPLE_LOG=off` the banner is still written. This guarantees a support bundle always has the environment context.
 
 ```
---- purple v3.28.0 started at 2026-09-17 18:30:00Z ---
+--- purple v3.29.0 started at 2026-09-21 18:30:00Z ---
     os=macos arch=aarch64 config=/Users/you/.ssh/config
     ssh=OpenSSH_9.6p1, LibreSSL 3.3.6
     term=xterm-256color colorterm=truecolor
@@ -151,10 +151,33 @@ Look for `[external] tmux new-window failed for <alias> (exit <code>)` or `[exte
 Look for `[purple] container exec queued` or `[purple] cli tunnel start: alias=<alias>` lines and check if the next event ever fires. If purple queues the work but no completion arrives, the underlying `ssh` is blocked. Causes:
 
 - TCP timeout (host unreachable, slow DNS).
-- Server prompting for input outside purple's askpass flow (StrictHostKeyChecking, password fallback).
 - `ProxyJump` chain stalled.
 
 Workaround: open a vanilla `ssh -v <alias>` in another terminal to see the prompt or the hang point.
+
+A password or host key question is not one of the causes. Background runs pass `-o BatchMode=yes` and `-o StrictHostKeyChecking=yes`, so such a question comes back as an error that purple reports or turns into a dialog. See [Password Management](Password-Management).
+
+### A key push or file listing asks for a password
+
+Expected. The host takes a password and has no source configured, so purple asks in the TUI rather than letting `ssh` write a prompt into a screen it is about to paint over. Choose **remember in keychain** to answer once and for good. Choose **this session only** to keep it in memory until you quit.
+
+Look for `[purple] password prompt: open alias=<alias>` in the log. The line right before it says why the host refused.
+
+If you expected a configured source to answer, read the message. It names the source that did not deliver. The fix is on that side: unlock the vault with `bw unlock`, `op signin` or `pass-cli login`. A renamed item or field needs correcting in the host's `# purple:askpass` value instead. See [Password Management](Password-Management).
+
+### A key push or file listing asks to trust a host
+
+Expected on first contact. The host is not in `known_hosts` yet. A background run cannot ask on a terminal, so purple asks in the TUI. `y` records the key, `n` skips the host. Look for `[purple] host key trust: open alias=<alias>`.
+
+The dialog shows no fingerprint because `ssh` prints none under strict checking. Compare the key out of band when the host matters: `ssh-keyscan -t ed25519 <host> | ssh-keygen -lf -` next to what the server operator published.
+
+A host key that **changed** never gets this dialog. That keeps the reset prompt described above, because a changed key means either a reinstall or an interception.
+
+### A host behind a jump host gets no dialog, just a message naming the jump host
+
+Expected. `ssh` authenticates each hop in turn and names the one that refused or that it does not know. When that is the jump host rather than your target, no dialog opens: a password typed for the target would never reach that hop. Trusting a key under the target's name would record the wrong one. Look for `[external] key_push: a hop refused` or `[external] key_push: unknown host key came from a hop` in the log.
+
+The fix is on the jump host's own entry. Give it a password source of its own. You can also connect to it once so its key lands in `known_hosts`.
 
 ### Custom ssh command is ignored
 

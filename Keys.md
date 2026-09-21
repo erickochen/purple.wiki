@@ -53,6 +53,18 @@ For each selected host purple spawns a single `ssh -F <config_path> -T <alias>` 
 
 Per-host outcome is one of `Appended`, `AlreadyPresent` or `Failed(<scrubbed stderr>)`. The picker's toast and sticky status summarise the run.
 
+### Hosts that need an answer first
+
+A push runs in the background, so `ssh` never gets a terminal to ask a question on. Two questions come back to you in the TUI instead, once the run has finished.
+
+A host that takes a password and has no source configured opens the password prompt. Type the password and choose whether to keep it in the OS keychain or only for this session, then purple pushes to that host again. A host that is not in `known_hosts` yet opens the trust dialog first; `y` records its key and the push continues into authentication. A freshly added host asks both, in that order, one decision each.
+
+Hosts that need an answer are asked one at a time, in picker order, so a twelve-host run never stacks twelve dialogs. `Esc` skips a host and moves to the next one. The hosts that already succeeded are reported before the first dialog opens. A question also waits while you are in a form, so a finished run never takes the screen from what you are typing. It opens as soon as you are back on the host list or the file explorer.
+
+Each question remembers the key its own run was pushing, so pushing a second key while one still waits cannot send the wrong key to that host.
+
+A host whose password source is a vault or a custom command gets no prompt: the source answered and the server still refused, so the failure names the source instead. The same holds for a jump host. `ssh` names whichever hop refused or is unknown, so only the target's own answer is one purple can act on. A refusal from the jump host names that host so you know where to look. See [Password Management](Password-Management) for both dialogs in full.
+
 ### Safety rails
 
 The local pubkey is validated before any host is touched:
@@ -66,6 +78,8 @@ The local pubkey is validated before any host is touched:
 ### Cancelling a run
 
 Press `Esc` while the picker is in-flight. The cancel flag is observed before each host's `ssh` spawn, so the worker short-circuits at its next iteration. A toast names the per-host progress at the moment of cancel: `Push cancelled after 3 of 12 host(s). Re-run to finish the rest.`
+
+Esc also kills the `ssh` that is running at that moment, so a host that is slow to answer does not hold the run. Quitting purple during a push does the same, so a stuck host cannot hold the exit either.
 
 ## Activity log
 

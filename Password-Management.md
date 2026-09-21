@@ -10,6 +10,31 @@ When you connect to a host that has a password source configured, purple sets it
 
 When SSH needs a password, it invokes the purple binary as a subprocess. Purple parses the SSH config, finds the `# purple:askpass` comment for that host, retrieves the password from the configured source and prints it to stdout. SSH reads it and authenticates.
 
+## When a host has no password source
+
+Key pushes, remote directory listings, file transfers, container commands and tunnel starts run in the background while the TUI keeps drawing. Those runs have no terminal to prompt on, so purple never lets `ssh` try: it passes `-o BatchMode=yes` when the host has no password source and no password you typed earlier this session. The run then ends at once with `Permission denied` instead of waiting on a prompt you cannot see.
+
+These options reach the `ssh` purple starts. OpenSSH runs a second `ssh` of its own for a `ProxyJump` hop and does not pass them on, so a jump host keeps whatever its own `Host` block says.
+
+For a key push or a remote listing purple asks you instead. A prompt opens in the TUI naming the host, with a toggle that decides where the password goes:
+
+- **remember in keychain** stores it in the OS keychain and writes `# purple:askpass keychain` on the host, so every later connection finds it by itself.
+- **this session only** keeps it in memory until you quit purple. Nothing reaches disk. Every later background operation on that host reuses it, so a file explorer session asks once rather than once per directory.
+
+`Enter` submits, `Tab` moves to the toggle, `Space` flips it and `Esc` skips the host. Selecting several hosts in the push picker gives you one prompt per host that needs one, in picker order.
+
+A host whose source is 1Password, Bitwarden, Proton Pass, pass, the Vault KV secrets engine or a custom command gets no prompt. That source answered and the server still refused, so the source is what needs attention: an unlocked vault, a corrected item or a renamed field. The message names the source.
+
+A refusal that came from a jump host gets no prompt either. `ssh` names the hop that refused. A password typed for the target would never reach that hop, so purple names it and leaves it to you. Give that jump host its own password source and try again.
+
+## Trusting a host on first contact
+
+Background runs also pass `-o StrictHostKeyChecking=yes`, so a host that is not in `known_hosts` yet is refused rather than asked about on a terminal you cannot reach. purple opens a dialog naming the host and asks whether to trust it on this first contact. `y` records the key and continues, `n` skips the host.
+
+The dialog shows no fingerprint. `ssh` prints none under strict checking. Fetching one would mean a second trip to the very host that is asking to be trusted. Compare the key out of band when the host matters.
+
+A host key that **changed** is a different matter and gets no trust dialog. That keeps the existing warning, because a changed key can mean the server was reinstalled or that someone is intercepting the connection.
+
 ## ProxyJump bastion authentication
 
 When you connect through a `ProxyJump` chain, ssh authenticates each hop in turn. Purple inspects the prompt argument SSH passes to askpass (`<user>@<host>'s password:`) to identify which hop is being authenticated, then looks up that host's own `# purple:askpass` source. Each hop can use a different credential source: keychain on the bastion, Vault KV on the target, or any combination.
@@ -23,6 +48,10 @@ Purple checks the prompt text (passed as the first argument by SSH) to avoid res
 ## Retry detection
 
 If the password is wrong, SSH calls ASKPASS again. Purple detects retries using a timestamp marker file at `~/.purple/.askpass_<alias>`. The marker is keyed on the resolved hop alias, so a wrong password on one ProxyJump hop does not block askpass on the next hop. If the marker was created within 60 seconds, purple knows the previous password was rejected. It removes the marker and exits with an error so SSH falls back to the normal interactive password prompt. This prevents infinite loops with wrong passwords. After a successful connection purple clears every `.askpass_*` marker it owns so rapid reconnects are not blocked by stale state.
+
+A background run arms no marker at all. It passes `-o NumberOfPasswordPrompts=1`, so ssh asks once per hop and the loop the marker exists to break cannot form. Keeping it would instead refuse the second `ssh` of a two-step operation, such as the remote home lookup followed by its listing. The interactive path keeps ssh's own three attempts, so it keeps the marker too.
+
+A password you typed in the TUI travels in the environment of that one `ssh` run. It is released only for a hop the prompt names inside the connection's own chain, so a bastion asking on the way there is refused rather than answered.
 
 ## Global defaults
 
