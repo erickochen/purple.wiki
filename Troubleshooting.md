@@ -78,7 +78,7 @@ grep -E 'WARN|ERROR' ~/.purple/purple.log    # anything that needs attention
 Every session writes a banner to the log file with diagnostic context. The banner bypasses level filters: even with `PURPLE_LOG=off` the banner is still written. This guarantees a support bundle always has the environment context.
 
 ```
---- purple v3.29.2 started at 2026-09-22 18:30:00Z ---
+--- purple v3.30.0 started at 2026-09-22 18:30:00Z ---
     os=macos arch=aarch64 config=/Users/you/.ssh/config
     ssh=OpenSSH_9.6p1, LibreSSL 3.3.6
     term=xterm-256color colorterm=truecolor
@@ -478,6 +478,12 @@ The file browser overlay shows the same error inline; the log adds the exact exi
 Look for `[external] remote ls failed: alias=<alias> path=<path> exit=<code> stderr=<...>` or `[external] remote ls spawn failed: alias=<alias> path=<path>: <error>`. The file browser runs `ls` on the remote for every directory you enter. Permission denied and deleted directories produce the first form; the second means the ssh child itself could not start. The overlay shows the same error inline.
 
 ## Snippets
+
+### Snippet says "command not found" but the command works after login
+
+The host shows `exit 127` with a line like `bash: line 1: pm2: command not found`. The snippet runs in a non-interactive shell, the same as `ssh yourhost 'pm2 status'`. In that shell `~/.bashrc` stops before the PATH lines that nvm and similar tools add. You can confirm this from your own terminal: that `ssh` command fails the same way.
+
+Turn on **Interactive shell** for the snippet (`e`, then `Space` on that field) or add it again with `purple snippet add NAME "COMMAND" --interactive`. See [[Command Snippets#interactive-shell|Command Snippets]].
 
 ### Snippet fails on one host out of many
 

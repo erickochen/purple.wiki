@@ -22,7 +22,7 @@ Press `Tab` from the Hosts page to cycle to the Snippets tab (the order is Hosts
 
 With the detail panel open (`v`), the selected snippet shows:
 
-- **Overview**: the description and the snippet's default hosts
+- **Overview**: the description, the snippet's default hosts and whether it runs in an interactive shell
 - **Track record**: a reliability percentage, a trend chart of past runs and the most recent outcome
 - **Command**: the full command with parameters highlighted
 - **Parameters**: each `{{name}}` placeholder and its default
@@ -48,6 +48,14 @@ Hosts are grouped the same way as your host list (by provider, tag or flat), so 
 ### Default hosts
 
 A snippet can remember which hosts it usually targets. In the add or edit form, focus the **Default hosts** field and press `Space` to open the host picker. The next time you run the snippet those hosts come pre-selected. An empty selection clears the defaults.
+
+### Interactive shell
+
+A snippet runs the same way as `ssh yourhost 'command'`: in a non-interactive shell. On Debian and Ubuntu, `~/.bashrc` stops early in that case. Tools that add themselves to your PATH at the bottom of `~/.bashrc`, such as nvm and everything installed with it (`pm2`, `npm`), are then not found. The run ends with exit code 127 and a line like `pm2: command not found`, while the same command works fine once you log in.
+
+To fix this, open the snippet with `e`, focus the **Interactive shell** field and press `Space` to switch it to `yes`. purple then runs the command through your login shell with `-i`, so `~/.bashrc` (or `~/.zshrc`) is loaded just like when you log in. The warnings bash prints when it runs without a terminal are hidden. The command's own output, errors and exit code come through as usual. Anything your startup file prints itself, such as a welcome line, shows up in the output as well.
+
+This applies when the login shell on the host is bash or zsh. On a host with another login shell, such as sh, fish or tcsh, that shell runs the command exactly as it would a plain snippet, so one fleet run can mix them safely. When a snippet without the toggle exits with 127, the output shows a tip that points here.
 
 ## Impact analysis
 
@@ -137,6 +145,7 @@ The CLI provides the same functionality for scripting and automation:
 ```bash
 purple snippet add check-disk "df -h" --description "Check disk usage"
 purple snippet add uptime "uptime"
+purple snippet add pm2-status "pm2 status" --interactive   # load ~/.bashrc first
 purple snippet run check-disk myserver             # run on single host
 purple snippet run check-disk --tag prod           # run on all hosts with tag
 purple snippet run check-disk --all                # run on all hosts
@@ -147,7 +156,7 @@ purple snippet remove check-disk                   # remove a snippet
 
 ## Storage format
 
-Snippets are stored as INI sections with a `command` field, an optional `description` and an optional `hosts` line that holds the default hosts (comma-separated, with commas inside an alias escaped):
+Snippets are stored as INI sections with a `command` field, an optional `description`, an optional `interactive=true` line for the interactive shell and an optional `hosts` line that holds the default hosts (comma-separated, with commas inside an alias escaped):
 
 ```ini
 [check-disk]
@@ -158,6 +167,10 @@ description=Check disk usage
 command=cd /opt/{{app}} && git pull && docker compose up -d {{service:web}}
 description=Pull and roll a service
 hosts=prod-eu1,prod-eu2,aws-api-prod
+
+[pm2-status]
+command=pm2 status
+interactive=true
 ```
 
 The file is written atomically (writes to a temporary file first, sets permissions to owner-only with chmod 600, then renames into place) to prevent corruption if purple crashes mid-write. Snippet names cannot be empty, contain `#`, `[`, `]` or control characters. Commands cannot be empty or contain control characters (tabs are allowed). Run history lives separately in `~/.purple/snippet_runs.json`.
