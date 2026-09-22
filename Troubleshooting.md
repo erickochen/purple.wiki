@@ -78,7 +78,7 @@ grep -E 'WARN|ERROR' ~/.purple/purple.log    # anything that needs attention
 Every session writes a banner to the log file with diagnostic context. The banner bypasses level filters: even with `PURPLE_LOG=off` the banner is still written. This guarantees a support bundle always has the environment context.
 
 ```
---- purple v3.29.0 started at 2026-09-21 18:30:00Z ---
+--- purple v3.29.1 started at 2026-09-22 18:30:00Z ---
     os=macos arch=aarch64 config=/Users/you/.ssh/config
     ssh=OpenSSH_9.6p1, LibreSSL 3.3.6
     term=xterm-256color colorterm=truecolor
@@ -155,7 +155,7 @@ Look for `[purple] container exec queued` or `[purple] cli tunnel start: alias=<
 
 Workaround: open a vanilla `ssh -v <alias>` in another terminal to see the prompt or the hang point.
 
-A password or host key question is not one of the causes. Background runs pass `-o BatchMode=yes` and `-o StrictHostKeyChecking=yes`, so such a question comes back as an error that purple reports or turns into a dialog. See [Password Management](Password-Management).
+A password or host key question is not one of the causes. Background runs pass `-o BatchMode=yes` and `-o StrictHostKeyChecking=yes`, so such a question comes back as an error that purple reports or turns into a dialog. A `ProxyJump` hop runs without those options, because OpenSSH builds its command from `-l`, `-p`, `-J`, `-F` and `-v` alone. It inherits the askpass environment instead, which routes its question to purple rather than to the terminal. See [Password Management](Password-Management).
 
 ### A key push or file listing asks for a password
 
