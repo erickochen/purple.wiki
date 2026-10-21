@@ -78,6 +78,8 @@ Active tunnels are cleaned up automatically when purple exits or panics (via Rus
 
 Tunnels support the same askpass mechanism as regular connections. If a host has a password source configured, purple sets the SSH_ASKPASS environment variables for the tunnel process so it can authenticate automatically.
 
+A host that signs in with a FIDO2 security key and wants its PIN opens a **Security Key** prompt when the tunnel starts. Enter the PIN and purple starts the tunnel again with it. See [Password Management](Password-Management#security-keys-fido2).
+
 ## CLI alternative
 
 The CLI provides the same functionality for scripting:

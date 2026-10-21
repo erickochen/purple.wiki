@@ -14,6 +14,8 @@ Choosing **this session only** in the prompt keeps the password in memory until 
 
 A refusal from a jump host on the way there opens no dialog. `ssh` names the hop that refused. Only the target's own refusal is one the explorer can answer. The reason stays in the remote pane either way, so `R` retries once you have sorted it out. See [Password Management](Password-Management) for both dialogs.
 
+A host that signs in with a FIDO2 security key opens the **Security Key** prompt instead when its key wants a PIN. Each listing and transfer is a new `ssh` connection, so the key blinks for a touch each time. See [Password Management](Password-Management#security-keys-fido2).
+
 ## Sorting
 
 Both panes support three sort modes (cycle with `s`):
@@ -58,15 +60,4 @@ The explorer tracks several pieces of state per session:
 
 ## Performance tip
 
-Each directory navigation opens a new SSH connection to run `ls`. To speed this up, add connection multiplexing (reusing a single SSH connection for multiple operations instead of opening a new one each time) to your SSH config:
-
-```
-Host *
-    ControlMaster auto
-    ControlPath ~/.ssh/sockets/%r@%h-%p
-    ControlPersist 600
-```
-
-This reuses a single connection for file browser navigation. Make sure the sockets directory exists: `mkdir -p ~/.ssh/sockets`.
-
-Note: snippet execution explicitly disables ControlMaster to keep each run isolated from persistent connections.
+Each directory navigation opens a new SSH connection to run `ls`. Listings run with `ControlMaster=no` and `ControlPath=none`, the same as snippets, so each one stays isolated from persistent connections and multiplexing settings in your config do not apply to them.

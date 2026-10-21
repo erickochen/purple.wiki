@@ -29,6 +29,25 @@ A host whose source is 1Password, Bitwarden, Proton Pass, pass, the Vault KV sec
 
 A refusal that came from a jump host gets no prompt either. `ssh` names the hop that refused. A password typed for the target would never reach that hop, so purple names it and leaves it to you. Give that jump host its own password source and try again. A host reaching its bastion through `ProxyCommand` is read the same way as one using `ProxyJump`.
 
+## Security keys (FIDO2)
+
+A host that signs in with a FIDO2 security key may want the key's PIN. A YubiKey holding an `ed25519-sk` or `ecdsa-sk` key is the common case. A terminal connect asks for the PIN on the terminal. When that host also has a password source, the PIN prompt reaches purple instead of `ssh`. purple then asks for the PIN on the terminal itself.
+
+A tunnel start, a file explorer listing and a key push run in the background. When one of them needs a PIN, purple opens a **Security Key** prompt in the TUI that names the host and the key file. `Enter` submits, `Esc` cancels. Touch the key when it blinks: every new `ssh` connection needs a touch on a key that requires user presence, which is the default for `-sk` keys.
+
+purple keeps the PIN in memory per key file until you quit. It never writes the PIN to disk or to the keychain. Like a typed password, it travels in the environment of each `ssh` run, never in its arguments.
+
+A wrong PIN costs one attempt on the key. A YubiKey locks after three wrong PINs in a row until you replug it and blocks FIDO2 after eight, so purple never tries a PIN on its own:
+
+- A PIN you type goes out once, with the operation that asked for it. Other runs only reuse it after that run proved it right.
+- When the key refuses, purple drops the PIN, reopens the prompt and says why. No later run hands that PIN out again.
+- One `ssh` gets the PIN at most once, even when it offers the key twice (the key plus its certificate).
+- Runs on several hosts that share a key get its PIN at least two seconds apart. A wrong PIN fails before the key asks for a touch, so when one host finds the PIN wrong, the others hold it back.
+
+Container commands and snippets reuse a PIN you already entered through a tunnel, a listing or a key push. They cannot ask for one themselves, so a container listing says the host needs a PIN.
+
+purple never answers a PIN prompt with a password. Handing out a PIN needs OpenSSH 8.5 or newer: from that release on, a server cannot send a prompt that reads like a PIN prompt.
+
 ## Trusting a host on first contact
 
 Background runs also pass `-o StrictHostKeyChecking=yes`, so a host that is not in `known_hosts` yet is refused rather than asked about on a terminal you cannot reach. purple opens a dialog naming the host and asks whether to trust it on this first contact. `y` records the key and continues, `n` skips the host.
@@ -56,6 +75,8 @@ That limit comes from SSH, not from purple. ssh authenticates each hop in turn a
 ## Prompt filtering
 
 Purple checks the prompt text (passed as the first argument by SSH) to avoid responding to the wrong prompts. It skips key passphrase prompts (when SSH asks for the password to decrypt a private key, which is different from a server password) and host key verification prompts ("yes/no", when connecting to a server for the first time) by exiting with an error, which makes SSH fall back to interactive input.
+
+A security key PIN prompt never gets a password; see [Security keys (FIDO2)](#security-keys-fido2). A notice asking you to touch a security key gets no answer and starts no password lookup.
 
 ## Retry detection
 

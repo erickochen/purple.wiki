@@ -78,7 +78,7 @@ grep -E 'WARN|ERROR' ~/.purple/purple.log    # anything that needs attention
 Every session writes a banner to the log file with diagnostic context. The banner bypasses level filters: even with `PURPLE_LOG=off` the banner is still written. This guarantees a support bundle always has the environment context.
 
 ```
---- purple v3.30.0 started at 2026-09-22 18:30:00Z ---
+--- purple v3.31.0 started at 2026-10-21 18:30:00Z ---
     os=macos arch=aarch64 config=/Users/you/.ssh/config
     ssh=OpenSSH_9.6p1, LibreSSL 3.3.6
     term=xterm-256color colorterm=truecolor
@@ -172,6 +172,14 @@ Expected on first contact. The host is not in `known_hosts` yet. A background ru
 The dialog shows no fingerprint because `ssh` prints none under strict checking. Compare the key out of band when the host matters: `ssh-keyscan -t ed25519 <host> | ssh-keygen -lf -` next to what the server operator published.
 
 A host key that **changed** never gets this dialog. That keeps the reset prompt described above, because a changed key means either a reinstall or an interception.
+
+### A tunnel, file listing or key push asks for a security key PIN
+
+Expected for a host that signs in with a FIDO2 key holding a PIN. The run has no terminal, so purple asks in the TUI. Look for `[purple] security key: PIN requested alias=<alias>` and `[purple] security key: PIN prompt open` in the log.
+
+When the prompt reopens with a message that the key refused, the PIN was wrong or the key did not answer. `[purple] security key: refusal recorded for <key> reason=<reason>` names which. After three wrong PINs in a row a YubiKey needs a replug before it takes another one. `ykman fido info` shows the attempts left.
+
+No prompt at all on OpenSSH older than 8.5 is expected too: purple hands out no PIN there. `[purple] security key: PIN hand-out allowed=false` in the log confirms it. Upgrade OpenSSH, on macOS for example with `brew install openssh`. A connect from the host list still works: there `ssh` asks for the PIN in your terminal.
 
 ### A host behind a jump host gets no dialog, just a message naming the jump host
 
@@ -403,6 +411,10 @@ sudo usermod -aG docker <user>     # add to group
 ```
 
 For Podman, rootless mode does not need a group; check that `podman info` works as the SSH user.
+
+### Container list says the host signs in with a security key PIN
+
+The SSH login for that host needs the PIN of a FIDO2 security key. A container call cannot ask for one. Enter the PIN once from the file explorer (`F`) or a tunnel start, then refresh. Container calls reuse it for the rest of the session. See [Password Management](Password-Management#security-keys-fido2).
 
 ### Container daemon not running
 
@@ -682,6 +694,7 @@ When a category moves, existing files are copied on the first run. A failed copy
 | `~/.purple/key_activity.json` | state | Per-key SSH connection activity log (90-day retention) | Safe to delete. Keys-tab sparkline resets |
 | `~/.purple/snippet_runs.json` | state | Per-snippet run ledger | Safe to delete. Reliability history resets |
 | `~/.purple/.askpass_<alias>` | state | Askpass retry markers (60s lifetime, cleared after a successful connect) | Safe to delete |
+| `~/.purple/.askpass_pin.*` | state | Security key PIN requests, hand-outs and refusals. Never the PIN itself | Safe to delete |
 | `~/.purple/mcp-audit.log` | state | MCP server audit log | Tail or rotate as needed |
 | `~/.purple/purple.log` | state | This log file | `purple logs --clear` |
 | `~/.purple/container_cache.jsonl` | cache | Last-seen container list per host | Safe to delete. Will refetch on next visit |
@@ -691,7 +704,7 @@ When a category moves, existing files are copied on the first run. A failed copy
 
 By design, the log file never contains:
 
-- API tokens, Vault tokens, SSH passwords. The `[external] Password retrieval failed` lines never include the retrieved value.
+- API tokens, Vault tokens, SSH passwords and security key PINs. The `[external] Password retrieval failed` lines never include the retrieved value.
 - Vault stderr is scrubbed before logging: any line containing "token", "secret", "x-vault-", "cookie" or "authorization" is filtered.
 - Clipboard contents. The `Copied <name>` toast never includes the data.
 - Snippet stdout. Only metadata (host, exit code, lines emitted) appears in the log; the actual output is shown in the TUI overlay and discarded when you close it.
