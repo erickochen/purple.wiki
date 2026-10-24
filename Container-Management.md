@@ -102,6 +102,8 @@ else echo '##purple:none##'; fi
 
 Container output is parsed as NDJSON. MOTD banners and blank lines are silently skipped. Subsequent refreshes reuse the cached runtime and call `docker ps -a --format '{{json .}}'` directly. The version sub-call is suffixed with `|| true` so its failure cannot mask a `docker ps` error.
 
+Every listing command runs through `/bin/sh` (`exec /bin/sh -c '...'`), so the login shell on the host never parses it.
+
 ## Caching
 
 Three caches keep the tab responsive:
@@ -112,7 +114,7 @@ Three caches keep the tab responsive:
 
 ## Requirements
 
-The SSH user must be able to run `docker` or `podman` (membership of the `docker` group is enough). No root, no special permissions. Nothing is installed on the remote host.
+The SSH user must be able to run `docker` or `podman` (membership of the `docker` group is enough). No root, no special permissions. Nothing is installed on the remote host. The login shell can be bash, zsh, fish or tcsh.
 
 ## Works through
 
