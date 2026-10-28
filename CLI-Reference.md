@@ -7,6 +7,7 @@ purple                              # launch the TUI
 purple myserver                     # connect if exact match, otherwise open TUI with search
 purple -c myserver                  # direct connect (skip the TUI)
 purple --config ~/other/ssh_config  # use alternate config file
+purple tunnel list --config ~/x     # --config also works after a subcommand
 purple --list                       # list all configured hosts
 purple update                       # self-update to latest version
 purple whats-new                    # print release notes since your last-seen version
@@ -16,6 +17,8 @@ purple --completions zsh            # generate shell completions (bash, zsh, fis
 purple --demo                       # launch with built-in demo data
 purple --theme "Catppuccin Mocha"   # launch with a specific theme (session only)
 ```
+
+Without `--config`, purple reads the file named by `PURPLE_SSH_CONFIG`, then `ssh_config` in the preferences file, then `~/.ssh/config`. See [[Getting Started#using-an-alternate-config|Getting Started]].
 
 ## Host management
 
@@ -181,6 +184,7 @@ Pass `--verbose` to any command to enable debug-level logging. Or set `PURPLE_LO
 |----------|--------|
 | `PURPLE_LOG` | Log level: trace, debug, info, warn, error or off. Wins over `--verbose` |
 | `PURPLE_SSH_COMMAND` | Program that runs interactive logins instead of `ssh`, e.g. `kitten ssh`. Wins over the `ssh_command` preference |
+| `PURPLE_SSH_CONFIG` | SSH config file purple reads and writes. Wins over the `ssh_config` preference, `--config` wins over it |
 | `PURPLE_TOKEN` | Provider API token for `purple provider add` when you do not want it on the command line |
 | `PURPLE_CONFIG_DIR`, `PURPLE_DATA_DIR`, `PURPLE_STATE_DIR`, `PURPLE_CACHE_DIR` | Directory for that category of purple files, used as given (a leading `~/` expands to your home). Wins over the XDG variables |
 | `XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_STATE_HOME`, `XDG_CACHE_HOME` | Base directory for that category; purple uses the `purple` subdirectory. Must be absolute. Unset means `~/.purple` |

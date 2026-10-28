@@ -100,9 +100,29 @@ Check it works: connect with `Enter`. With `purple --verbose` the log shows `ssh
 
 ## Using an alternate config
 
-```bash
-purple --config ~/other/ssh_config
+purple reads `~/.ssh/config` by default. To have it manage a separate file, set the path in one of three ways. The first one that is set wins:
+
+1. `--config <path>` on the command line, before or after a subcommand: `purple --config ~/other/ssh_config` or `purple tunnel list --config ~/other/ssh_config`
+2. `PURPLE_SSH_CONFIG=<path>` in the environment
+3. `ssh_config=<path>` in the preferences file (`~/.purple/preferences` by default)
+
 ```
+ssh_config=~/.ssh/purple_config
+```
+
+Use an absolute path or one that starts with `~/`. The MCP server reads the same setting, so its client config needs no `--config` either.
+
+To keep plain `ssh` aware of those hosts, add an `Include` line at the top of `~/.ssh/config`, before any `Host` or `Match` block. Below a `Host` block the line only applies to that host.
+
+```
+Include ~/.ssh/purple_config
+```
+
+purple passes `-F <file>` to ssh. ssh then reads only that file. Settings in `~/.ssh/config` do not apply to connections purple starts. Add your first host. Then put settings those connections need, such as `ServerAliveInterval`, in a `Host *` block at the end of the purple file. purple adds later hosts above that block. A `Host *` block with no host above it stays on top. Its values then win over every host's own. ssh uses the first value it finds for each setting. With the `Include` at the top of `~/.ssh/config`, this block applies to plain `ssh` too, ahead of the hosts in `~/.ssh/config`. Keep only settings there that you want everywhere.
+
+A relative `Include` inside the purple file resolves from `~/.ssh`, the same way ssh reads it.
+
+When the configured file does not exist yet, purple says so at startup. The notice names where the path came from, for example `SSH config not found at /home/you/.ssh/purple_config (from preference ssh_config)`. purple creates the file and its folder when you add the first host.
 
 ## Where purple keeps its files
 

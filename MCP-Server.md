@@ -18,6 +18,8 @@ With a custom SSH config:
 purple --config ~/other/ssh_config mcp
 ```
 
+Or set `ssh_config=~/other/ssh_config` in the preferences file once and drop the flag from the client config.
+
 ### Safety flags
 
 | Flag | Effect |
@@ -110,7 +112,7 @@ For read-only mode, add the flag:
 
 ### Custom SSH config path
 
-If you use a non-default SSH config, pass `--config` before `mcp`:
+If you use a non-default SSH config, pass `--config`. Setting `ssh_config` in the preferences file makes that argument unnecessary:
 
 ```json
 {
@@ -165,7 +167,7 @@ What the AI client sends and receives:
 
 ```
 → {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"claude","version":"1.0"}}}
-← {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"purple","version":"3.31.1"}}}
+← {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"purple","version":"3.32.0"}}}
 
 → {"jsonrpc":"2.0","method":"notifications/initialized"}
 (no response)

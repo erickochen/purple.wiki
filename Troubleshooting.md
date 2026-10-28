@@ -78,7 +78,7 @@ grep -E 'WARN|ERROR' ~/.purple/purple.log    # anything that needs attention
 Every session writes a banner to the log file with diagnostic context. The banner bypasses level filters: even with `PURPLE_LOG=off` the banner is still written. This guarantees a support bundle always has the environment context.
 
 ```
---- purple v3.31.1 started at 2026-10-24 18:30:00Z ---
+--- purple v3.32.0 started at 2026-10-28 18:30:00Z ---
     os=macos arch=aarch64 config=/Users/you/.ssh/config
     ssh=OpenSSH_9.6p1, LibreSSL 3.3.6
     term=xterm-256color colorterm=truecolor
@@ -581,6 +581,12 @@ If the debug line is there but no warn follows, the write succeeded. If both are
 
 Other state files follow the same pattern on failure: `[config] Failed to save connection history: <error>` (history.tsv), `[purple] failed to save recents: <error>` (recents.json), `[config] snippet_runs flush failed: <error>` (snippet_runs.json) and `[config] failed to save sync_history.tsv at <path>: <error>`.
 
+### purple reads the wrong SSH config
+
+Run with `PURPLE_LOG=debug` and look for `[purple] ssh config from <source>: <path>`. The source is `--config`, `PURPLE_SSH_CONFIG` or `preference ssh_config`, highest first. No such line means purple read the default `~/.ssh/config`. The startup banner shows the path either way.
+
+When the configured file does not exist, purple logs `[config] SSH config not found at <path> (from <source>). purple creates it when you add a host.` and shows the same text as a toast. Fix the value where the source says it is set.
+
 ### SSH config write failed
 
 Look for `[purple] SSH config write failed: <path>: <error>` or `[purple] Atomic write failed: <path>: <error>`. Causes:
@@ -682,7 +688,7 @@ When a category moves, existing files are copied on the first run. A failed copy
 | File | Category | Purpose | Recovery |
 |------|----------|---------|----------|
 | `~/.ssh/config` | | Source of truth for hosts | Backups at `~/.ssh/config.bak.<timestamp>` (5 most recent) |
-| `~/.purple/preferences` | config | UI preferences (sort, theme, view, askpass default, ssh_command) | Delete to reset to defaults |
+| `~/.purple/preferences` | config | UI preferences (sort, theme, view, askpass default, ssh_command, ssh_config) | Delete to reset to defaults |
 | `~/.purple/providers` | config | Cloud provider configurations | Backups not kept. Re-add via `purple provider add` |
 | `~/.purple/snippets` | config | Saved snippets (INI format) | Recreate via TUI or `purple snippet add` |
 | `~/.purple/themes/*.toml` | config | Custom themes | User-managed, not autosaved |

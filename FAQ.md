@@ -159,6 +159,10 @@ Any terminal that supports ANSI escape codes. Developed and tested primarily on 
 
 Yes. Put `env PURPLE_SSH_COMMAND=kitten ssh` in `kitty.conf` (kitty only) or `ssh_command=kitten ssh` in `~/.purple/preferences` (everywhere). Any wrapper that takes ssh arguments works. Steps and details in [[Getting Started#using-a-different-ssh-command|Getting Started]].
 
+### Can purple use its own SSH config file?
+
+Yes. Put `ssh_config=~/.ssh/purple_config` in `~/.purple/preferences` or set `PURPLE_SSH_CONFIG`. Add `Include ~/.ssh/purple_config` at the top of `~/.ssh/config` so plain `ssh` still sees those hosts. ssh reads only that file for connections purple starts, so settings those connections need go in a `Host *` block at the end of the purple file, below at least one host. Steps and details in [[Getting Started#using-an-alternate-config|Getting Started]].
+
 ### Does purple work with Teleport?
 
 Yes, as a provider. Log in with `tsh login`, add Teleport in the provider list (`S`) or with `purple provider add teleport --user root` and sync. Every node from `tsh ls` shows up as a host that connects through the Teleport proxy. Steps in [[Cloud Providers#teleport|Cloud Providers]].
