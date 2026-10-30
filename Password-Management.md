@@ -54,6 +54,8 @@ Background runs also pass `-o StrictHostKeyChecking=yes`, so a host that is not 
 
 The dialog shows no fingerprint. `ssh` prints none under strict checking. Fetching one would mean a second trip to the very host that is asking to be trusted. Compare the key out of band when the host matters.
 
+A terminal connect to a host with a password source asks just like plain `ssh` does. purple shows the fingerprint question on the terminal. Type `yes` or paste the full fingerprint to trust the host. Anything else counts as no.
+
 A host key that **changed** is a different matter and gets no trust dialog. That keeps the existing warning, because a changed key can mean the server was reinstalled or that someone is intercepting the connection.
 
 ## Bastion authentication
@@ -74,7 +76,7 @@ That limit comes from SSH, not from purple. ssh authenticates each hop in turn a
 
 ## Prompt filtering
 
-Purple checks the prompt text (passed as the first argument by SSH) to avoid responding to the wrong prompts. It skips key passphrase prompts (when SSH asks for the password to decrypt a private key, which is different from a server password) and host key verification prompts ("yes/no", when connecting to a server for the first time) by exiting with an error, which makes SSH fall back to interactive input.
+Purple checks the prompt text (passed as the first argument by SSH) to avoid responding to the wrong prompts. A key passphrase prompt (when SSH asks for the password to decrypt a private key, which is different from a server password) gets no answer, so SSH moves on to the next key. A host key question never gets a password: purple asks it on the terminal, see [Trusting a host on first contact](#trusting-a-host-on-first-contact). Any other yes/no question gets no answer. Neither does a permission question such as `ControlMaster=ask` or `AddKeysToAgent=ask`, so it never waits on a terminal that a session is using.
 
 A security key PIN prompt never gets a password; see [Security keys (FIDO2)](#security-keys-fido2). A notice asking you to touch a security key gets no answer and starts no password lookup.
 
