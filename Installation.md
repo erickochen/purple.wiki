@@ -4,7 +4,13 @@
 curl -fsSL getpurple.sh | sh
 ```
 
-Works on macOS and Linux. Downloads the latest release, verifies the checksum and installs the binary.
+Works on macOS and Linux. Downloads the latest release, verifies the checksum and installs the binary. The installer does not call the GitHub API, so it also works on networks where many people share one IP address.
+
+To install a specific release, set `PURPLE_VERSION` (with or without the leading `v`):
+
+```bash
+curl -fsSL getpurple.sh | PURPLE_VERSION=1.2.3 sh
+```
 
 ## Homebrew (macOS)
 

@@ -2,7 +2,7 @@
 
 > The canonical version of this policy lives at [PRIVACY.md](https://github.com/erickochen/purple/blob/master/PRIVACY.md) in the source repository. This wiki page mirrors it for discoverability.
 
-Last updated: 2026-05-18
+Last updated: 2026-10-31
 
 purple is an open-source SSH manager published by Eric Kochen as an individual. This policy covers the binary, the MCP server (`purple mcp`) and the Claude Desktop Extension (`.mcpb`).
 
@@ -26,9 +26,9 @@ purple does not share data with anyone. When invoked through an MCP client (for 
 
 Outbound HTTPS only in these cases:
 
-- TUI startup: background version check to `api.github.com` (cached 1h in `~/.purple/last_version_check`). The MCP server and `.mcpb` bundle skip this check.
+- TUI startup: background version check to `api.github.com` (or `github.com/erickochen/purple/releases/latest` when the API refuses), cached 1h in `~/.purple/last_version_check`. The MCP server and `.mcpb` bundle skip this check.
 - `purple sync`: cloud APIs you configured (18 providers including AWS, GCP, Azure, Hetzner, Proxmox, OCI, NetBox) plus the local `tsh` CLI for Teleport.
-- `purple update`: `api.github.com` and `github.com/erickochen/purple/releases/download/`.
+- `purple update`: `api.github.com` (or `github.com/erickochen/purple/releases/latest` when the API refuses) and `github.com/erickochen/purple/releases/download/`.
 - `purple vault sign`: your HashiCorp Vault server.
 - SSH connections you trigger from the TUI or via `run_command` and `list_containers`.
 
