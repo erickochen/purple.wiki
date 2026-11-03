@@ -12,9 +12,9 @@ Press `?` on any screen in the TUI to see context-sensitive help.
 | `Esc` | Clear group filter or multi-select. Cancels only, never quits. First idle press surfaces a one-shot toast pointing to `q` |
 | `a` | Add new host |
 | `A` | Add pattern |
-| `e` | Edit selected host or pattern |
-| `d` | Delete selected host or pattern |
-| `c` | Clone host or pattern |
+| `e` | Edit selected host or pattern. Match blocks are read-only |
+| `d` | Delete selected host or pattern. Match blocks are read-only |
+| `c` | Clone host or pattern. Match blocks are read-only |
 | `y` | Copy SSH command |
 | `x` | Export config block to clipboard |
 | `/` | Search and filter |

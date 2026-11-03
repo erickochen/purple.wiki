@@ -52,7 +52,7 @@ See [[Getting Started]] for a walkthrough.
 | **[[SSH Tunnels]]** | Dedicated Tunnels page (`Tab` from Hosts) with live throughput, channel events and per-client roster. LocalForward, RemoteForward, DynamicForward. TUI and CLI |
 | **[[Keys]]** | Dedicated Keys page (`Shift+Tab` from Hosts, or cycle through Tunnels -> Containers with `Tab`) listing every SSH key in `~/.ssh/` with strength score, randomart fingerprint, encryption status and per-key activity sparkline. Press `p` to push the highlighted key to multiple hosts at once. Vault-managed hosts skip automatically. Vault SSH cert TTL strip at the top |
 | **[[Tags and Search]]** | User tags, provider tags, substring and exact filtering |
-| **[[Host Patterns]]** | Manage SSH wildcard patterns (`Host *.example.com`) from the TUI |
+| **[[Host Patterns]]** | Manage SSH wildcard patterns (`Host *.example.com`) from the TUI and see what every `Match` block does for each host |
 | **[[MCP Server]]** | AI agent integration via Model Context Protocol. Claude Code, Cursor and other MCP clients |
 | **[[Whats New]]** | Sticky toast and overlay summarising releases since you last opened. Press `n` to reopen |
 | **Round-trip fidelity** | Comments, indentation, unknown directives, CRLF and Include files all preserved |
@@ -62,7 +62,7 @@ See [[Getting Started]] for a walkthrough.
 
 - **Bulk import** from hosts files or `~/.ssh/known_hosts` (press `I`)
 - **SSH key list overlay** Press `K` on the Host List for the legacy read-only key list. The dedicated [[Keys]] tab (`Tab` from Hosts) is the multi-action surface: per-key strength, randomart, activity sparkline, linked-hosts panel and multi-host push
-- **Detail panel** Split-pane view with connection info, activity sparkline, tags, metadata, inherited pattern directives (press `v`)
+- **Detail panel** Split-pane view with connection info, activity sparkline, tags, metadata, inherited pattern directives and Match blocks (press `v`)
 - **Health status** TCP ping with RTT measurement. Status dot (green/amber/red) and response time per host. Auto-ping on startup. Results stay visible and the detail panel shows when each host was last checked. Selecting a host whose result is older than 2 minutes triggers a silent re-ping in the background. Sort by status (`s`), filter unreachable only (`!`). Press `p` / `P` to refresh
 - **Clipboard** Copy SSH command (`y`) or config block (`x`)
 - **Atomic writes** Temp file, chmod 600, rename. Automatic backups (last 5)

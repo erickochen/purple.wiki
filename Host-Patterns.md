@@ -115,6 +115,26 @@ purple detects this and warns you:
 
 The fix is to exclude the jump host from the pattern using negation: `Host * !gateway`.
 
+## Match blocks
+
+`Match` blocks apply settings when conditions hold, for example `Match host *.prod user root`. purple lists them in a **Match blocks** group below the patterns. Each row shows the conditions as written.
+
+Select a row and press `v`. The detail panel shows the conditions, the directives grouped by category, **MATCHES** (hosts the block certainly applies to) and **MAY MATCH** (hosts where purple cannot tell). Match blocks are read-only in the TUI: `e`, `d` and `c` explain that you edit them in your config file. purple never rewrites them.
+
+On a host, the detail panel shows a **MATCH BLOCK** card for every block that applies or may apply, one line per condition:
+
+| Verdict | Meaning |
+|---------|---------|
+| `yes` | The config file alone proves it |
+| `not checked here` | It depends on your machine, your network or the ssh command line |
+| `runs a command, not checked here` | An `exec` condition. purple never runs it |
+
+purple checks `all`, `originalhost`, `host` and `user` from the file. `host` compares against the HostName known at that point in the file with `%h` filled in. Without a HostName it compares against the alias. Host names compare without regard to case, as ssh does. `user` needs a User set above the block. Everything else is not checked, `final` and `canonical` included, because ssh only reads those blocks in a later pass. A block with a condition that is certainly false does not show on that host.
+
+Settings from a block where every condition is `yes` are inherited the same way pattern settings are. The edit form shows them as placeholders with `Match <conditions>` as the source. A block that may apply shows its settings dimmed with the note `Applies only when every criterion matches.` The host itself shows the settings ssh uses when that condition fails. When a block that applies sits above the host and sets the same HostName, User, Port, ProxyJump or ProxyCommand as the host, the card notes that the block wins. ssh keeps the first value it reads.
+
+`ssh -G <alias>` prints the configuration ssh really uses, every Match condition included. It also runs any `exec` command in your config.
+
 ## How patterns work in SSH
 
 SSH processes `Host` blocks in config order (first match wins for each directive). A wildcard block like `Host *` applies to every connection, but only for directives not already set by an earlier, more specific block.
