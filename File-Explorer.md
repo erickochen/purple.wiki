@@ -2,7 +2,7 @@ Press `F` on any host to open a split-screen file explorer. Your local filesyste
 
 ## How it works
 
-The file explorer is a dual-pane browser. The local pane uses `std::fs::read_dir()` to list entries. The remote pane runs `ls -lhAL` over SSH and parses the output to extract file names, sizes, permissions and modification dates. The `-A` flag shows hidden files (dotfiles) except `.` and `..`. The `-L` flag dereferences symlinks (symbolic links, shortcuts to other files) so their target type is shown directly (broken symlinks are omitted since they cannot be transferred). The `-h` flag shows human-readable file sizes (e.g. `4.0M` instead of `4194304`).
+The file explorer is a dual-pane browser. The local pane uses `std::fs::read_dir()` to list entries. The remote pane runs `ls -lnhAL` over SSH and parses the output to extract file names, sizes, permissions and modification dates. The `-n` flag prints the owner and group as numbers, so names with spaces (common with LDAP or Active Directory) cannot shift the columns. `QUOTING_STYLE=literal` and `TIME_STYLE=locale` keep GNU `ls` on one name and date format, whatever the remote shell exports. The `-A` flag shows hidden files (dotfiles) except `.` and `..`. The `-L` flag dereferences symlinks (symbolic links, shortcuts to other files) so their target type is shown directly (broken symlinks are omitted since they cannot be transferred). The `-h` flag shows human-readable file sizes (e.g. `4.0M` instead of `4194304`).
 
 File transfer uses `scp -F <config_path>` (secure copy, the standard SSH file transfer tool) under the hood, passing your full SSH config so ProxyJump chains (bastion/jump hosts), identity files (SSH keys) and other directives all apply transparently.
 
