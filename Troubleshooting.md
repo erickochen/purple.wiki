@@ -78,7 +78,7 @@ grep -E 'WARN|ERROR' ~/.purple/purple.log    # anything that needs attention
 Every session writes a banner to the log file with diagnostic context. The banner bypasses level filters: even with `PURPLE_LOG=off` the banner is still written. This guarantees a support bundle always has the environment context.
 
 ```
---- purple v3.34.1 started at 2026-11-03 18:30:00Z ---
+--- purple v3.34.2 started at 2026-11-04 18:30:00Z ---
     os=macos arch=aarch64 config=/Users/you/.ssh/config
     ssh=OpenSSH_9.6p1, LibreSSL 3.3.6
     term=xterm-256color colorterm=truecolor
@@ -484,6 +484,8 @@ Common failure modes:
 - Remote disk full.
 
 The file browser overlay shows the same error inline; the log adds the exact exit code so you can correlate with `man scp` exit semantics for your platform.
+
+`subsystem request failed` means the host has no SFTP subsystem while your `scp` uses SFTP, the default on recent OpenSSH. Install `sftp-server` on the host to fix it.
 
 ### Remote directory listing fails
 

@@ -6,6 +6,8 @@ The file explorer is a dual-pane browser. The local pane uses `std::fs::read_dir
 
 File transfer uses `scp -F <config_path>` (secure copy, the standard SSH file transfer tool) under the hood, passing your full SSH config so ProxyJump chains (bastion/jump hosts), identity files (SSH keys) and other directives all apply transparently.
 
+`scp` runs with the protocol your OpenSSH client uses by default: SFTP or the older scp protocol. purple asks `scp` which one that is and escapes remote paths to match, so names with spaces, quotes, `$` or `*` transfer as they are. If `scp` does not say, an upload to a folder with such characters in its name stops with a message. Plain folder names work as usual.
+
 ## Hosts that ask for something
 
 The listing runs in the background, so `ssh` has no terminal to ask a question on. A host that takes a password and has no source configured opens the password prompt in the TUI; a host that is not in `known_hosts` yet opens the trust dialog first. Answer it and purple lists the directory again. `Esc` leaves the reason in the remote pane so you can read it.
