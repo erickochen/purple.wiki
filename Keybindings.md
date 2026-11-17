@@ -7,8 +7,9 @@ Press `?` on any screen in the TUI to see context-sensitive help.
 | `j` / `k` | Navigate down and up. Wraps around at the top and bottom, like the other tabs |
 | `PgDn` / `PgUp` | Page down / up. Wraps at the edges |
 | `Enter` | Connect to selected host |
-| `Tab` | Cycle to next top tab (Hosts -> Tunnels -> Containers -> Keys -> Hosts) |
-| `Shift+Tab` | Cycle to previous top tab (Hosts -> Keys -> Containers -> Tunnels -> Hosts) |
+| `Tab` | Cycle to next top tab (Hosts -> Tunnels -> Containers -> Snippets -> Keys -> AI -> Hosts) |
+| `Shift+Tab` | Cycle to previous top tab (Hosts -> AI -> Keys -> Snippets -> Containers -> Tunnels -> Hosts) |
+| `W` | Answer an AI call that waits for your yes or no. Works on every top tab. See [[MCP Server]] |
 | `Esc` | Clear group filter or multi-select. Cancels only, never quits. First idle press surfaces a one-shot toast pointing to `q` |
 | `a` | Add new host |
 | `A` | Add pattern |
@@ -157,7 +158,7 @@ Reachable from the Host List with `T`. Manages tunnel directives for the selecte
 
 ## Snippets Tab
 
-`Tab` from the Host List cycles to the Snippets tab (Hosts, Tunnels, Containers, Snippets, Keys). It lists every snippet with an animated detail panel showing the command, parameters, an impact verdict and a track record.
+`Tab` from the Host List cycles to the Snippets tab (Hosts, Tunnels, Containers, Snippets, Keys, AI). It lists every snippet with an animated detail panel showing the command, parameters, an impact verdict and a track record.
 
 | Key | Action |
 |-----|--------|
@@ -329,7 +330,7 @@ The original per-host container overlay is still available with `C` on the Host 
 
 ## Keys Tab
 
-Reachable from the Host List with `Tab` (cycles Hosts -> Tunnels -> Containers -> Keys). Lists every SSH key found in `~/.ssh/` with strength score, randomart fingerprint, encryption status, agent-loaded status, last-touch and a per-key activity sparkline. A Vault SSH cert TTL strip renders at the top when any host has a Vault SSH role configured. The linked-hosts panel below the hero lists every host that references the highlighted key.
+Reachable from the Host List with `Tab` (cycles Hosts -> Tunnels -> Containers -> Snippets -> Keys -> AI). Lists every SSH key found in `~/.ssh/` with strength score, randomart fingerprint, encryption status, agent-loaded status, last-touch and a per-key activity sparkline. A Vault SSH cert TTL strip renders at the top when any host has a Vault SSH role configured. The linked-hosts panel below the hero lists every host that references the highlighted key.
 
 | Key | Action |
 |-----|--------|
@@ -359,6 +360,63 @@ Reachable from the Host List with `Tab` (cycles Hosts -> Tunnels -> Containers -
 | `Enter` | Copy the highlighted match and exit search |
 | `Tab` / `Shift+Tab` | Exit search and cycle top tabs |
 | `Esc` | Close search |
+
+## AI Tab
+
+The last top tab (Hosts -> Tunnels -> Containers -> Snippets -> Keys -> AI). A line under the tab bar names the connected AI clients. The list holds one limit per tag plus the row `All other hosts`. The panel on the right shows the newest MCP calls for the selected row. See [[MCP Server]] for what each limit does.
+
+| Key | Action |
+|-----|--------|
+| `j` / `k` / `↑` / `↓` | Navigate the limits |
+| `PgDn` / `PgUp` | Page down / up |
+| `g` / `Home` | First row |
+| `G` / `End` | Last row |
+| `Enter` / `e` | Pick the limit for the selected row |
+| `a` | Add a tag |
+| `d` | Remove the limit of a tag (confirm with `y`) |
+| `l` | Open the activity of the selected row |
+| `c` | Connect an AI client |
+| `p` | Pause or resume every change |
+| `W` | Answer a call that waits for your yes or no. Works on every top tab |
+| `H` | Hide or show commands in the audit log |
+| `v` | Show or hide the activity panel |
+| `/` | Search tags |
+| `n` | What's new overlay |
+| `:` | [[Jump]] |
+| `Tab` / `Shift+Tab` | Cycle top tabs |
+| `?` | Help |
+| `q` | Quit |
+
+### Approval dialog (after `W`)
+
+| Key | Action |
+|-----|--------|
+| `y` | Run the command |
+| `n` | Decline it |
+| `Esc` | Close the dialog. The request stays open |
+
+### Connect overlay (after `c`)
+
+| Key | Action |
+|-----|--------|
+| `j` / `k` / `↑` / `↓` | Navigate clients |
+| `Space` | Check or uncheck a client |
+| `a` | Check every client found |
+| `Enter` | Connect the checked clients |
+| `y` | Copy the config fragment for any other client |
+| `Esc` / `q` | Close |
+
+### Activity overlay (after `l`)
+
+| Key | Action |
+|-----|--------|
+| `j` / `k` / `↑` / `↓` | Navigate calls |
+| `PgDn` / `PgUp` | Page down / up |
+| `g` / `G` | First / last call |
+| `/` | Search |
+| `Enter` | Open the call: full command, host, client, time, result, effect, limit and tag |
+| `e` | In the detail of a blocked call: pick the limit for the tag that decided |
+| `Esc` / `q` | Close |
 
 ## Key Push Picker
 

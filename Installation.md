@@ -91,9 +91,9 @@ The binary is at `target/release/purple`.
 
 ## Claude Desktop (.mcpb bundle)
 
-For Claude Desktop users who only need the MCP server (not the TUI), download the latest `.mcpb` from the [GitHub releases page](https://github.com/erickochen/purple/releases/latest) and double-click to install. The bundled installation runs in `--read-only` mode by default. See [[MCP Server]] for details.
+For Claude Desktop users who only need the MCP server (not the TUI), download the latest `.mcpb` from the [GitHub releases page](https://github.com/erickochen/purple/releases/latest) and double-click to install. The bundle starts the full server with six tools. Commands that only read run right away. See [[MCP Server]] for details.
 
-This is independent of the regular install paths above. Install both if you want the TUI on your terminal AND a one-click setup for Claude Desktop.
+This is independent of the regular install paths above. Before a change purple asks you. Claude Desktop cannot show that question. You answer it with `W` in the TUI or with `purple mcp approve`, so install purple as well when the assistant should change hosts.
 
 ## Updating
 

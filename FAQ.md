@@ -16,7 +16,7 @@ No. It's a single binary. Run it, use it, close it.
 
 ### How is the TUI organized?
 
-Five top-level pages: Hosts, Tunnels, Containers, Snippets and Keys. `Tab` and `Shift+Tab` cycle through them. Everything else (forms, pickers, the file explorer) opens as an overlay on top of the current page. Press `?` anywhere for the keybindings of the current page and `:` for Jump, the universal fuzzy search bar that finds any host, tunnel, container, snippet or action in one keystroke.
+Six top-level pages: Hosts, Tunnels, Containers, Snippets, Keys and AI. `Tab` and `Shift+Tab` cycle through them. Everything else (forms, pickers, the file explorer) opens as an overlay on top of the current page. Press `?` anywhere for the keybindings of the current page and `:` for Jump, the universal fuzzy search bar that finds any host, tunnel, container, snippet or action in one keystroke.
 
 ### Does purple send my SSH config anywhere?
 
@@ -120,11 +120,15 @@ Run with `--verbose` to enable debug logging, then `purple logs --tail` in anoth
 
 ### Can AI assistants use purple?
 
-Yes. Run `purple mcp` to start a Model Context Protocol server. Claude Code, Cursor and other MCP-compatible AI assistants can list hosts, run commands and manage containers through your SSH config. Claude Desktop users can install a one-click `.mcpb` bundle from the [GitHub releases page](https://github.com/erickochen/purple/releases/latest). See [[MCP Server]] for setup instructions.
+Yes. `purple mcp install` connects Claude Code, Codex CLI, VS Code, Claude Desktop or Cursor to purple's Model Context Protocol server. In the TUI, `c` on the AI tab does the same. The assistant can list hosts, inspect them, run commands and manage containers through your SSH config. purple asks you before a command changes a host. Claude Desktop users can install a one-click `.mcpb` bundle from the [GitHub releases page](https://github.com/erickochen/purple/releases/latest). See [[MCP Server]] for setup instructions.
 
 ### How do I keep the MCP server safe when an AI agent is driving it?
 
-Two flags are built in. Pass `--read-only` to restrict the server to `list_hosts`, `get_host` and `list_containers` (denies `run_command` and `container_action`, removes them from `tools/list`). Every call is appended to `~/.purple/mcp-audit.log` as a JSON line with timestamp, tool, args and outcome. The `run_command` body is redacted from the log. Disable with `--no-audit` or override the path with `--audit-log <PATH>`. The `.mcpb` Claude Desktop bundle ships in `--read-only` mode by default. See [[MCP Server]] for the full audit log schema.
+Set a limit per tag on the AI tab: Read only, Ask always, Ask if risky, Ask if destructive or Never ask. Hosts without a limit get Ask always, so purple asks before every change. A host with several tags takes the strictest limit. Tag production as Read only and an agent can look but never change. `p` on the AI tab pauses every change at once. Every call is appended to `~/.purple/mcp-audit.log` as a JSON line and shows up in the activity feed on the AI tab. See [[MCP Server]] for the limits, the approval flow and the full audit log schema.
+
+### Where do I answer when an AI agent wants to change a host?
+
+A client that supports MCP elicitation, such as Claude Code, shows the question itself. For a client that cannot, such as Claude Desktop, purple shows a toast plus a count in the tab bar. Press `W` on any top page to see the command, the reason and the limit that decided. `y` runs it, `n` declines it. `purple mcp approve` does the same from a shell.
 
 ### Can I change the color theme?
 

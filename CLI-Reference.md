@@ -160,15 +160,30 @@ See [[Vault SSH Certificates]] for setup and policy.
 
 ```bash
 purple mcp                                       # start MCP server for AI agents (stdio JSON-RPC)
-purple mcp --read-only                           # restrict to list_hosts, get_host, list_containers
+purple mcp --read-only                           # make every host Read only for this server
+purple mcp --approval-wait 120                   # seconds a call waits for your yes or no (default 45)
 purple mcp --no-audit                            # disable the audit log
 purple mcp --audit-log /path/to/audit.log        # custom audit log path
 purple --config ~/other/ssh_config mcp           # with custom SSH config
 ```
 
-By default every tool call is appended to `~/.purple/mcp-audit.log` as JSON Lines (timestamp, tool, args, outcome). The `run_command` body is redacted from the log.
+Connect AI clients and answer their questions:
 
-See [[MCP Server]] for client setup, the `.mcpb` Claude Desktop bundle and available tools.
+```bash
+purple mcp install                               # list the AI clients purple found
+purple mcp install claude cursor                 # connect clients by name
+purple mcp install --all                         # connect every client found
+purple mcp status                                # found and connected state per client
+purple mcp uninstall cursor                      # remove purple from a client
+purple mcp uninstall --all                       # remove it from every client it connected
+purple mcp approve                               # answer the calls that wait for your yes or no
+```
+
+The client names are `claude`, `codex`, `vscode`, `claude-desktop` and `cursor`. `install` and `uninstall` exit with code 1 when a client failed. The server flags cannot be combined with a subcommand.
+
+Every tool call is appended to `~/.purple/mcp-audit.log` as JSON Lines. Commands are logged with known secret shapes masked. `log_commands = false` in `mcp-policy.toml` writes `<redacted>` instead.
+
+See [[MCP Server]] for limits, approval, the `.mcpb` Claude Desktop bundle and available tools.
 
 ## Logging
 

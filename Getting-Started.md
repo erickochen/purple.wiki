@@ -130,9 +130,9 @@ Your hosts live in `~/.ssh/config`. Everything else purple writes falls into fou
 
 | Category | Files | Default | Override | XDG |
 |----------|-------|---------|----------|-----|
-| config | `preferences`, `snippets`, `providers`, `themes/` | `~/.purple` | `PURPLE_CONFIG_DIR` | `$XDG_CONFIG_HOME/purple` |
+| config | `preferences`, `snippets`, `providers`, `themes/`, `mcp-policy.toml` | `~/.purple` | `PURPLE_CONFIG_DIR` | `$XDG_CONFIG_HOME/purple` |
 | data | `certs/`, `config.original` | `~/.purple` | `PURPLE_DATA_DIR` | `$XDG_DATA_HOME/purple` |
-| state | `history.tsv`, `recents.json`, `key_activity.json`, `snippet_runs.json`, `sync_history.tsv`, `purple.log`, `mcp-audit.log`, `.askpass_*` | `~/.purple` | `PURPLE_STATE_DIR` | `$XDG_STATE_HOME/purple` |
+| state | `history.tsv`, `recents.json`, `key_activity.json`, `snippet_runs.json`, `sync_history.tsv`, `purple.log`, `mcp-audit.log`, `mcp-clients.json`, `mcp-approvals/`, `.askpass_*` | `~/.purple` | `PURPLE_STATE_DIR` | `$XDG_STATE_HOME/purple` |
 | cache | `container_cache.jsonl`, `last_version_check` | `~/.purple` | `PURPLE_CACHE_DIR` | `$XDG_CACHE_HOME/purple` |
 
 Each category resolves on its own, highest wins: the `PURPLE_*_DIR` override when set, then `$XDG_*_HOME/purple` when that variable is set to an absolute path, else `~/.purple`. Set only `XDG_CONFIG_HOME` and only the config files move; state, data and cache stay in `~/.purple` until you set their variables too. Without any of these variables nothing changes.
@@ -150,7 +150,7 @@ The first time a category resolves outside `~/.purple`, purple copies that categ
 | `/` | Search the current tab |
 | `:` | Find any host, tunnel, container, snippet or action by name. See [[Jump]] |
 | `Enter` | Connect |
-| `Tab` / `Shift+Tab` | Cycle to next / previous top tab (Hosts -> Tunnels -> Containers -> Keys -> Hosts) |
+| `Tab` / `Shift+Tab` | Cycle to next / previous top tab (Hosts -> Tunnels -> Containers -> Snippets -> Keys -> AI -> Hosts) |
 | `?` | Help (context-sensitive) |
 | `q` | Quit |
 | `Esc` | Cancel selection, search or group filter. Never quits; the first idle press surfaces a one-shot toast pointing to `q` |

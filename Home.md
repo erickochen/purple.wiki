@@ -13,7 +13,7 @@ From the TUI you can:
 - **Run command snippets** across your fleet from a dedicated Snippets tab. See a command's impact before you run it and track how reliable each snippet is
 - **Retrieve SSH passwords** automatically (OS Keychain, 1Password, Bitwarden, pass, Vault KV, Proton Pass or a custom command)
 - **Sign SSH certificates** on demand via the HashiCorp Vault SSH secrets engine with automatic renewal and bulk signing
-- **Integrate with AI agents** via MCP (Model Context Protocol). Claude Code, Cursor and other AI assistants can query hosts, run commands and manage containers
+- **Integrate with AI agents** via MCP (Model Context Protocol). Claude Code, Cursor and other AI assistants can query hosts, run commands and manage containers. You set a limit per tag and purple asks before a change
 
 Written in Rust as a single binary with 6100+ tests. MIT license.
 
@@ -50,10 +50,10 @@ See [[Getting Started]] for a walkthrough.
 | **[[Password Management]]** | OS Keychain, 1Password, Bitwarden, pass, Vault KV, Proton Pass, custom commands |
 | **[[Vault SSH Certificates]]** | HashiCorp Vault SSH secrets engine. Signed-cert auth with auto-renewal |
 | **[[SSH Tunnels]]** | Dedicated Tunnels page (`Tab` from Hosts) with live throughput, channel events and per-client roster. LocalForward, RemoteForward, DynamicForward. TUI and CLI |
-| **[[Keys]]** | Dedicated Keys page (`Shift+Tab` from Hosts, or cycle through Tunnels -> Containers with `Tab`) listing every SSH key in `~/.ssh/` with strength score, randomart fingerprint, encryption status and per-key activity sparkline. Press `p` to push the highlighted key to multiple hosts at once. Vault-managed hosts skip automatically. Vault SSH cert TTL strip at the top |
+| **[[Keys]]** | Dedicated Keys page (cycle through Tunnels -> Containers -> Snippets with `Tab` from Hosts) listing every SSH key in `~/.ssh/` with strength score, randomart fingerprint, encryption status and per-key activity sparkline. Press `p` to push the highlighted key to multiple hosts at once. Vault-managed hosts skip automatically. Vault SSH cert TTL strip at the top |
 | **[[Tags and Search]]** | User tags, provider tags, substring and exact filtering |
 | **[[Host Patterns]]** | Manage SSH wildcard patterns (`Host *.example.com`) from the TUI and see what every `Match` block does for each host |
-| **[[MCP Server]]** | AI agent integration via Model Context Protocol. Claude Code, Cursor and other MCP clients |
+| **[[MCP Server]]** | AI agent integration via Model Context Protocol, managed from the AI tab. Connect Claude Code, Codex CLI, VS Code, Claude Desktop or Cursor with `purple mcp install`, set a limit per tag, approve a change with `W` and follow every call |
 | **[[Whats New]]** | Sticky toast and overlay summarising releases since you last opened. Press `n` to reopen |
 | **Round-trip fidelity** | Comments, indentation, unknown directives, CRLF and Include files all preserved |
 | **Multi-alias Host lines** | `Host web-01 web-01.prod` syntax. Edit, rename and delete from any alias. Shared directives survive when one sibling is removed |

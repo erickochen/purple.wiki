@@ -78,7 +78,7 @@ grep -E 'WARN|ERROR' ~/.purple/purple.log    # anything that needs attention
 Every session writes a banner to the log file with diagnostic context. The banner bypasses level filters: even with `PURPLE_LOG=off` the banner is still written. This guarantees a support bundle always has the environment context.
 
 ```
---- purple v3.35.1 started at 2026-12-16 18:30:00Z ---
+--- purple v4.0.0 started at 2026-11-17 18:30:00Z ---
     os=macos arch=aarch64 config=/Users/you/.ssh/config
     ssh=OpenSSH_9.6p1, LibreSSL 3.3.6
     term=xterm-256color colorterm=truecolor
@@ -661,9 +661,25 @@ purple mcp --audit-log /tmp/mcp-audit.log
 
 Or disable auditing entirely with `purple mcp --no-audit`.
 
-### MCP tool denied
+### MCP call refused
 
-Look for `Tool denied. Server started with --read-only. Restart without --read-only to enable state-changing tools.` You started the MCP server with `--read-only`. Stop and restart without the flag if you want write capability. Read-only mode is recommended when exposing purple to autonomous agents; only relax it for trusted clients.
+The text the agent gets back names what decided. Each one starts with `purple did not run this on <host>.`
+
+- `Tag <tag> is set to Read only.` or `All other hosts are set to Read only.` The limit refuses changes. Pick another limit on the AI tab with `Enter`.
+- `AI access is paused.` Press `p` on the AI tab to resume.
+- `The limits file cannot be read, so purple denies every change.` Repair or delete the `mcp-policy.toml` the text names. purple logs the parse error with the `[config]` tag.
+- `That needs your approval and this client cannot ask for it.` The client cannot show the question and purple found no state directory to keep a request in. Check that `~/.purple` (or your `PURPLE_STATE_DIR`) resolves.
+- `You declined it.` You answered `n`.
+
+`Tool denied. Server started with --read-only.` means the client config passes `--read-only` to `purple mcp`. Remove the flag and set limits on the AI tab.
+
+### MCP call waits for approval
+
+The agent reports `It waits for the user's approval.` The client cannot show the question. Open purple and press `W`. From a shell, `purple mcp approve` does the same. Then let the agent call the tool again with the same arguments. An open request expires after an hour.
+
+### inspect refuses a command
+
+Look for `purple cannot confirm that this only reads` in the answer. It names each part that failed the read test: a command that is not on the list of reading commands, a `$` expansion, a redirect and so on. The agent can rewrite the command as a plain read or use `run_command`, which follows the limit of the host.
 
 ### MCP SSH timeout
 
@@ -713,7 +729,10 @@ When a category moves, existing files are copied on the first run. A failed copy
 | `~/.purple/snippet_runs.json` | state | Per-snippet run ledger | Safe to delete. Reliability history resets |
 | `~/.purple/.askpass_<alias>` | state | Askpass retry markers (60s lifetime, cleared after a successful connect) | Safe to delete |
 | `~/.purple/.askpass_pin.*` | state | Security key PIN requests, hand-outs and refusals. Never the PIN itself | Safe to delete |
-| `~/.purple/mcp-audit.log` | state | MCP server audit log | Tail or rotate as needed |
+| `~/.purple/mcp-audit.log` | state | MCP server audit log | Tail or rotate as needed. The AI tab activity feed reads it |
+| `~/.purple/mcp-policy.toml` | config | Limits per tag for the MCP server | Deleting it puts every host on Ask always |
+| `~/.purple/mcp-clients.json` | state | The AI clients purple connected | Safe to delete. VS Code then reads as not connected |
+| `~/.purple/mcp-approvals/` | state | Calls that wait for your yes or no | Safe to delete. Open requests are gone |
 | `~/.purple/purple.log` | state | This log file | `purple logs --clear` |
 | `~/.purple/container_cache.jsonl` | cache | Last-seen container list per host | Safe to delete. Will refetch on next visit |
 | `~/.purple/last_version_check` | cache | Update check result (1h TTL) | Safe to delete |
