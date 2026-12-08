@@ -53,6 +53,7 @@ purple provider add transip --token BEARER_TOKEN
 purple provider add teleport --user root                    # local tsh CLI, tsh login first
 purple provider add netbox --url https://netbox.example.com --token nbt_YOUR_TOKEN
 purple provider add netbox --url https://netbox.example.com --token-stdin --filter "status=active&tag=ssh"
+purple provider add netbox --url https://netbox.example.com --token-stdin --interface mgmt0 --ssh-port 2222
 purple provider add digitalocean --token TOKEN --no-auto-sync
 purple provider list
 purple provider remove digitalocean

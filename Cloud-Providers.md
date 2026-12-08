@@ -313,17 +313,23 @@ Syncs devices and virtual machines from a self-hosted NetBox instance. Both obje
 - URL must start with `https://` (validated)
 - Toggle Verify TLS off (TUI) or pass `--no-verify-tls` (CLI) for self-signed certificates
 - Auto-sync disabled by default
-- Objects need a name and a primary IP to sync; the primary IPv4 (or IPv6) becomes the HostName
+- Objects need a name and a primary IP (or an address on the chosen interface) to sync; the primary IPv4 (or IPv6) becomes the HostName unless an interface is set
 
 **Authentication:** an API token from your NetBox user profile. Both token forms work and are detected automatically: v2 tokens (`nbt_...`, sent as `Authorization: Bearer`) and classic tokens (sent as `Authorization: Token`). A token with an allowed-IPs restriction must include the machine purple runs on; behind a proxy or dual-stack listener NetBox may see the IPv6-mapped form (`::ffff:10.0.0.5`), so allow that shape too when a correct-looking entry still gets a 403.
 
 **Filter:** the Filter field takes raw NetBox query parameters, applied to both the devices and the virtual machines endpoint. The default is `status=active`. Combine anything NetBox can filter on: `tag=ssh&site=ams1`, `role=server`, `cf_env=prod`. Multiple `tag=` values are AND; use `tag__any=` for OR. NetBox silently ignores parameters that do not apply to an endpoint, so one filter string safely drives both. That also means a typo in the filter fails silently and syncs everything, so check the host count after changing it.
 
-TUI: press `S`, pick **NetBox**, fill URL and Token, then Tab past the required fields for Filter and the other options. CLI:
+**Interface:** set Interface (for example `mgmt0`) when SSH should go to the address on a management interface instead of the primary IP. purple reads the IP addresses assigned to that interface on each device and VM. Only addresses with status `active`, `dhcp` or `slaac` count. Shared roles (`anycast`, `vip`, `vrrp`, `hsrp`, `glbp`, `carp`) are skipped. IPv4 comes before IPv6 and the lowest address wins. A host without a usable address on the interface keeps its primary IP, so a typo in the name never removes hosts. The token needs read access to IPAM IP addresses.
+
+**SSH port:** set SSH Port when your NetBox hosts listen on another port than 22. New hosts get it on sync. A later change moves existing hosts along. A Port you set by hand on one host stays as it is. Clearing the field leaves existing ports alone; new hosts then use 22.
+
+TUI: press `S`, pick **NetBox**, fill URL and Token, then Tab past the required fields for Filter, Interface, SSH Port and the other options. CLI:
 
 ```bash
 purple provider add netbox --url https://netbox.example.com --token nbt_YOUR_TOKEN
 purple provider add netbox --url https://netbox.example.com --token-stdin --filter "status=active&tag=ssh"
+purple provider add netbox --url https://netbox.example.com --token-stdin --interface mgmt0 --ssh-port 2222
+purple provider add netbox --interface "" --ssh-port ""   # clear both, keeps the stored URL and token
 ```
 
 Tag slugs become provider tags. Device metadata: site (location), role, platform (os), device type and status. VM metadata swaps device type for the cluster name.
