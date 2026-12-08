@@ -78,7 +78,7 @@ grep -E 'WARN|ERROR' ~/.purple/purple.log    # anything that needs attention
 Every session writes a banner to the log file with diagnostic context. The banner bypasses level filters: even with `PURPLE_LOG=off` the banner is still written. This guarantees a support bundle always has the environment context.
 
 ```
---- purple v3.34.2 started at 2026-11-04 18:30:00Z ---
+--- purple v3.34.3 started at 2026-12-08 18:30:00Z ---
     os=macos arch=aarch64 config=/Users/you/.ssh/config
     ssh=OpenSSH_9.6p1, LibreSSL 3.3.6
     term=xterm-256color colorterm=truecolor
@@ -155,7 +155,7 @@ Look for `[purple] container exec queued` or `[purple] cli tunnel start: alias=<
 
 Workaround: open a vanilla `ssh -v <alias>` in another terminal to see the prompt or the hang point.
 
-A password or host key question is not one of the causes. Background runs pass `-o BatchMode=yes` and `-o StrictHostKeyChecking=yes`, so such a question comes back as an error that purple reports or turns into a dialog. A `ProxyJump` hop runs without those options, because OpenSSH builds its command from `-l`, `-p`, `-J`, `-F` and `-v` alone. It inherits the askpass environment instead, which routes its question to purple rather than to the terminal. See [Password Management](Password-Management).
+A password or host key question is not one of the causes. Background runs pass `-o BatchMode=yes` and `-o StrictHostKeyChecking=yes`, so such a question comes back as an error that purple reports or turns into a dialog. A host with a PKCS#11 token runs without `BatchMode`. Its questions go to purple instead of the terminal. A `ProxyJump` hop runs without those options, because OpenSSH builds its command from `-l`, `-p`, `-J`, `-F` and `-v` alone. It inherits the askpass environment instead, which routes its question to purple rather than to the terminal. See [Password Management](Password-Management).
 
 ### A key push or file listing asks for a password
 
@@ -180,6 +180,14 @@ Expected for a host that signs in with a FIDO2 key holding a PIN. The run has no
 When the prompt reopens with a message that the key refused, the PIN was wrong or the key did not answer. `[purple] security key: refusal recorded for <key> reason=<reason>` names which. After three wrong PINs in a row a YubiKey needs a replug before it takes another one. `ykman fido info` shows the attempts left.
 
 No prompt at all on OpenSSH older than 8.5 is expected too: purple hands out no PIN there. `[purple] security key: PIN hand-out allowed=false` in the log confirms it. Upgrade OpenSSH, on macOS for example with `brew install openssh`. A connect from the host list still works: there `ssh` asks for the PIN in your terminal.
+
+### A host with a PIV token or smart card fails with Permission denied
+
+A connect from the host list works, while the file explorer, a tunnel or a container listing fails. Check two things in the log.
+
+`[purple] askpass require honored=false` means the local `ssh` is older than 8.4. purple then keeps `BatchMode`. A Fedora or RHEL build of `ssh` skips the token under it. Upgrade OpenSSH.
+
+`[purple] Askpass refused a PKCS#11 PIN prompt for <alias>` means `ssh` asked for the token PIN. purple never answers it. Load the token into ssh-agent once with `ssh-add -s <provider>`, for example `ssh-add -s /usr/lib64/libykcs11.so.2`. See [Password Management](Password-Management#pkcs11-tokens-piv-and-smart-cards).
 
 ### A host behind a jump host gets no dialog, just a message naming the jump host
 

@@ -81,7 +81,7 @@ Press `C` on the Host List to open the original single-host overlay, scoped to t
 
 - Container IDs are validated against an ASCII allowlist (alphanumeric, hyphen, underscore, dot) before being passed to shell commands. Crafted names like `; rm -rf /` cannot escape the SSH command.
 - Exec prompts reject control characters and embedded newlines.
-- Listing and inspect commands run with `BatchMode=yes` so a missing askpass cannot block the TUI.
+- Listing and inspect commands run with `BatchMode=yes` so a missing askpass cannot block the TUI. A host with a PKCS#11 token runs without it, see [Password Management](Password-Management#pkcs11-tokens-piv-and-smart-cards).
 - Every container action is logged with a fault-domain prefix (`[external]` for remote errors, `[purple]` for internal) so support questions land with full context.
 
 ## How it works

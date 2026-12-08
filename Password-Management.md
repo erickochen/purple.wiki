@@ -14,6 +14,8 @@ When SSH needs a password, it invokes the purple binary as a subprocess. Purple 
 
 Key pushes, remote directory listings, file transfers, container commands and tunnel starts run in the background while the TUI keeps drawing. Those runs have no terminal to prompt on, so purple never lets `ssh` try: it passes `-o BatchMode=yes` when the host has no password source and no password you typed earlier this session. The run then ends at once with `Permission denied` instead of waiting on a prompt you cannot see.
 
+A host that may load a PIV token or smart card runs without `BatchMode`. See [PKCS#11 tokens](#pkcs11-tokens-piv-and-smart-cards).
+
 These options reach the `ssh` purple starts. OpenSSH runs a second `ssh` of its own for a `ProxyJump` hop and builds that command from `-l`, `-p`, `-J`, `-F` and `-v` alone, so none of the options above travel with it and a jump host keeps whatever its own `Host` block says.
 
 The hop does inherit the environment. Every background run therefore sets `SSH_ASKPASS` to purple and `SSH_ASKPASS_REQUIRE=force`, even with nothing to answer with, which keeps a bastion's password prompt off the terminal. With nothing to give, purple exits and the hop reports `Permission denied`.
@@ -48,6 +50,20 @@ Container commands and snippets reuse a PIN you already entered through a tunnel
 
 purple never answers a PIN prompt with a password. Handing out a PIN needs OpenSSH 8.5 or newer: from that release on, a server cannot send a prompt that reads like a PIN prompt.
 
+## PKCS#11 tokens (PIV and smart cards)
+
+A host can sign in with a key on a PIV token or smart card. A YubiKey in PIV mode is a common example. purple treats a host as one that may load a token when a `Host`, pattern or `Match` block for it sets `PKCS11Provider` or `SmartcardDevice`. An `IdentityFile pkcs11:` line counts too.
+
+Some OpenSSH builds load the token inside `ssh` itself. Fedora and RHEL ship such a build. Under `BatchMode=yes` it skips the token. With `IdentitiesOnly yes` no key is then left to offer. purple therefore leaves `BatchMode` out for these hosts. Every prompt still goes to purple and never to the terminal, so a background run cannot hang. This needs OpenSSH 8.4 or newer, the first release that honors `SSH_ASKPASS_REQUIRE`. On an older `ssh` purple keeps `BatchMode`.
+
+purple never answers a token PIN prompt (`Enter PIN for '...'`), from a password source or with a password you typed. A wrong PIN costs the token an attempt. A PIV token locks after three. Load the token into ssh-agent once instead:
+
+```bash
+ssh-add -s /usr/lib64/libykcs11.so.2
+```
+
+Background runs then use the key from the agent. On a terminal connect purple says the same when a token PIN prompt reaches it.
+
 ## Trusting a host on first contact
 
 Background runs also pass `-o StrictHostKeyChecking=yes`, so a host that is not in `known_hosts` yet is refused rather than asked about on a terminal you cannot reach. purple opens a dialog naming the host and asks whether to trust it on this first contact. `y` records the key and continues, `n` skips the host.
@@ -78,7 +94,7 @@ That limit comes from SSH, not from purple. ssh authenticates each hop in turn a
 
 Purple checks the prompt text (passed as the first argument by SSH) to avoid responding to the wrong prompts. A key passphrase prompt (when SSH asks for the password to decrypt a private key, which is different from a server password) gets no answer, so SSH moves on to the next key. A host key question never gets a password: purple asks it on the terminal, see [Trusting a host on first contact](#trusting-a-host-on-first-contact). Any other yes/no question gets no answer. Neither does a permission question such as `ControlMaster=ask` or `AddKeysToAgent=ask`, so it never waits on a terminal that a session is using.
 
-A security key PIN prompt never gets a password; see [Security keys (FIDO2)](#security-keys-fido2). A notice asking you to touch a security key gets no answer and starts no password lookup.
+A security key PIN prompt never gets a password; see [Security keys (FIDO2)](#security-keys-fido2). A PKCS#11 token PIN prompt gets no answer at all; see [PKCS#11 tokens](#pkcs11-tokens-piv-and-smart-cards). A notice asking you to touch a security key gets no answer and starts no password lookup.
 
 ## Retry detection
 
