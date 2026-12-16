@@ -78,7 +78,7 @@ grep -E 'WARN|ERROR' ~/.purple/purple.log    # anything that needs attention
 Every session writes a banner to the log file with diagnostic context. The banner bypasses level filters: even with `PURPLE_LOG=off` the banner is still written. This guarantees a support bundle always has the environment context.
 
 ```
---- purple v3.35.0 started at 2026-12-08 18:30:00Z ---
+--- purple v3.35.1 started at 2026-12-16 18:30:00Z ---
     os=macos arch=aarch64 config=/Users/you/.ssh/config
     ssh=OpenSSH_9.6p1, LibreSSL 3.3.6
     term=xterm-256color colorterm=truecolor
@@ -614,7 +614,7 @@ Host and tag saves log their own `[config] failed to save ...: alias=<alias>: <e
 
 Look for `[config] check_config_changed: mtime drift detected on <path> -> reloading`. Someone (you, another purple instance, an editor) modified `~/.ssh/config` while purple was running. purple reloads automatically and clears ping results. When the screen is a form, picker or confirm overlay, the reload is deferred until you close the overlay.
 
-For the Vault SSH bulk sign path, an external edit during a long-running sign batch is detected separately. Look for `External ssh config edits detected, merged N CertificateFile directives` (good) or `External ssh config edits detected; certs on disk, no CertificateFile written` (the sign succeeded but the directive merge was skipped to avoid clobbering your edit).
+For the Vault SSH bulk sign path, an external edit during a long-running sign batch is detected separately. Look for `External ssh config edits detected, merged N CertificateFile directives` (good) or `External ssh config edits detected; certs on disk, no CertificateFile written` (a signed host is gone from the edited config or purple could not add its line there). When your edit already points every signed host at its cert, you see the plain sign summary.
 
 ### Include file cannot be read
 

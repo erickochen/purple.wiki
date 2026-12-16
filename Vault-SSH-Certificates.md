@@ -181,7 +181,9 @@ Signed certificates are written atomically to the data directory, `~/.purple` un
 
 One file per host alias. Files are created with `0600` permissions via the same atomic-write pattern used everywhere else in purple.
 
-The cache path is wired into your SSH config via a `CertificateFile` directive on the matching host block. purple writes the directive automatically on the first successful signing **only when the host has no existing CertificateFile**. A user-set `CertificateFile` (pointing at any path you choose) is never overwritten.
+The cache path is wired into your SSH config via a `CertificateFile` directive on the matching host block. purple writes the directive when the host has none yet. It also repoints a directive that names a missing or expired `<alias>-cert.pub` of another host in the certs folder, as an older rename can leave behind. A `CertificateFile` that points anywhere else is never overwritten. When such an old line sits in a block purple cannot edit, like an `Include` file, purple shows a warning with the cert path to set by hand.
+
+Rename a host in the form or through a provider sync and its cert file and `CertificateFile` line move to the new alias. On a host with a Vault SSH role, purple owns the `*-cert.pub` files in its certs folder: once a cert you signed by hand there expires, purple signs a new one and points the host at it. Keep hand-signed certs outside that folder to manage them yourself.
 
 To inspect a cached certificate:
 
