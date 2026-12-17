@@ -93,9 +93,9 @@ Pattern tags appear in the tag picker and contribute to tag counts.
 
 ## Inherited directives
 
-When a pattern block defines ProxyJump, User or IdentityFile, matching hosts inherit those values. The host list shows the ↗ indicator for hosts with an inherited (or own) ProxyJump.
+When a pattern block defines ProxyJump, User, IdentityFile or Port, matching hosts inherit those values. A value the host sets itself wins. The host list, the detail panel and the health check use an inherited port. The host list shows the ↗ indicator for hosts with an inherited (or own) ProxyJump.
 
-When editing a host, inherited values appear as dimmed placeholders with their source pattern. For example, if `Host *` sets `ProxyJump gateway`, an empty ProxyJump field shows `gateway  ← *` in muted text. The value is not stored on the host. Typing a value overrides the inheritance. Clearing the field restores the placeholder.
+When editing a host, inherited values appear as dimmed placeholders with their source pattern. For example, if `Host *` sets `ProxyJump gateway`, an empty ProxyJump field shows `gateway  ← *` in muted text. The value is not stored on the host. Typing a value overrides the inheritance. Clearing the field restores the placeholder. A port works the same way: an empty Port field shows `2222  ← *.prod`. A port you type, 22 included, is stored on the host.
 
 Clone (`c`) copies inherited values into the new host as own values so the clone is self-contained.
 

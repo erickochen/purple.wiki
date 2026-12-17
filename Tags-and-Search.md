@@ -104,6 +104,6 @@ Press `s` in the host list to cycle sort modes. Press `g` to cycle group modes: 
 
 ## Frecency
 
-purple uses frecency scoring (a ranking algorithm that combines how often you connect (frequency) with how recently you connected (recency). A host you use daily ranks higher than one you used 100 times last year). Connection history is stored in `~/.purple/history.tsv` as tab-separated values: alias, last_connected timestamp, total count and a comma-separated list of individual timestamps (last 365 days).
+purple uses frecency scoring (a ranking algorithm that combines how often you connect (frequency) with how recently you connected (recency). A host you use daily ranks higher than one you used 100 times last year). Connection history is stored in `~/.purple/history.tsv` as tab-separated values: alias, last_connected timestamp, total count and a comma-separated list of individual timestamps (last 365 days). A session counts once ssh reached the host, also when the server ends it, for example on a reboot.
 
 The activity sparkline (a miniature bar chart using Unicode block characters to show connection frequency over time) in the detail panel auto-scales based on your connection history. Ranges from 5 days to 1 year. Fewer than 3 connections show a compact text list instead of a sparkline. The sparkline shows dotted baseline characters for empty periods and a midpoint time label for orientation.

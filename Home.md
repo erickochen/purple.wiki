@@ -63,7 +63,7 @@ See [[Getting Started]] for a walkthrough.
 - **Bulk import** from hosts files or `~/.ssh/known_hosts` (press `I`)
 - **SSH key list overlay** Press `K` on the Host List for the legacy read-only key list. The dedicated [[Keys]] tab (`Tab` from Hosts) is the multi-action surface: per-key strength, randomart, activity sparkline, linked-hosts panel and multi-host push
 - **Detail panel** Split-pane view with connection info, activity sparkline, tags, metadata, inherited pattern directives and Match blocks (press `v`)
-- **Health status** TCP ping with RTT measurement. Status dot (green/amber/red) and response time per host. Auto-ping on startup. Results stay visible and the detail panel shows when each host was last checked. Selecting a host whose result is older than 2 minutes triggers a silent re-ping in the background. Sort by status (`s`), filter unreachable only (`!`). Press `p` / `P` to refresh
+- **Health status** TCP ping with RTT measurement. Status dot (green/amber/red) and response time per host. Auto-ping on startup. Results stay visible and the detail panel shows when each host was last checked. Selecting a host whose result is older than 2 minutes triggers a silent re-ping in the background. With auto-ping on, saving a host with a new address or port checks it again at once. Sort by status (`s`), filter unreachable only (`!`). Press `p` / `P` to refresh
 - **Clipboard** Copy SSH command (`y`) or config block (`x`)
 - **Atomic writes** Temp file, chmod 600, rename. Automatic backups (last 5)
 - **Host key reset** Detects changed host keys, offers to remove and reconnect
