@@ -679,6 +679,8 @@ Look for `[external] MCP ssh_exec failed: alias=<alias> exit=<code>`. The remote
 
 Look for `[external] Version check failed: <error>`. The GitHub release check failed, usually because you are offline or behind a proxy. When the GitHub API is rate-limited, purple reads the version from the releases page instead, so the badge then shows no headline. The result is cached in `last_version_check` (1h TTL); delete the file to force a fresh check.
 
+A line `[purple] Version check skipped: turned off by <source>` means the check is switched off. The source is `PURPLE_NO_UPDATE_CHECK` or `update_check=false in preferences`. Unset the variable or remove the preference line to get the update badge back.
+
 ### purple update refuses to run
 
 `purple update` self-updates curl-installed binaries only. When the binary sits in a Homebrew Cellar or in `~/.cargo/bin`, it stops and prints the right command instead (`brew upgrade erickochen/purple/purple` or `cargo install purple-ssh`). Nix and AUR installs update through their own package manager.

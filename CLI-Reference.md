@@ -186,6 +186,7 @@ Pass `--verbose` to any command to enable debug-level logging. Or set `PURPLE_LO
 | `PURPLE_LOG` | Log level: trace, debug, info, warn, error or off. Wins over `--verbose` |
 | `PURPLE_SSH_COMMAND` | Program that runs interactive logins instead of `ssh`, e.g. `kitten ssh`. Wins over the `ssh_command` preference |
 | `PURPLE_SSH_CONFIG` | SSH config file purple reads and writes. Wins over the `ssh_config` preference, `--config` wins over it |
+| `PURPLE_NO_UPDATE_CHECK` | Set it to any value to turn off the version check on TUI startup. Same effect as `update_check=false` in `~/.purple/preferences`. `purple update` keeps working |
 | `PURPLE_TOKEN` | Provider API token for `purple provider add` when you do not want it on the command line |
 | `PURPLE_CONFIG_DIR`, `PURPLE_DATA_DIR`, `PURPLE_STATE_DIR`, `PURPLE_CACHE_DIR` | Directory for that category of purple files, used as given (a leading `~/` expands to your home). Wins over the XDG variables |
 | `XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_STATE_HOME`, `XDG_CACHE_HOME` | Base directory for that category; purple uses the `purple` subdirectory. Must be absolute. Unset means `~/.purple` |
