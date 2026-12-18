@@ -105,7 +105,7 @@ nix profile upgrade github:erickochen/purple               # Nix
 paru -S purple-bin                                         # Arch Linux (AUR), or: yay -S purple-bin
 ```
 
-The TUI shows an update notification badge when a new version is available. The badge shows the first changelog bullet as a headline. Run `purple update` to see the full release notes.
+The TUI shows an update notification badge when a new version is available. The badge shows the first changelog bullet as a headline. Next to it comes the update step for your install: `run purple update`, the Homebrew command, the cargo command or `update with Nix`. Run `purple update` to see the full release notes.
 
 ## Shell completions
 

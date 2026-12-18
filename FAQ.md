@@ -145,7 +145,7 @@ Yes. Place TOML files in `~/.purple/themes/`. Only `name` is required. Missing c
 
 ### How do I update purple?
 
-Run `purple update`. It self-updates curl-installed binaries; when purple was installed via Homebrew or cargo it prints the right command instead (`brew upgrade erickochen/purple/purple` or `cargo install purple-ssh`). Nix and AUR users update through their package manager. The TUI shows a badge when a new release is out.
+Run `purple update`. It self-updates curl-installed binaries; when purple was installed via Homebrew or cargo it prints the right command instead (`brew upgrade erickochen/purple/purple` or `cargo install purple-ssh`). On a Nix install it points you to Nix. Upgrade your profile there. With a flake input or a channel, update that and rebuild. AUR users update through their package manager. The TUI shows a badge when a new release is out, with the update step that fits your install.
 
 ### How do I see what changed in the latest release?
 

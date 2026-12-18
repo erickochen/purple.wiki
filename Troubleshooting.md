@@ -683,7 +683,7 @@ A line `[purple] Version check skipped: turned off by <source>` means the check 
 
 ### purple update refuses to run
 
-`purple update` self-updates curl-installed binaries only. When the binary sits in a Homebrew Cellar or in `~/.cargo/bin`, it stops and prints the right command instead (`brew upgrade erickochen/purple/purple` or `cargo install purple-ssh`). Nix and AUR installs update through their own package manager.
+`purple update` self-updates curl-installed binaries only. When the binary sits in a Homebrew Cellar or in `~/.cargo/bin`, it stops and prints the right command instead (`brew upgrade erickochen/purple/purple` or `cargo install purple-ssh`). When the binary sits in the Nix store, it stops and asks you to update with Nix. Upgrade your profile there. With a flake input or a channel, update that and rebuild. AUR installs update through their own package manager.
 
 ## Demo mode
 
