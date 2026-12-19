@@ -55,6 +55,7 @@ Press `?` on any screen in the TUI to see context-sensitive help.
 | Type | Filter hosts |
 | `Enter` | Connect to selected |
 | `Ctrl+E` | Edit selected host |
+| `Ctrl+F` | Open the file explorer for the selected host. Closing it returns to the same results |
 | `Ctrl+P` | Ping selected host (ProxyJump hosts inherit bastion status) |
 | `Esc` | Cancel search |
 | `Tab` / `Shift+Tab` | Next / previous result |
