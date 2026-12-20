@@ -6,6 +6,7 @@ Organize hosts with tags. Tags are stored as SSH config comments (`# purple:tags
 
 - **User tags** (`# purple:tags`) are yours. Sync never touches them. You control these fully
 - **Provider tags** (`# purple:provider_tags`) are synced from cloud providers. Always replaced on sync to match the remote exactly. You can see them but not edit them in the tag bar (they appear as read-only)
+- **Inherited tags** come from a pattern block or a Match block that applies to the host. They count in search, filters and grouping. You see them but edit them in the block they come from. See [Inherited tags](#inherited-tags)
 - **Provider names** appear as virtual tags (e.g. `digitalocean`, `aws`). These are derived at runtime, not stored in the config
 - **`stale`** is a virtual tag for hosts that disappeared from a provider
 - **`vault-ssh`** is a virtual tag matching hosts using the HashiCorp Vault SSH secrets engine for certificate signing. See [[Vault SSH Certificates]]
@@ -25,6 +26,43 @@ Host do-web-1
 ```
 
 This means tags survive manual config edits, are version-controllable and are visible in any text editor.
+
+### Inherited tags
+
+A `# purple:tags` line in a pattern block tags every host the pattern matches:
+
+```
+Host bar.example
+    HostName bar.example
+
+Host foo.example
+    HostName foo.example
+    # purple:tags foo
+
+Host *.example
+    # purple:tags bar
+```
+
+`bar.example` gets `bar`. `foo.example` gets `foo` and `bar`.
+
+A Match block works the same way when purple can tell from the file that it applies. With the OpenSSH `Tag` directive you tag hosts by rule:
+
+```
+Host foo.example
+    Tag foo:bar
+
+Match tagged foo:*
+    # purple:tags bar
+```
+
+`foo.example` gets `bar`. See [[Host Patterns]] for how purple reads `Tag` and `Match tagged`.
+
+Inherited tags behave like provider tags:
+
+- They count in search, `tag:` and `tag=` filters, the tag picker, tag grouping and the MCP tag filter
+- The host list and the detail panel show them in muted. The **PATTERN MATCH** or **MATCH BLOCK** card names the tags that block gives
+- The tag bar shows them as read-only. Saving a host's tags never writes them into the host
+- A Match block that only may apply gives no tags
 
 ### Tag sanitization
 

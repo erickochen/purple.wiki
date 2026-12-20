@@ -89,7 +89,7 @@ Host 10.30.0.*
     # purple:tags internal,vpn
 ```
 
-Pattern tags appear in the tag picker and contribute to tag counts.
+Pattern tags appear in the tag picker and contribute to tag counts. Every host the pattern matches inherits them. See [[Tags and Search]].
 
 ## Inherited directives
 
@@ -129,9 +129,21 @@ On a host, the detail panel shows a **MATCH BLOCK** card for every block that ap
 | `not checked here` | It depends on your machine, your network or the ssh command line |
 | `runs a command, not checked here` | An `exec` condition. purple never runs it |
 
-purple checks `all`, `originalhost`, `host` and `user` from the file. `host` compares against the HostName known at that point in the file with `%h` filled in. Without a HostName it compares against the alias. Host names compare without regard to case, as ssh does. `user` needs a User set above the block. Everything else is not checked, `final` and `canonical` included, because ssh only reads those blocks in a later pass. A block with a condition that is certainly false does not show on that host.
+purple checks `all`, `originalhost`, `host`, `user` and `tagged` from the file. `host` compares against the HostName known at that point in the file with `%h` filled in. Without a HostName it compares against the alias. Host names compare without regard to case, as ssh does. `user` needs a User set above the block.
+
+`tagged` compares against the host's `Tag`, as ssh does:
+
+- A host has one tag: the first `Tag` line ssh reads for it. That can be in its own block, a pattern block, a Match block that applies or above the first `Host` line
+- The `Tag` line has to sit above the `Match tagged` line
+- The argument is a pattern list, so `tagged web,db-*` and `tagged !db,*` work. Tags compare with case
+- `tagged ""` matches a host without a tag
+- A tag given with `ssh -P` is not in the file, so purple does not see it
+
+Everything else is not checked, `final` and `canonical` included, because ssh only reads those blocks in a later pass. A block with a condition that is certainly false does not show on that host.
 
 Settings from a block where every condition is `yes` are inherited the same way pattern settings are. The edit form shows them as placeholders with `Match <conditions>` as the source. A block that may apply shows its settings dimmed with the note `Applies only when every criterion matches.` The host itself shows the settings ssh uses when that condition fails. When a block that applies sits above the host and sets the same HostName, User, Port, ProxyJump or ProxyCommand as the host, the card notes that the block wins. ssh keeps the first value it reads.
+
+A `# purple:tags` line in a block that applies tags the host. The card lists those tags in a `Tags` row. See [[Tags and Search]].
 
 `ssh -G <alias>` prints the configuration ssh really uses, every Match condition included. It also runs any `exec` command in your config.
 
