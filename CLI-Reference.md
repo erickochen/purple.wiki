@@ -45,6 +45,7 @@ purple provider add azure --token /path/to/sp.json --regions SUBSCRIPTION_ID
 purple provider add tailscale                               # local CLI, no token
 purple provider add tailscale --token tskey-api-YOUR_KEY    # API
 purple provider add oracle --token ~/.oci/config --compartment OCID --regions eu-amsterdam-1
+purple provider add oracle --token ~/.oci/config --profile ADMIN_USER --compartment OCID   # a profile other than DEFAULT
 purple provider add ovh --token APP_KEY:APP_SECRET:CONSUMER_KEY --project PROJECT_ID
 purple provider add leaseweb --token YOUR_API_KEY
 purple provider add i3d --token YOUR_API_KEY

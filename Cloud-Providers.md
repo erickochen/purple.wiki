@@ -13,7 +13,7 @@ purple keeps `~/.ssh/config` in sync with 18 cloud providers: spin up a VM and i
 | **Leaseweb** | API key | `purple provider add leaseweb --token YOUR_API_KEY` |
 | **Linode (Akamai)** | API token | `purple provider add linode --token YOUR_TOKEN` |
 | **NetBox** | API token + instance URL (v2 `nbt_` and classic tokens) | `purple provider add netbox --url https://netbox.example.com --token YOUR_TOKEN` |
-| **Oracle Cloud (OCI)** | `~/.oci/config` file | `purple provider add oracle --token ~/.oci/config --compartment OCID` |
+| **Oracle Cloud (OCI)** | `~/.oci/config` file, `[DEFAULT]` or a named profile | `purple provider add oracle --token ~/.oci/config --compartment OCID` |
 | **OVHcloud** | App key + app secret + consumer key | `purple provider add ovh --token APP_KEY:APP_SECRET:CONSUMER_KEY --project PROJECT_ID` |
 | **Proxmox VE** | API token + cluster URL | `purple provider add proxmox --url https://pve:8006 --token TOKEN` |
 | **Scaleway** | Secret key | `purple provider add scaleway --token YOUR_TOKEN --regions fr-par-1` |
@@ -350,6 +350,34 @@ Freeform tags synced (defined_tags ignored).
 ```bash
 purple provider add oracle --token ~/.oci/config --compartment ocid1.compartment.oc1..aaa --regions eu-amsterdam-1
 ```
+
+**Profiles:** purple reads the `[DEFAULT]` profile unless you name another one. Profile names are case-sensitive.
+
+```bash
+purple provider add oracle --token ~/.oci/config --profile ADMIN_USER --compartment ocid1.compartment.oc1..aaa
+```
+
+In the TUI the Profile field is a picker. Set Token to your OCI config file, then press `Space` on Profile and purple lists the profiles in that file. Picking one also fills in that profile's region when Regions is still empty. Leave the field empty to use `[DEFAULT]`.
+
+A key the profile does not set is read from `[DEFAULT]`, the way the OCI SDKs do it. A profile that only sets `user`, `fingerprint` and `key_file` shares the tenancy and region of `[DEFAULT]`:
+
+```ini
+[DEFAULT]
+tenancy=ocid1.tenancy.oc1..aaa
+user=ocid1.user.oc1..bbb
+fingerprint=aa:bb:cc
+key_file=~/.oci/default.pem
+region=eu-amsterdam-1
+
+[ADMIN_USER]
+user=ocid1.user.oc1..ccc
+fingerprint=dd:ee:ff
+key_file=~/.oci/admin.pem
+```
+
+To sync two profiles side by side, add a second Oracle config from the provider list with `a` and give each its own profile.
+
+**What purple does not do for you:** a profile that signs in with `security_token_file` (from `oci session authenticate`) is reported by name, because purple signs with an API signing key. The `OCI_CLI_PROFILE` environment variable is not read, so which tenancy purple syncs depends only on the profile saved with the provider. A key whose value runs over several lines, which happens when the next line is indented deeper, is reported by name. Give every line the same indentation.
 
 ### OVHcloud
 
