@@ -58,6 +58,8 @@ Negation patterns only exclude. A `Host` line with only negation patterns (like 
 
 When adding a pattern, the form requires a wildcard character or multiple space-separated hosts. Hostname is optional for patterns (unlike concrete hosts).
 
+Tags you set in the pattern form reach every host the pattern matches. See [[Tags and Search]]. The form has no Password Source and no Vault SSH fields: those belong to a single host.
+
 Patterns from included files (via `Include` directives) are displayed but cannot be edited. Edit them in the source file.
 
 ## Detail panel

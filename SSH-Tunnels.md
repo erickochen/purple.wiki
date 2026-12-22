@@ -64,6 +64,8 @@ When you connect to a host that already has an active tunnel, purple adds `-o Cl
 
 Tunnel rules are stored as standard SSH config directives (`LocalForward`, `RemoteForward`, `DynamicForward`). These are native OpenSSH options, not purple-specific. This means they are visible in any text editor, work with the `ssh` command directly and survive manual config edits.
 
+A host can sit on a shared line such as `Host web db` and have a block of its own. purple lists the tunnels of both, the way ssh applies both. A new tunnel goes on the host's own block. An edit changes the line where the tunnel stands, so a tunnel on a shared line stays there for the other hosts on it. A tunnel from an included file is shown but edited in that file.
+
 The parser supports multiple formats:
 - `port host:port` (standard)
 - `bind_addr:port host:port` (with bind address)
