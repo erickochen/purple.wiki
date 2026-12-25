@@ -363,7 +363,7 @@ Reachable from the Host List with `Tab` (cycles Hosts -> Tunnels -> Containers -
 
 ## AI Tab
 
-The last top tab (Hosts -> Tunnels -> Containers -> Snippets -> Keys -> AI). A line under the tab bar names the connected AI clients. The list holds one limit per tag plus the row `All other hosts`. The panel on the right shows the newest MCP calls for the selected row. See [[MCP Server]] for what each limit does.
+The last top tab (Hosts -> Tunnels -> Containers -> Snippets -> Keys -> AI). A strip under the tab bar names the connected AI clients, says when the AI is paused and shows in one bar how many hosts fall under each limit. The list holds one limit per tag, the strictest first, plus the row `All other hosts` at the end. The panel on the right says what the selected limit does, names the hosts under it and shows the newest MCP calls that reached them. While a call waits for your answer, a line above the list says so. Lookups in the SSH config (`list_hosts`, `get_host`) show in the activity overlay under `l`. See [[MCP Server]] for what each limit does.
 
 | Key | Action |
 |-----|--------|
@@ -379,7 +379,7 @@ The last top tab (Hosts -> Tunnels -> Containers -> Snippets -> Keys -> AI). A l
 | `p` | Pause or resume every change |
 | `W` | Answer a call that waits for your yes or no. Works on every top tab |
 | `H` | Hide or show commands in the audit log |
-| `v` | Show or hide the activity panel |
+| `v` | Show or hide the panel |
 | `/` | Search tags |
 | `n` | What's new overlay |
 | `:` | [[Jump]] |

@@ -62,7 +62,7 @@ Inherited tags behave like provider tags:
 - They count in search, `tag:` and `tag=` filters, the tag picker, tag grouping and the MCP tag filter
 - The host list and the detail panel show them in muted. The **PATTERN MATCH** or **MATCH BLOCK** card names the tags that block gives
 - The tag bar shows them as read-only. Saving a host's tags never writes them into the host
-- A Match block that only may apply gives no tags
+- A Match block that only may apply gives no tags. An AI limit is the exception: there such a tag counts when it makes the limit stricter. See [[MCP Server]]
 
 ### Tag sanitization
 

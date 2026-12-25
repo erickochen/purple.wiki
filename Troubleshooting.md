@@ -669,7 +669,8 @@ The text the agent gets back names what decided. Each one starts with `purple di
 - `AI access is paused.` Press `p` on the AI tab to resume.
 - `The limits file cannot be read, so purple denies every change.` Repair or delete the `mcp-policy.toml` the text names. purple logs the parse error with the `[config]` tag.
 - `That needs your approval and this client cannot ask for it.` The client cannot show the question and purple found no state directory to keep a request in. Check that `~/.purple` (or your `PURPLE_STATE_DIR`) resolves.
-- `You declined it.` You answered `n`.
+- `The user declined it.` You answered `n`.
+- `The client ended the call.` The client gave up the call while its question was open. Nothing ran.
 
 `Tool denied. Server started with --read-only.` means the client config passes `--read-only` to `purple mcp`. Remove the flag and set limits on the AI tab.
 

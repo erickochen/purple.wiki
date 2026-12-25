@@ -124,7 +124,7 @@ Yes. `purple mcp install` connects Claude Code, Codex CLI, VS Code, Claude Deskt
 
 ### How do I keep the MCP server safe when an AI agent is driving it?
 
-Set a limit per tag on the AI tab: Read only, Ask always, Ask if risky, Ask if destructive or Never ask. Hosts without a limit get Ask always, so purple asks before every change. A host with several tags takes the strictest limit. Tag production as Read only and an agent can look but never change. `p` on the AI tab pauses every change at once. Every call is appended to `~/.purple/mcp-audit.log` as a JSON line and shows up in the activity feed on the AI tab. See [[MCP Server]] for the limits, the approval flow and the full audit log schema.
+Set a limit per tag on the AI tab: Read only, Ask always or Never ask. Hosts without a limit get Ask always, so purple asks before every change. A host with several tags takes the strictest limit. Tag production as Read only and an agent can look but never change. `p` on the AI tab pauses every change at once. Every call is appended to `~/.purple/mcp-audit.log` as a JSON line and shows up in the activity feed on the AI tab. See [[MCP Server]] for the limits, the approval flow and the full audit log schema.
 
 ### Where do I answer when an AI agent wants to change a host?
 

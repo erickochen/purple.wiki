@@ -90,7 +90,7 @@ Set `ssh_config=~/other/ssh_config` in the preferences file once and every clien
 
 purple sorts every command into one of four levels before it runs: it only reads, it changes state, it needs root or stops a service, it can lose data.
 
-A command counts as a read only when purple knows it. The read test is a fixed list of commands, with rules per command for the ones that can also write, such as `git`, `sed` and `find`. It refuses a line break, a `$` or backtick expansion, a backslash, a wrapper such as `sudo` or `xargs` and every redirect other than `> /dev/null` or `< file`. Plain commands joined with `|`, `&&` or `;` pass. `curl` and `wget` are not on the list: a plain GET can change state on an admin API.
+A command counts as a read only when purple knows it. The read test is a short fixed list: plain commands such as `ls`, `cat`, `grep`, `df` and `ps`, plus the reading forms of host tools such as `systemctl status`, `journalctl`, `docker ps`, `docker logs`, `ip` and `ss`, each with a fixed set of options. A tool that can run a program or write a file through its own script, config or options is not on the list, so `sed`, `awk`, `find`, `git`, `tar` and `kubectl` always count as a change. It refuses a line break, a `$` or backtick expansion, a backslash, a wrapper such as `sudo` or `xargs` and every redirect other than `> /dev/null` or `< file`. Plain commands joined with `|`, `&&` or `;` pass. `curl` and `wget` are not on the list: a plain GET can change state on an admin API.
 
 A command that fails the test counts as a change. The answer starts with `purple cannot confirm that this only reads` and names each part that failed, so the agent can rewrite the command without a question to you.
 
@@ -104,13 +104,14 @@ A limit says when purple asks you. You set one per tag.
 |-------|--------------|
 | Read only | Reads run. Changes are refused. |
 | Ask always | Asks before every change. |
-| Ask if risky | Asks before root, a service stop or data loss. |
-| Ask if destructive | Asks only before data loss or a reboot. |
 | Never ask | Runs everything without asking. |
 
 - Hosts without a limit get Ask always. That row reads `All other hosts` in the AI tab.
 - A host with several tags takes the strictest limit among them.
-- Own tags, provider tags and tags a host inherits from a pattern or Match block all count. A limit on a tag set under `Host *.prod` covers every host that pattern matches. See [[Tags and Search]].
+- Own tags, provider tags and tags a host inherits from a pattern or Match block all count. A limit on a tag set under `Host *.prod` covers every host that pattern matches. A tag on a Match block purple cannot decide, such as one with `exec`, counts only when it makes the limit stricter. The same holds for a block ssh reaches on its second pass, with `Match final` or `CanonicalizeHostname`, where `Host` and `Match host` compare with the HostName. When an alias has several `Host` blocks, the tags of all of them count. See [[Tags and Search]].
+- A change is every command purple cannot confirm as a read. A command passes as a read only when every part of it is a reading form purple knows, such as `df -h`, `systemctl status nginx` or `ps aux | grep nginx`. One part purple cannot place makes the whole command a change.
+- How severe a change looks plays no part. `systemctl reload nginx`, `echo x > file` and `rm -rf /var/data` all ask under Ask always and all run under Never ask. The question shows what purple saw in the command, such as a delete or a run as root.
+- A container start, stop or restart through `container_action` is a change too.
 - Tag names match exactly.
 - Pause stops every change at once. Reads keep running.
 
@@ -127,11 +128,11 @@ log_commands = true
 
 [tags]
 production = "read-only"
-staging = "ask-if-risky"
+staging = "ask-always"
 test = "never-ask"
 ```
 
-The values are `read-only`, `ask-always`, `ask-if-risky`, `ask-if-destructive` and `never-ask`. A missing file means the defaults above with no tags. A file that cannot be read locks every host: reads run and every change is refused until you repair or delete the file.
+The values are `read-only`, `ask-always` and `never-ask`. A missing file means the defaults above with no tags. A file that cannot be read locks every host: reads run and every change is refused until you repair or delete the file.
 
 ## Approval
 
@@ -139,22 +140,22 @@ When a call needs your yes, purple asks. Where the question shows up depends on 
 
 - A client that supports MCP elicitation shows the question itself. Claude Code does.
 - Claude Desktop cannot show it. Codex CLI shows it once its config allows that. purple prints the setting after it connects Codex CLI.
-- For a client that cannot ask, purple asks in its own TUI.
+- For a client that cannot ask, purple asks in its own TUI. It does the same when a client gives no yes and no no: it dismisses the question or answers it with an error. A client that runs without a screen does that. Only an explicit decline counts as your no. After a dismissed question the call returns at once and the request stays open, so `Esc` in the client holds nothing up.
 
 The flow in purple:
 
 1. A toast that starts with the key shows up, such as `Press W: Cursor asks to change web-1`. The tab bar shows a count next to `ai` on every page.
-2. `W` on any top page opens the dialog. It names the client and the host and shows the command, the reason under `Why purple asks:` plus the tag and limit that decided.
+2. `W` on any top page opens the dialog. It names the client and the host and shows the command, the reason under `Why purple asks:` plus the tag and limit that decided. Every row of the command carries a bar in front, so text a command pushes onto a row of its own never reads as a line of the dialog. Characters outside printable ASCII in the command show as escapes such as `\u{e9}`. A line break shows as `↵`, a tab as `⇥` and a carriage return as `␍`, since a shell splits the command there. A space at the start or end of a row shows as `␣`.
 3. `y` runs it. `n` declines it. `Esc` closes the dialog and leaves the request open.
 
 Nothing opens by itself, so a key you were already pressing cannot approve a command. The dialog has no key to always allow. Raise the limit in the AI tab when you want fewer questions.
 
-Without the TUI, run `purple mcp approve` in a shell. It shows each open request in turn and reads `y` or `n`.
+Without the TUI, run `purple mcp approve` in a shell. It shows each open request in turn and reads `y` or `n`. In a shell and in the question a client shows, the command comes last, under the line `What runs is everything below this line:`.
 
 Good to know:
 
 - An approval covers one run of one exact command.
-- A call waits 45 seconds for your answer. `purple mcp --approval-wait <seconds>` changes that, up to 300. After the wait the call returns, the request stays open and the same call picks up your answer when the agent sends it again.
+- A call from a client that cannot ask waits 45 seconds for your answer. `purple mcp --approval-wait <seconds>` changes that, up to 300. After the wait the call returns, the request stays open and the same call picks up your answer when the agent sends it again.
 - Read only, pause and an unreadable policy file refuse at once. No question is asked for them.
 
 A refusal tells the agent what decided, so it can tell you:
@@ -167,7 +168,7 @@ purple.
 
 ## Activity and the audit log
 
-The AI tab shows the newest calls for the selected tag with the result in words: `ran`, `approved`, `declined` for your own no and `blocked` for a limit that refused. `l` opens the full feed with search. `Enter` on a row shows the full command, host, client, time, result, effect, limit and tag.
+The AI tab shows the newest calls that reached a host of the selected tag, with the result in words: `ran`, `approved`, `declined` for your own no and `blocked` for a limit that refused. `l` opens every call of the selected row with search. On `All other hosts` that is the full feed, lookups such as `list_hosts` included. A container call reads as its action and container, such as `restart web`. `Enter` on a row shows the full command, host, client, time, result, effect, limit and tag.
 
 The feed reads the audit log. Every tool call is appended to `~/.purple/mcp-audit.log` as a single JSON line:
 
@@ -188,12 +189,12 @@ Fields:
 - `args`: the call arguments
 - `outcome`: `allowed`, `denied` or `error` (the tool returned an error result)
 - `reason`: why a call was denied, otherwise null
-- `decision`: `ran`, `approved`, `declined`, `denied`, `paused`, `waiting` (returned while its request is open) or `rejected` (ended before a command went to the host, such as an unknown host)
+- `decision`: `ran`, `approved`, `declined`, `denied`, `paused`, `waiting` (returned while its request is open) or `rejected` (ended before a command went to the host, such as an unknown host or a call the client gave up)
 - `client`: the name the client gave itself
 - `severity` and `category`: how purple read the command
 - `limit` and `tag`: the limit that applied and the tag that set it
 
-Commands are logged. Known secret shapes are masked first: `password=`, `token=`, `secret=` and an `Authorization:` header value. Masking is best effort, so a secret in another shape passes through. To keep commands out of the log, set `log_commands = false` in the policy file or press `H` on the AI tab. The command is then written as `<redacted>`.
+Commands are logged. Known secret shapes are masked first: `password=`, `token=`, `secret=` and `api_key=` assignments plus an `Authorization:` header value. The value behind `--password`, `--token`, `--secret` or `--api-key` is masked too. So is the password in `curl -u user:password`, `sshpass -p` and `mysql -p`. Masking is best effort, so a secret in another shape passes through. To keep commands out of the log, set `log_commands = false` in the policy file or press `H` on the AI tab. The command is then written as `<redacted>`.
 
 The log file is created with mode `0o600` on Unix (owner read/write only). Append-only: writes never truncate prior entries. The MCP server holds a single file handle protected by a mutex, so concurrent writers cannot interleave lines.
 

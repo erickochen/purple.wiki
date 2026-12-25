@@ -37,13 +37,12 @@ These pattern blocks use SSH glob syntax to match against the alias typed on the
 |--------|---------|---------|
 | `*` | Any sequence of characters | `*.example.com` matches `web.example.com` |
 | `?` | Any single character | `server-?` matches `server-1` but not `server-10` |
-| `[abc]` | Any character in the set | `server-[abc]` matches `server-a` |
-| `[a-z]` | Any character in the range | `server-[0-9]` matches `server-5` |
-| `[!abc]` or `[^abc]` | Any character not in the set | `server-[!abc]` matches `server-d` |
 | `!pattern` | Negation (exclude matches) | `*.example.com !internal.example.com` |
 | Space-separated | Multiple patterns | `prod staging` matches either |
 
 Patterns are separated by spaces, not commas. `Host *.dev *.staging` matches two patterns. `Host *.dev,*.staging` is treated as a single literal string and won't match anything useful.
+
+Brackets are plain characters, as in OpenSSH. `server-[0-9]` matches only a host that is literally named `server-[0-9]`.
 
 Negation patterns only exclude. A `Host` line with only negation patterns (like `!prod !staging`) never matches anything on its own.
 
@@ -142,6 +141,8 @@ purple checks `all`, `originalhost`, `host`, `user` and `tagged` from the file. 
 - A tag given with `ssh -P` is not in the file, so purple does not see it
 
 Everything else is not checked, `final` and `canonical` included, because ssh only reads those blocks in a later pass. A block with a condition that is certainly false does not show on that host.
+
+An `Include` belongs to the `Host` or `Match` block it sits in, also below a blank line. ssh reads the included file only while that block applies to the host. purple follows that. An `Include` above the first block counts for every host.
 
 Settings from a block where every condition is `yes` are inherited the same way pattern settings are. The edit form shows them as placeholders with `Match <conditions>` as the source. A block that may apply shows its settings dimmed with the note `Applies only when every criterion matches.` The host itself shows the settings ssh uses when that condition fails. When a block that applies sits above the host and sets the same HostName, User, Port, ProxyJump or ProxyCommand as the host, the card notes that the block wins. ssh keeps the first value it reads.
 
