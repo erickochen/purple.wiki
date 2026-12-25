@@ -79,12 +79,21 @@ Set `ssh_config=~/other/ssh_config` in the preferences file once and every clien
 
 | Tool | Description | Changes a host |
 |------|-------------|----------------|
-| `list_hosts` | List all SSH hosts. Optional tag filter (fuzzy match on own, inherited and provider tags). | no |
+| `list_hosts` | List the SSH hosts with the total that matched. Optional tag filter (fuzzy match on own, inherited and provider tags). `limit` and `offset` fetch a long list in parts, `compact` returns only alias, hostname, tags and inherited tags. | no |
 | `get_host` | Detailed info for one host: provider, tags, inherited tags, metadata, tunnels, askpass. | no |
 | `inspect` | Run a command that only reads. purple refuses anything that would change the host. | no |
 | `list_containers` | List Docker/Podman containers on a remote host. Returns runtime, engine version (when reported by the daemon) and the parsed container list. | no |
 | `run_command` | Run a command on a remote host via SSH. Timeout clamped to 1-300 seconds. | depends on the command |
 | `container_action` | Start, stop or restart a container. | yes |
+
+### What a tool returns
+
+- Every tool returns its result as JSON in a text block. Clients on protocol version `2025-06-18` or later also get it as structured content, with an output schema per tool in `tools/list`.
+- `list_hosts` returns `hosts`, `total`, `offset` and `returned`. It returns 200 hosts unless `limit` says otherwise, 1000 at most. While hosts remain it adds `next_offset`: pass that as `offset` for the next part.
+- `run_command` and `inspect` return `exit_code`, `stdout` and `stderr`. Each stream holds at most 32 KB. Longer output keeps its start and its end, shows one marker line where the middle was and sets `stdout_truncated` or `stderr_truncated`. Narrow the command with `grep`, `head` or `tail` to see the part you need.
+- An alias that is not in the config returns an error with up to three host names that look like it: a name one or two characters off, a longer name that holds the alias or the address of a host.
+- `list_containers` returns an error when the listing of a host is over 1 MB. Use `inspect` with a filter then.
+- The server gives a client its name, a short description, its website and an icon. Which of those a client shows is up to the client.
 
 ### How purple reads a command
 
@@ -242,7 +251,11 @@ What the AI client sends and receives:
     "clientInfo":{"name":"example-client","version":"1.0"}}}
 ← {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-11-25",
     "capabilities":{"tools":{}},
-    "serverInfo":{"name":"purple","version":"4.0.0"}}}
+    "serverInfo":{"name":"purple","version":"4.0.0","title":"purple",
+      "description":"Terminal SSH manager. ...","websiteUrl":"https://getpurple.sh",
+      "icons":[{"src":"https://.../mcpb/icon.png","mimeType":"image/png",
+        "sizes":["512x512"]}]},
+    "instructions":"purple runs commands on the SSH hosts in your SSH config. ..."}}
 
 → {"jsonrpc":"2.0","method":"notifications/initialized"}
 (no response)
@@ -250,12 +263,16 @@ What the AI client sends and receives:
 → {"jsonrpc":"2.0","id":2,"method":"tools/call","params":{
     "name":"list_hosts","arguments":{"tag":"prod"}}}
 ← {"jsonrpc":"2.0","id":2,"result":{"content":[{"type":"text",
-    "text":"[{\"alias\":\"web-1\",\"hostname\":\"10.0.1.5\", ...}]"}]}}
+    "text":"{\"hosts\":[{\"alias\":\"web-1\",\"hostname\":\"10.0.1.5\", ...}],\"total\":2, ...}"}],
+    "structuredContent":{"hosts":[{"alias":"web-1","hostname":"10.0.1.5", ...}],
+      "total":2,"offset":0,"returned":2}}}
 
 → {"jsonrpc":"2.0","id":3,"method":"tools/call","params":{
     "name":"inspect","arguments":{"alias":"web-1","command":"uptime"}}}
 ← {"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text",
-    "text":"{\"exit_code\":0,\"stdout\":\" 14:32 up 42 days\",\"stderr\":\"\"}"}]}}
+    "text":"{\"exit_code\":0,\"stdout\":\" 14:32 up 42 days\",\"stderr\":\"\", ...}"}],
+    "structuredContent":{"exit_code":0,"stdout":" 14:32 up 42 days","stderr":"",
+      "stdout_truncated":false,"stderr_truncated":false}}}
 ```
 
 purple speaks the protocol versions `2026-07-28`, `2025-11-25`, `2025-06-18`, `2025-03-26` and `2024-11-05`.
