@@ -44,7 +44,7 @@ Good to know:
 purple mcp install claude-desktop
 ```
 
-On macOS this opens a small bundle in Claude Desktop. Choose Install there. purple waits up to 90 seconds for that and then says whether it is connected. The bundle adds the icon, the description and the links to the page of purple in Claude Desktop. It starts the `purple` you already have, so `purple update` keeps it current. An entry purple wrote to `claude_desktop_config.json` before is taken out once the bundle is in.
+On macOS this opens a small bundle in Claude Desktop. Choose Install there. purple waits up to 90 seconds for that and then says whether it is connected. The bundle adds the icon, the description and the links to the page of purple in Claude Desktop. It starts the `purple` you already have, so `purple update` keeps it current. Restart Claude Desktop after an update to start the new version. The version, icon and description on its page stay those of the bundle: run the command above again to refresh them. An entry purple wrote to `claude_desktop_config.json` before is taken out once the bundle is in.
 
 - Did you choose Install after the wait? Run the command once more, so purple takes the old entry out. `purple mcp status` says `connected twice` until then.
 - purple writes `claude_desktop_config.json` instead on Linux, in a script without a terminal, when the bundle does not open and when your entry there has keys of its own, such as `env`. Restart Claude Desktop after that.
@@ -305,7 +305,7 @@ What the AI client sends and receives:
     "clientInfo":{"name":"example-client","version":"1.0"}}}
 ← {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-11-25",
     "capabilities":{"tools":{}},
-    "serverInfo":{"name":"purple","version":"4.1.0","title":"purple",
+    "serverInfo":{"name":"purple","version":"4.1.1","title":"purple",
       "description":"Terminal SSH manager. ...","websiteUrl":"https://getpurple.sh",
       "icons":[{"src":"https://.../mcpb/icon.png","mimeType":"image/png",
         "sizes":["512x512"]}]},
