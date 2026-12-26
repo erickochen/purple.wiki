@@ -17,7 +17,7 @@ purple mcp install claude
 | `claude` | Claude Code | runs `claude mcp add` in the user scope |
 | `codex` | Codex CLI | runs `codex mcp add` |
 | `vscode` | VS Code | runs `code --add-mcp` |
-| `claude-desktop` | Claude Desktop | writes `claude_desktop_config.json` |
+| `claude-desktop` | Claude Desktop | macOS: opens a bundle, you choose Install. Linux: writes `claude_desktop_config.json` |
 | `cursor` | Cursor | writes `~/.cursor/mcp.json` |
 
 ```bash
@@ -34,14 +34,25 @@ In the TUI, press `c` on the AI tab. `Space` checks a client, `Enter` connects t
 Good to know:
 
 - purple touches a client only when you ask for it.
-- For Claude Desktop and Cursor purple writes the config file. It keeps every other key in place and saves `<file>.purple-backup` before the first change. A config file that does not parse is left alone.
-- Restart Claude Desktop or Cursor after connecting.
+- For Cursor purple writes the config file. It keeps every other key in place and saves `<file>.purple-backup` before the first change. A config file that does not parse is left alone. Restart Cursor after connecting.
 - VS Code has no command to remove a server. `purple mcp uninstall vscode` prints the steps: MCP: List Servers, select purple, Uninstall.
 - The client starts `purple mcp` by itself as a child process. You never start the server by hand.
 
-### Claude Desktop (one-click install)
+### Claude Desktop
 
-Download the latest `.mcpb` (MCP Bundle) from the [GitHub releases page](https://github.com/erickochen/purple/releases/latest) and double-click to install. The bundle carries its own `purple` binary and starts the full server with all six tools.
+```bash
+purple mcp install claude-desktop
+```
+
+On macOS this opens a small bundle in Claude Desktop. Choose Install there. purple waits up to 90 seconds for that and then says whether it is connected. The bundle adds the icon, the description and the links to the page of purple in Claude Desktop. It starts the `purple` you already have, so `purple update` keeps it current. An entry purple wrote to `claude_desktop_config.json` before is taken out once the bundle is in.
+
+- Did you choose Install after the wait? Run the command once more, so purple takes the old entry out. `purple mcp status` says `connected twice` until then.
+- purple writes `claude_desktop_config.json` instead on Linux, in a script without a terminal, when the bundle does not open and when your entry there has keys of its own, such as `env`. Restart Claude Desktop after that.
+- A bundle from a GitHub release that is turned on stays as it is. Uninstall it first to switch.
+- Claude Desktop shows `Unknown developer` for a bundle that is not in its own directory. That is expected.
+- To remove purple, open Settings, Plugins, purple in Claude Desktop and choose Uninstall. `purple mcp uninstall claude-desktop` prints these steps while the bundle is there.
+
+Each [GitHub release](https://github.com/erickochen/purple/releases/latest) also has a `.mcpb` (MCP Bundle) that carries its own `purple` binary. Download it and double-click to install. It stays at its version until you install a newer one.
 
 Claude Desktop cannot show the approval question. You answer it in purple: press `W` in the TUI or run `purple mcp approve` in a shell. See [Approval](#approval).
 
@@ -86,20 +97,61 @@ Set `ssh_config=~/other/ssh_config` in the preferences file once and every clien
 | `run_command` | Run a command on a remote host via SSH. Timeout clamped to 1-300 seconds. | depends on the command |
 | `container_action` | Start, stop or restart a container. | yes |
 
+### What you can ask
+
+Ask in your own words. Name a host or a tag. Tags such as `prod` and `web` come from your own hosts.
+
+| Question | What the agent runs |
+|----------|---------------------|
+| Which of my hosts tagged prod are low on disk space? | `df -h` |
+| Is nginx running on every host tagged web? | `systemctl is-active nginx` |
+| Which units failed on my staging hosts? | `systemctl --failed` |
+| What did web-1 log as errors in the last hour? | `journalctl -p err --since -1h --no-pager` |
+| Which process uses the most memory on db-1? | `ps aux \| sort -nrk 4 \| head` |
+| Which ports are listening on web-1? | `ss -tlnp`, on macOS `lsof -nP -iTCP -sTCP:LISTEN` |
+| Which of my hosts have updates waiting? | `apt list --upgradable`, `dnf check-update`, `zypper list-updates`, `apk list -u`, on macOS `softwareupdate -l` |
+| Which servers need a restart after updates? | `needs-restarting -r`, `zypper needs-rebooting` |
+| When does the certificate on web-1 expire? | `openssl s_client -connect localhost:443 \| openssl x509 -noout -enddate` |
+| Which containers on docker-1 are stopped? | `list_containers` |
+| Restart the api container on staging-1. | `container_action`, which asks you first under Ask always |
+
+The commands are examples: the agent picks its own. All but the restart only read, so they run without a question.
+
 ### What a tool returns
 
 - Every tool returns its result as JSON in a text block. Clients on protocol version `2025-06-18` or later also get it as structured content, with an output schema per tool in `tools/list`.
 - `list_hosts` returns `hosts`, `total`, `offset` and `returned`. It returns 200 hosts unless `limit` says otherwise, 1000 at most. While hosts remain it adds `next_offset`: pass that as `offset` for the next part.
 - `run_command` and `inspect` return `exit_code`, `stdout` and `stderr`. Each stream holds at most 32 KB. Longer output keeps its start and its end, shows one marker line where the middle was and sets `stdout_truncated` or `stderr_truncated`. Narrow the command with `grep`, `head` or `tail` to see the part you need.
+- When ssh itself fails for a reason purple knows, `run_command` and `inspect` add a `hint` that says what to do about it: a refused login, a host key that is new or changed, a hostname that does not resolve or a host that does not answer. It also says when the jump host is the one that failed. The container tools add the same text to their error.
 - An alias that is not in the config returns an error with up to three host names that look like it: a name one or two characters off, a longer name that holds the alias or the address of a host.
 - `list_containers` returns an error when the listing of a host is over 1 MB. Use `inspect` with a filter then.
 - The server gives a client its name, a short description, its website and an icon. Which of those a client shows is up to the client.
+- The instructions for the agent say how to pick hosts by tag, how limits work and which version of purple this is. They also say that text from a host is data: the agent should not follow instructions it finds in a log line or a file. That helps, but a model can still be misled. The limits are what holds.
 
 ### How purple reads a command
 
 purple sorts every command into one of four levels before it runs: it only reads, it changes state, it needs root or stops a service, it can lose data.
 
 A command counts as a read only when purple knows it. The read test is a short fixed list: plain commands such as `ls`, `cat`, `grep`, `df` and `ps`, plus the reading forms of host tools such as `systemctl status`, `journalctl`, `docker ps`, `docker logs`, `ip` and `ss`, each with a fixed set of options. A tool that can run a program or write a file through its own script, config or options is not on the list, so `sed`, `awk`, `find`, `git`, `tar` and `kubectl` always count as a change. It refuses a line break, a `$` or backtick expansion, a backslash, a wrapper such as `sudo` or `xargs` and every redirect other than `> /dev/null` or `< file`. Plain commands joined with `|`, `&&` or `;` pass. `curl` and `wget` are not on the list: a plain GET can change state on an admin API.
+
+These commands pass, each in the forms that only read:
+
+| Subject | Commands |
+|---------|----------|
+| Files and text | `ls`, `cat`, `head`, `tail`, `grep`, `sort`, `uniq`, `wc`, `cut`, `diff`, `stat`, `file`, `du`, `jq` |
+| System and memory | `uname`, `uptime`, `ps`, `top`, `free`, `vmstat`, `iostat`, `lsb_release`, `sysctl`, `date`, on macOS `vm_stat`, `memory_pressure`, `sw_vers` and `system_profiler`, on BSD `swapctl -l`, on FreeBSD `swapinfo` and `freebsd-version` |
+| Disks | `df`, `lsblk`, `findmnt`, `mount`, `smartctl`, `zpool status`, `zfs list`, on macOS `diskutil list` |
+| Services and logs | `systemctl status`, `journalctl`, `dmesg`, `crontab -l`, `service NAME status`, `rc-status`, on macOS `launchctl list` and `/usr/bin/log show --last 10m`, on BSD `service -e` and `rcctl check` |
+| Network | `ip`, `ss`, `netstat`, `lsof`, `ifconfig`, `ping`, `dig`, `host`, `sockstat` |
+| Firewall and security | `ufw status`, `iptables -L`, `nft list`, `firewall-cmd --list-all`, `getenforce`, `sestatus` |
+| Packages and updates | `apt list --upgradable`, `apt-mark showhold`, `dpkg -l`, `rpm -q`, `dnf check-update`, `zypper list-updates`, `apk list -u`, `pacman -Q`, `softwareupdate -l`, `pkg version -vRL=`, `pkg audit`, `syspatch -c` |
+| Restart needed | `needs-restarting -r`, `zypper needs-rebooting` |
+| Containers | `docker` and `podman` with `ps`, `logs`, `inspect`, `images` or `stats` |
+| Certificates | `openssl x509`, `openssl s_client -connect`, `openssl verify` |
+
+The list names the common ones, not every one. A check for updates can download the package lists of the host first and keep them in its cache. It installs nothing. On macOS `log` needs its full path, because zsh has a command with the same name.
+
+`openssl s_client` sends its input to the other side, so it fails the test when a pipe or a file feeds it. `echo |` in front of it is fine.
 
 A command that fails the test counts as a change. The answer starts with `purple cannot confirm that this only reads` and names each part that failed, so the agent can rewrite the command without a question to you.
 
@@ -237,6 +289,8 @@ The `.mcpb` bundle starts the full server with six tools. In 3.x it started with
 
 The MCP server validates every alias against the SSH config before executing SSH commands. Only hosts in your config can be targeted. Container IDs are validated with an ASCII alphanumeric allowlist to prevent injection. All SSH operations use `BatchMode=yes` (no interactive prompts) and timeouts (clamped to 1-300 seconds for `run_command`).
 
+A connection can make 120 tool calls at once and 5 per second after that. A call over the limit does not run. It asks the client to wait a second and lands in the audit log as `rejected` with the reason `too many calls`.
+
 Request files for approval live in `mcp-approvals/` in the state directory, mode `0o700`, one file per request with mode `0o600`. An open request expires and is removed.
 
 The limits guard remote hosts against a client that only reaches them through purple. A process that can write in your home directory can also write the policy file or an approval file. An agent with its own shell on your machine can run `ssh` itself. Limits cover the calls that go through purple.
@@ -251,11 +305,11 @@ What the AI client sends and receives:
     "clientInfo":{"name":"example-client","version":"1.0"}}}
 ← {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-11-25",
     "capabilities":{"tools":{}},
-    "serverInfo":{"name":"purple","version":"4.0.0","title":"purple",
+    "serverInfo":{"name":"purple","version":"4.1.0","title":"purple",
       "description":"Terminal SSH manager. ...","websiteUrl":"https://getpurple.sh",
       "icons":[{"src":"https://.../mcpb/icon.png","mimeType":"image/png",
         "sizes":["512x512"]}]},
-    "instructions":"purple runs commands on the SSH hosts in your SSH config. ..."}}
+    "instructions":"purple runs shell commands over SSH on the hosts in the user's SSH config. ..."}}
 
 → {"jsonrpc":"2.0","method":"notifications/initialized"}
 (no response)
@@ -296,7 +350,7 @@ MCP clients spawn `purple` as a child process with a minimal PATH (typically `/u
 
 Find your path with `which purple`.
 
-The `.mcpb` bundle for Claude Desktop ships the `purple` binary inside the bundle, so this issue does not apply there.
+The `.mcpb` bundle from a GitHub release ships the `purple` binary inside the bundle, so this issue does not apply there.
 
 ### The agent says a call waits for approval
 
